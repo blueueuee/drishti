@@ -1,0 +1,99 @@
+# Drishti master tracker
+
+**Overall completion** 0/12 (0%)
+
+**Active task** T01 — Requirements extraction
+
+**Last updated** 2026-12-18
+
+**Core innovation** Not selected
+
+**Architecture** Not finalized
+
+## Roadmap
+
+Dependencies below describe the planned order of work. For each task, record the evidence in its linked deliverable. Check the box and set the status to **Completed** only after verifying the completion criteria against that evidence.
+
+- [ ] **T01 — Requirements extraction** · In Progress
+  - **Dependencies** Official problem statement
+  - **Completion criteria** Complete requirements and constraints matrix verified against the official problem statement.
+  - **Deliverable** [01_REQUIREMENTS.md](01_REQUIREMENTS.md)
+  - **Required evidence** A section reference for each matrix row and a coverage check against every section of the dated source.
+
+- [ ] **T02 — Deep research** · Pending
+  - **Dependencies** T01
+  - **Completion criteria** Research papers, patents, GitHub repositories and industry solutions reviewed with verifiable sources.
+  - **Deliverable** [02_RESEARCH_LOG.md](02_RESEARCH_LOG.md)
+  - **Required evidence** A retrievable citation or permalink for each item, with the finding, its relevance and its limitations.
+
+- [ ] **T03 — Prior-art comparison** · Pending
+  - **Dependencies** T01, T02
+  - **Completion criteria** Existing solutions systematically compared.
+  - **Deliverable** [03_PRIOR_ART_MATRIX.md](03_PRIOR_ART_MATRIX.md)
+  - **Required evidence** A matrix using common comparison criteria, with source links for claims and unknowns identified.
+
+- [ ] **T04 — Research gap identification** · Pending
+  - **Dependencies** T03
+  - **Completion criteria** 5–10 evidence-backed technical gaps identified.
+  - **Deliverable** [04_RESEARCH_GAPS.md](04_RESEARCH_GAPS.md)
+  - **Required evidence** For each gap, cite the comparison rows and underlying sources that support it.
+
+- [ ] **T05 — Innovation development** · Pending
+  - **Dependencies** T04
+  - **Completion criteria** Candidate solutions documented.
+  - **Deliverable** [05_CANDIDATE_INNOVATIONS.md](05_CANDIDATE_INNOVATIONS.md)
+  - **Required evidence** For each candidate, record the gap it addresses, its proposed mechanism and assumptions.
+
+- [ ] **T06 — Critical evaluation** · Pending
+  - **Dependencies** T01, T05
+  - **Completion criteria** Novelty, feasibility, technical depth and hackathon relevance evaluated.
+  - **Deliverable** [06_INNOVATION_EVALUATION.md](06_INNOVATION_EVALUATION.md)
+  - **Required evidence** A comparison across all four criteria with reasons, supporting references and unresolved uncertainties.
+
+- [ ] **T07 — Innovation selection** · Pending
+  - **Dependencies** T06
+  - **Completion criteria** Core innovation finalized with documented justification.
+  - **Deliverable** [07_FINAL_INNOVATION.md](07_FINAL_INNOVATION.md)
+  - **Required evidence** An approved decision linked to the candidate comparison, including trade-offs and reasons for the choice.
+
+- [ ] **T08 — Algorithmic framework** · Pending
+  - **Dependencies** T07
+  - **Completion criteria** Mathematical formulations and algorithms defined.
+  - **Deliverable** [08_ALGORITHMIC_FRAMEWORK.md](08_ALGORITHMIC_FRAMEWORK.md)
+  - **Required evidence** Definitions of inputs, outputs and assumptions, with pseudocode or worked examples that can be checked.
+
+- [ ] **T09 — System architecture** · Pending
+  - **Dependencies** T01, T08
+  - **Completion criteria** Complete implementation-ready architecture reviewed.
+  - **Deliverable** [09_SYSTEM_ARCHITECTURE.md](09_SYSTEM_ARCHITECTURE.md)
+  - **Required evidence** A dated review covering component boundaries, data flows, read-only investigation and the human approval gate.
+
+- [ ] **T10 — Pre-development specification** · Pending
+  - **Dependencies** T09
+  - **Completion criteria** Interfaces, schemas, technology stack and test cases finalized.
+  - **Deliverable** [10_IMPLEMENTATION_SPEC.md](10_IMPLEMENTATION_SPEC.md)
+  - **Required evidence** Reviewed interface and schema definitions, a recorded stack decision and test cases linked to requirements.
+
+- [ ] **T11 — Implementation** · Pending
+  - **Dependencies** T10 and confirmed permitted implementation period
+  - **Completion criteria** Working end-to-end system built within the permitted hackathon period.
+  - **Deliverable** [11_DEVELOPMENT_LOG.md](11_DEVELOPMENT_LOG.md)
+  - **Required evidence** Dated commits, the applicable organizer timing rules and reproducible evidence of an end-to-end run.
+
+- [ ] **T12 — Evaluation and demonstration** · Pending
+  - **Dependencies** T11
+  - **Completion criteria** Benchmarks, stress tests, documentation and demo completed.
+  - **Deliverable** [12_EVALUATION_REPORT.md](12_EVALUATION_REPORT.md)
+  - **Required evidence** Reproducible benchmark and stress-test conditions and results, linked documentation and a demo artifact.
+
+## Updating progress
+
+Supported statuses are **Pending**, **In Progress**, **Under Review**, **Completed**, **Blocked** and **Needs Revision**. For a blocked task, link its entry in the [blocker register](BLOCKERS.md). For a task needing revision, record the evidence or criterion that needs attention.
+
+When a status changes, update its checkbox, the active task, the date and the history below. Calculate overall completion as the number of verified, checked tasks divided by 12. If verification is withdrawn, reopen the task and recalculate.
+
+## Progress history
+
+| Date | Change | Verified completion |
+| --- | --- | --- |
+| 2026-12-18 | Initialized the roadmap under [D001](DECISION_LOG.md#d001). Opened T01 for requirements extraction. | 0/12 (0%) |
