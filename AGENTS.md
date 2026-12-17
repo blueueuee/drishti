@@ -19,3 +19,5 @@ These instructions apply throughout the repository.
 15. Preserve human-authored work. Report a conflict and obtain authorization before overwriting it.
 
 Drishti investigates incidents read-only and stops at a human approval gate after recommending remediation. It must never autonomously modify investigated infrastructure, code, configuration or data.
+
+Human approval records a decision only. The investigating agent remains read-only and cannot apply changes even after human approval.

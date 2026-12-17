@@ -4,6 +4,8 @@ Drishti is a student project for the **Self-Healing Platform** problem statement
 
 The official hackathon problem statement is the authoritative requirements source. The team records its verified interpretation in the requirements matrix during T01. The authoritative project record is the [blueueuee/drishti GitHub repository](https://github.com/blueueuee/drishti).
 
+Human approval records the reviewer's decision only. The investigating agent remains read-only and cannot apply changes even after approval.
+
 ## Repository guide
 
 | Location | Purpose |

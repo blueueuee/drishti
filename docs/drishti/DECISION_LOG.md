@@ -18,3 +18,71 @@ Give each decision a stable ID and use the fields below for subsequent entries. 
 | Risks | Unrecorded decisions or stale task status could mislead the next contributor. |
 | Affected tasks | T01–T12 |
 | Conditions for reconsideration | Revisit if organizer rules conflict with the workflow or the team approves a change to the shared record or roadmap. |
+
+## D002
+
+| Field | Record |
+| --- | --- |
+| Decision ID | D002 |
+| Date | 2026-12-18 |
+| Status | Approved by the project owner |
+| Context | T01 defines required behavior and acceptance criteria before design selection. |
+| Alternatives considered | No separate alternatives review was supplied. |
+| Selected decision | Conduct technology-independent requirements analysis. |
+| Justification | Requirements must remain traceable to the problem statement while allowing later evaluation of implementation choices. |
+| Supporting evidence | Project owner's T01 Requirements Extraction Documentation request, Section 4. |
+| Trade-offs | Concrete implementation choices require subsequent research and design work. |
+| Risks | Examples in the audit could be mistaken for approved implementation choices. |
+| Affected tasks | T01–T10 |
+| Conditions for reconsideration | Reassess specific constraints if verified organizer requirements prescribe a technology. |
+
+## D003
+
+| Field | Record |
+| --- | --- |
+| Decision ID | D003 |
+| Date | 2026-12-18 |
+| Status | Approved by the project owner |
+| Context | Requirements need stable identifiers for review and later traceability. |
+| Alternatives considered | No separate alternatives review was supplied. |
+| Selected decision | Use FR for functional requirements, NFR for non-functional requirements, SR for security requirements, DR for deliverables and CR for competition rules. Retain FC identifiers for failure-class coverage. |
+| Justification | Stable categories connect requirements to acceptance criteria, design and verification evidence. |
+| Supporting evidence | Project owner's T01 request, Sections 2 and 4, and the retrieved audit's classification tables. |
+| Trade-offs | Identifier consistency and cross-references require maintenance. |
+| Risks | Renumbering or dropping an identifier can break traceability. |
+| Affected tasks | T01–T12 |
+| Conditions for reconsideration | Revisit a category if a verified requirement cannot be represented, preserving the mapping from existing IDs. |
+
+## D004
+
+| Field | Record |
+| --- | --- |
+| Decision ID | D004 |
+| Date | 2026-12-18 |
+| Status | Approved by the project owner |
+| Context | The audit includes organizer obligations, scored characteristics and engineering proposals. |
+| Alternatives considered | No separate alternatives review was supplied. |
+| Selected decision | Distinguish mandatory organizer requirements (P0), scored characteristics (P1), proposed engineering enhancements (P2) and unresolved classifications (TBD). Label engineering interpretations and unresolved questions explicitly. |
+| Justification | Priority and source provenance must remain visible during review. |
+| Supporting evidence | Project owner's T01 request, Sections 2 and 4, and the retrieved audit's priority classification table. |
+| Trade-offs | Each classification needs supporting evidence and review. |
+| Risks | Unverified labels could overstate organizer obligations. The audit's organizer claims remain subject to source verification. |
+| Affected tasks | T01–T12 |
+| Conditions for reconsideration | Update classifications when official source evidence or organizer clarification changes their basis. |
+
+## D005
+
+| Field | Record |
+| --- | --- |
+| Decision ID | D005 |
+| Date | 2026-12-18 |
+| Status | Approved by the project owner |
+| Context | T01 establishes requirements before research and design stages. |
+| Alternatives considered | No separate alternatives review was supplied. |
+| Selected decision | Defer innovation selection to T07, architecture to T09 and technology-stack finalization to T10, following the preceding research and evaluation stages. |
+| Justification | Selection requires evidence and documented evaluation under the approved roadmap. |
+| Supporting evidence | Project owner's T01 request, Section 4, and the master tracker. |
+| Trade-offs | Design choices remain open while the evidence is collected. |
+| Risks | Proposed mechanisms in analysis could be treated as finalized decisions prematurely. |
+| Affected tasks | T01–T10 |
+| Conditions for reconsideration | Follow the relevant roadmap stage and record its approved decision with supporting evidence. |

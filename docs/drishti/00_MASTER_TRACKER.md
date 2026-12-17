@@ -14,7 +14,7 @@
 
 Dependencies below describe the planned order of work. For each task, record the evidence in its linked deliverable. Check the box and set the status to **Completed** only after verifying the completion criteria against that evidence.
 
-- [ ] **T01 — Requirements extraction** · In Progress
+- [ ] **T01 — Requirements extraction** · Under Review
   - **Dependencies** Official problem statement
   - **Completion criteria** Complete requirements and constraints matrix verified against the official problem statement.
   - **Deliverable** [01_REQUIREMENTS.md](01_REQUIREMENTS.md)
@@ -86,6 +86,12 @@ Dependencies below describe the planned order of work. For each task, record the
   - **Deliverable** [12_EVALUATION_REPORT.md](12_EVALUATION_REPORT.md)
   - **Required evidence** Reproducible benchmark and stress-test conditions and results, linked documentation and a demo artifact.
 
+## T01 review status
+
+The project owner's T01 documentation request reports that initial requirements extraction and the completeness audit are complete, acceptance criteria have been drafted and documentation has been prepared in the ChatGPT project conversation. Repository verification is pending.
+
+The accessible conversation contains the independent audit but its retrieved text ends midway through the hidden complexity analysis. Importing the complete audit and verifying its source references depend on obtaining the remaining source material. See [B001](BLOCKERS.md#b001). The repository requirements document is awaiting that import. Independent verification of the committed documents is required before T01 can be marked Completed. T02 remains Pending.
+
 ## Updating progress
 
 Supported statuses are **Pending**, **In Progress**, **Under Review**, **Completed**, **Blocked** and **Needs Revision**. For a blocked task, link its entry in the [blocker register](BLOCKERS.md). For a task needing revision, record the evidence or criterion that needs attention.
@@ -97,3 +103,4 @@ When a status changes, update its checkbox, the active task, the date and the hi
 | Date | Change | Verified completion |
 | --- | --- | --- |
 | 2026-12-18 | Initialized the roadmap under [D001](DECISION_LOG.md#d001). Opened T01 for requirements extraction. | 0/12 (0%) |
+| 2026-12-18 | Set T01 to Under Review at the project owner's request. Recorded reported analytical completion and pending audit import and independent repository verification. | 0/12 (0%) |

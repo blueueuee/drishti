@@ -13,4 +13,19 @@ Each entry below requests organizer information. Severity is unassessed until th
 
 ## Confirmed blockers
 
-None recorded. When an answer confirms a blocker, link its question ID and record the same fields above, including the specific work prevented, severity and resolution plan. On resolution, link the evidence and update each affected task in the [master tracker](00_MASTER_TRACKER.md).
+When an answer confirms a blocker, link its question ID and record the same fields above, including the specific work prevented, severity and resolution plan. On resolution, link the evidence and update each affected task in the [master tracker](00_MASTER_TRACKER.md).
+
+### B001
+
+| Field | Record |
+| --- | --- |
+| Blocker ID | B001 |
+| Description | The conversation read tool truncates the T01 independent requirements audit at 20,000 characters, midway through hidden complexity analysis. The complete Q01–Q15, research priority map, traceability framework and completion checklist are unavailable in the retrieved text. The official problem statement itself is also required to verify the audit's source references. |
+| Severity | Blocks complete audit import and source verification for T01. |
+| Affected tasks | T01 |
+| Status | Open — awaiting source material |
+| Dependencies | Complete audit text or export, and the official problem statement or an accessible source URL. |
+| Resolution plan | Obtain the complete audit from the project owner, import its requirements and questions, and verify citations against the official statement. |
+| Resolution evidence | Pending. The retrieved audit is assistant message 0dbb7d5d-5064-42e7-b830-e3f147167ad4 in the ChatGPT project conversation linked below. |
+
+The existing Q001–Q004 entries retain their original identifiers. Reconcile them with the audit's Q01–Q15 when the full questions are available, preserving traceability and their open-question status. [Source conversation](https://chatgpt.com/c/6b2426b5-bc6c-83ee-aed3-72ba06b3f1f8)
