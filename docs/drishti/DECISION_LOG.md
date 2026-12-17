@@ -2,6 +2,8 @@
 
 Give each decision a stable ID and use the fields below for subsequent entries. Link superseding decisions so the original rationale stays available.
 
+D001–D005 record team governance and documentation decisions. The official problem statement governs requirements and competition rules.
+
 ## D001
 
 | Field | Record |
@@ -47,7 +49,7 @@ Give each decision a stable ID and use the fields below for subsequent entries. 
 | Alternatives considered | No separate alternatives review was supplied. |
 | Selected decision | Use FR for functional requirements, NFR for non-functional requirements, SR for security requirements, DR for deliverables and CR for competition rules. Retain FC identifiers for failure-class coverage. |
 | Justification | Stable categories connect requirements to acceptance criteria, design and verification evidence. |
-| Supporting evidence | Project owner's T01 request, Sections 2 and 4, and the retrieved audit's classification tables. |
+| Supporting evidence | Project owner's T01 request, Sections 2 and 4, and the supplied audit's [classification tables](01_REQUIREMENTS.md#3-classification). |
 | Trade-offs | Identifier consistency and cross-references require maintenance. |
 | Risks | Renumbering or dropping an identifier can break traceability. |
 | Affected tasks | T01–T12 |
@@ -64,9 +66,9 @@ Give each decision a stable ID and use the fields below for subsequent entries. 
 | Alternatives considered | No separate alternatives review was supplied. |
 | Selected decision | Distinguish mandatory organizer requirements (P0), scored characteristics (P1), proposed engineering enhancements (P2) and unresolved classifications (TBD). Label engineering interpretations and unresolved questions explicitly. |
 | Justification | Priority and source provenance must remain visible during review. |
-| Supporting evidence | Project owner's T01 request, Sections 2 and 4, and the retrieved audit's priority classification table. |
+| Supporting evidence | Project owner's T01 request, Sections 2 and 4, the supplied audit's [classification system](01_REQUIREMENTS.md#3-classification) and the [PDF cross-check](01_REQUIREMENTS.md#17-independent-source-cross-check). |
 | Trade-offs | Each classification needs supporting evidence and review. |
-| Risks | Unverified labels could overstate organizer obligations. The audit's organizer claims remain subject to source verification. |
+| Risks | Unverified labels could overstate organizer obligations. Preserve the PDF's wording for guidance and record unresolved details for later verification. |
 | Affected tasks | T01–T12 |
 | Conditions for reconsideration | Update classifications when official source evidence or organizer clarification changes their basis. |
 
