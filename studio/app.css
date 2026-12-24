@@ -181,9 +181,8 @@ dl>div{width:42%}.case{grid-template-columns:1fr auto;gap:6px}.case small{grid-c
 [data-phase="2"] #dots i{opacity:.13;transform:scale(.6);box-shadow:none}
 #count>div:last-child{display:flex;align-items:baseline;gap:18px;margin-top:5%}
 #count b{font:400 clamp(54px,6vw,100px)/1 var(--display)}
-.ending{border-top:0;padding:10vw 0;position:relative;isolation:isolate}
-.ending:before{content:'';position:absolute;inset:0 calc(-1 * var(--gutter)) 0 35%;background:linear-gradient(90deg,var(--bg),transparent 60%),url(/optic.png) left 24% / 135% auto no-repeat;opacity:.57;z-index:-1;mask-image:linear-gradient(transparent,#000 28%,#000 75%,transparent)}
-.ending h2{font-size:clamp(64px,9vw,190px)}
+.ending{border-top:0;padding:clamp(60px,9svh,110px) 0;position:relative;isolation:isolate}
+.ending h2{font-size:clamp(62px,min(8vw,15svh),150px)}
 .ending p{max-width:min(44ch,52%)}
 #library{padding-top:36px}
 #library>p{max-width:68ch}
@@ -215,7 +214,6 @@ body,body :is(a,button,summary,#model canvas){cursor:url("/target.svg") 14 14,cr
 #dots{gap:2vw}
 #count>div:last-child{margin-top:1%}
 .ending{padding:80px 0}
-.ending:before{opacity:.23;inset:0 -6vw 0 0}
 .ending p{max-width:95%}
 #library .case{grid-template-columns:1fr auto}
 #library .case>span{grid-area:2/2/3/3}
@@ -231,3 +229,15 @@ nav{font-size:clamp(12px,3.5vw,15px)}
 .case:hover{border-radius:10px}
 #steps button[aria-expanded=true] em{color:var(--ice)}
 #steps button:hover em{color:white}
+.printmark{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:min(41%,55svh,530px);background:radial-gradient(ellipse,#608bc429,transparent 71%);pointer-events:none}
+.scanbeam{filter:drop-shadow(0 0 6px #81baff);opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.ending.shown .scanbeam{animation:scanReview 5s ease-in-out infinite}
+@keyframes scanReview{0%,100%{transform:translateY(-135px);opacity:0}15%,85%{opacity:.85}50%{transform:translateY(135px);opacity:.3}}
+}
+@media(max-width:760px){
+.ending{padding:36px 0 88px}
+.printmark{position:static;transform:none;width:min(55vw,26svh,220px);display:block;margin:0 auto 24px}
+.ending h2{font-size:clamp(48px,13vw,78px)}
+.ending p{margin:18px 0 22px}
+}
