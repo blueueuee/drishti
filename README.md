@@ -8,8 +8,8 @@ Extract the entire archive. With Python 3.10+ installed, double-click **Start_Dr
 
 The browser and read-only API share one local server. No build, keys or cloud services are required. The default case uses a local SQLite example. To inspect your own compatible snapshot, run `python server.py --snapshot "path/to/snapshot" --open`.
 
-1. On Overview, drag the optical assembly and try **Explode view**. Choose **Investigate** to inspect the current case or **Browse cases** to select another.
-2. In Diagnosis, open a numbered citation to see the retrieved record. Compare Timeline with Evidence, then export the report as JSON.
+1. On Home, drag the lens or try **Explode view**. Scroll to the three investigation steps, then switch between Input, Merge and Report in the parcel example. Select **Investigate this report** for its evidence.
+2. Choose **Cases** for three guided examples. Search across the catalog or use the filters and page arrows. In Diagnosis, open a numbered citation to see the retrieved record. Compare Timeline with Evidence, then export the report as JSON.
 3. Compare samples 11 and 12. Try a read budget of 3 and select **Run again** to see how limited evidence affects attribution.
 
 The web client lives in studio/. The original Blender scene and authoring scripts are in art/. WebGL 2 renders the exported mesh and a still image is available for unsupported browsers. Anton is bundled under the SIL Open Font License in studio/OFL.txt. Blender is optional for editing the model.

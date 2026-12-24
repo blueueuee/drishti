@@ -96,3 +96,7 @@ The team requested reuse of the supplied working Python implementation, fixes fo
 ## D007 | Investigation studio, 24 December 2026
 
 The team requested an original, multi-view interface with Blender interaction on a new branch. Keep the reviewed Python diagnosis engine and serve a new browser client on loopback. The catalog, report and recovery routes are read-only. The interface separates selection, diagnosis, chronology and evidence. Use local assets and a graphics fallback for machines without WebGL. Static exports remain a separate CLI feature.
+
+## D008 | Guided homepage, 24 December 2026
+
+Separate the homepage from the case catalog. The illustrated parcel walkthrough uses a bundled SQLite example and links to its computed report. Educational descriptions live in the browser only. The engine never uses them for diagnosis.

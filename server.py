@@ -16,6 +16,8 @@ STATIC = {
     '/optic.js': ('optic.js', 'text/javascript; charset=utf-8'),
     '/app.css': ('app.css', 'text/css; charset=utf-8'),
     '/optic.bin': ('optic.bin', 'application/octet-stream'),
+    '/target.svg': ('target.svg', 'image/svg+xml'),
+    '/layer.png': ('layer.png', 'image/png'),
     '/optic.png': ('optic.png', 'image/png'),
     '/Anton-Regular.ttf': ('Anton-Regular.ttf', 'font/ttf'),
 }
