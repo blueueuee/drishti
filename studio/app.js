@@ -310,7 +310,7 @@ document.addEventListener('pointermove',e=>{
   ring.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'
   ring.classList.toggle('target',!!e.target.closest('button,a,summary,canvas'))
   ring.hidden=!!e.target.closest('input,dialog')
-  if(!stack.offsetWidth)return
+  if(!stack.offsetWidth||stack.getBoundingClientRect().top>innerHeight)return
   assembly.style.transform='rotateY('+((e.clientX/innerWidth-.5)*23)+'deg) rotateX('+((.5-e.clientY/innerHeight)*15)+'deg)'
 })
 document.documentElement.onpointerleave=()=>ring.hidden=true

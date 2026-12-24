@@ -115,3 +115,5 @@ The roadmap above records the original planning state. D006 documents the suppli
 Branch `frontend/investigation-studio` adds a local web client on port 8770. The investigation engine remains unchanged. Browser checks covered the Blender lens, case switching, diagnosis citations, timeline, evidence and mobile layout. A clean extraction returned 63 reports with 631 total tool calls, respected the three-read limit for sample 12 and identified the transient breach in the recovery sequence. The Python suite passed 74 tests with one skip. These checks cover the bundled fixtures only.
 
 Guided homepage and searchable Cases tab verified on 24 December 2026. Browser checks covered mobile, pagination, search and the worked example. The Python suite passed 74 tests with one skip.
+
+Release checks on 24 December 2026 covered 63 HTTP investigations, offline report navigation and the revised homepage. The full suite passed 74 tests with one skip. The original report interface was replaced across the 64 stored exports.

@@ -100,3 +100,7 @@ The team requested an original, multi-view interface with Blender interaction on
 ## D008 | Guided homepage, 24 December 2026
 
 Separate the homepage from the case catalog. The illustrated parcel walkthrough uses a bundled SQLite example and links to its computed report. Educational descriptions live in the browser only. The engine never uses them for diagnosis.
+
+## D009 | Single application, 24 December 2026
+
+The team requested removal of the original frontend after integration checks. Studio is the only application. Portable HTML exports now use a separate document template for offline review. The scroll prompt and chapter transitions use whitespace. Pointer focus brackets highlight controls.
