@@ -119,3 +119,5 @@ Guided homepage and searchable Cases tab verified on 24 December 2026. Browser c
 Release checks on 24 December 2026 covered 63 HTTP investigations, offline report navigation and the revised homepage. The full suite passed 74 tests with one skip. The original report interface was replaced across the 64 stored exports.
 
 Home page refinement | The closing human review illustration was checked at desktop and mobile widths. The API and hero model remain unchanged.
+
+Visual QA | Aligned the three homepage headings and removed duplicate step labels. Verified equal left margins at desktop and phone widths and checked all four investigation views at phone width.

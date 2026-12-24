@@ -271,7 +271,6 @@ const steps=[...$('steps').children]
 function focusLayer(i){
   steps.forEach((el,n)=>el.setAttribute('aria-expanded',n===i))
   $('how').dataset.stage=i
-  $('layerLabel').textContent=['01   /   Incoming alert','02   /   Run history','03   /   Supporting evidence'][i]
 }
 steps.forEach((el,i)=>el.onclick=()=>focusLayer(i))
 focusLayer(0)
