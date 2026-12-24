@@ -1,0 +1,177 @@
+{
+  "incident_id": "dispatch.v7/night-Q4/2026-12-20T23:48:00Z",
+  "incident": null,
+  "requested_symptoms": [],
+  "unexplained_symptoms": [],
+  "failure_domains": [],
+  "review_state": "Human review only",
+  "signal": {
+    "ref": "E1",
+    "asset": "dispatch.v7",
+    "partition": "night-Q4",
+    "kind": "unspecified",
+    "alerts": [
+      "late",
+      "late",
+      "count"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 1,
+  "detection": [
+    {
+      "ref": "E3",
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 724,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 5,
+      "critical": true
+    }
+  ],
+  "status": "inconclusive",
+  "summary": "Unable to verify the reported alert",
+  "classification": "inconclusive",
+  "classes": [],
+  "severity": "unknown",
+  "impact": [],
+  "impact_evidence": [],
+  "first_observed": null,
+  "dependencies": [
+    {
+      "ref": "E4",
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": false
+    }
+  ],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [],
+  "confidence": "low",
+  "rationale": "Unresolved checks or contradictory evidence limit the conclusion. A critical SLA breach raises severity to high.",
+  "missing": [
+    "Specify the alert kind before dismissing a signal"
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-20T23:28:00Z",
+      "source": "metrics",
+      "asset": "belt:w",
+      "ref": "E2"
+    },
+    {
+      "time": "2026-12-20T23:48:00Z",
+      "source": "metrics",
+      "asset": "dispatch.v7",
+      "ref": "E3"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 165,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "bytes_read": 437,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E4"
+      ],
+      "bytes_read": 86,
+      "status": "retrieved"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "kind": "unspecified",
+      "alerts": [
+        "late",
+        "late",
+        "count"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:28:00Z",
+      "actual": 724,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 5,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 724,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 5,
+      "critical": true
+    },
+    "E4": {
+      "source": "edges",
+      "row": 1,
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": false
+    }
+  },
+  "updates": [],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 3.1",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 688,
+    "records_returned": 4,
+    "elapsed_ms": 21.035,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 15982
+  }
+}

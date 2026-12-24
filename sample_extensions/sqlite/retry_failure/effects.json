@@ -1,0 +1,22 @@
+[
+  {
+    "asset": "transform",
+    "delay_minutes": 0,
+    "event": "quarantine",
+    "field": "rows_after",
+    "lost_rows": 60,
+    "partition": "p1",
+    "run": "t1",
+    "time": "2026-12-21T08:12:00Z"
+  },
+  {
+    "asset": "transform",
+    "delay_minutes": 0,
+    "event": "quarantine",
+    "field": "join_rows",
+    "lost_rows": 60,
+    "partition": "p1",
+    "run": "t2",
+    "time": "2026-12-21T08:22:00Z"
+  }
+]

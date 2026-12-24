@@ -1,0 +1,1056 @@
+{
+  "incident_id": "report/p1/2026-12-18T09:35:00Z",
+  "incident": true,
+  "requested_symptoms": [
+    "volume"
+  ],
+  "unexplained_symptoms": [],
+  "failure_domains": [
+    "Access",
+    "External API"
+  ],
+  "review_state": "Human review only",
+  "signal": {
+    "ref": "E1",
+    "asset": "report",
+    "partition": "p1",
+    "kind": "volume",
+    "alerts": [
+      "a",
+      "a"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 1,
+  "detection": [
+    {
+      "ref": "E4",
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": true
+    }
+  ],
+  "status": "diagnosed",
+  "summary": "Conditional attribution \u00b7 Access denied with expired credentials at ingest / i1 / API rate limit with retries exhausted at transform / t1",
+  "classification": "F5, F7",
+  "classes": [
+    "F5",
+    "F7"
+  ],
+  "severity": "high",
+  "impact": [
+    "ingest",
+    "report",
+    "transform"
+  ],
+  "impact_evidence": [
+    {
+      "ref": "E2",
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": false
+    },
+    {
+      "ref": "E3",
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:05:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": false
+    },
+    {
+      "ref": "E4",
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": true
+    }
+  ],
+  "first_observed": "ingest",
+  "dependencies": [
+    {
+      "ref": "E5",
+      "src": "ingest",
+      "dst": "transform",
+      "affected": false
+    },
+    {
+      "ref": "E6",
+      "src": "transform",
+      "dst": "report",
+      "affected": true
+    },
+    {
+      "ref": "E7",
+      "src": "ingest",
+      "dst": "report",
+      "affected": true
+    }
+  ],
+  "downstream": [],
+  "causes": [
+    "Access denied with expired credentials at ingest / i1",
+    "API rate limit with retries exhausted at transform / t1"
+  ],
+  "hypotheses": [
+    {
+      "asset": "ingest",
+      "partition": "p1",
+      "run": "i1",
+      "code": "F5",
+      "rule": "F5",
+      "mechanism": "Access denied with expired credentials",
+      "explained": [
+        "volume"
+      ],
+      "basis": "conditional",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "ingest",
+        "report"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "volume": [
+          "ingest",
+          "report"
+        ]
+      },
+      "refs": [
+        "E8",
+        "E11",
+        "E14",
+        "E15",
+        "E10",
+        "E13",
+        "E7",
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "asset": "transform",
+      "partition": "p1",
+      "run": "t1",
+      "code": "F7",
+      "rule": "F7",
+      "mechanism": "API rate limit with retries exhausted",
+      "explained": [
+        "volume"
+      ],
+      "basis": "conditional",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "transform",
+        "report"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "volume": [
+          "transform",
+          "report"
+        ]
+      },
+      "refs": [
+        "E9",
+        "E12",
+        "E16",
+        "E17",
+        "E10",
+        "E13",
+        "E6",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "confidence": "medium",
+  "rationale": "Conditional on the failed run preventing publication. Direct effect or consumption evidence is incomplete. A critical SLA breach raises severity to high.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-18T08:04:00Z",
+      "source": "changes",
+      "asset": "ingest",
+      "ref": "E15"
+    },
+    {
+      "time": "2026-12-18T08:29:00Z",
+      "source": "logs",
+      "asset": "ingest",
+      "ref": "E14"
+    },
+    {
+      "time": "2026-12-18T08:30:00Z",
+      "source": "runs",
+      "asset": "ingest",
+      "ref": "E8"
+    },
+    {
+      "time": "2026-12-18T08:34:00Z",
+      "source": "manifests",
+      "asset": "ingest",
+      "ref": "E11"
+    },
+    {
+      "time": "2026-12-18T08:34:00Z",
+      "source": "changes",
+      "asset": "transform",
+      "ref": "E17"
+    },
+    {
+      "time": "2026-12-18T08:35:00Z",
+      "source": "metrics",
+      "asset": "ingest",
+      "ref": "E2"
+    },
+    {
+      "time": "2026-12-18T08:59:00Z",
+      "source": "logs",
+      "asset": "transform",
+      "ref": "E16"
+    },
+    {
+      "time": "2026-12-18T09:00:00Z",
+      "source": "runs",
+      "asset": "transform",
+      "ref": "E9"
+    },
+    {
+      "time": "2026-12-18T09:04:00Z",
+      "source": "manifests",
+      "asset": "transform",
+      "ref": "E12"
+    },
+    {
+      "time": "2026-12-18T09:05:00Z",
+      "source": "metrics",
+      "asset": "transform",
+      "ref": "E3"
+    },
+    {
+      "time": "2026-12-18T09:30:00Z",
+      "source": "runs",
+      "asset": "report",
+      "ref": "E10"
+    },
+    {
+      "time": "2026-12-18T09:34:00Z",
+      "source": "manifests",
+      "asset": "report",
+      "ref": "E13"
+    },
+    {
+      "time": "2026-12-18T09:35:00Z",
+      "source": "metrics",
+      "asset": "report",
+      "ref": "E4"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 157,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "bytes_read": 634,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "bytes_read": 243,
+      "status": "retrieved"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "bytes_read": 484,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E11",
+        "E12",
+        "E13"
+      ],
+      "bytes_read": 347,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "ingest",
+        "partition": "p1",
+        "run": "i1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E14"
+      ],
+      "bytes_read": 323,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "ingest",
+        "partition": "p1",
+        "run": "i1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E15"
+      ],
+      "bytes_read": 323,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F5 holds vs fails",
+            "F5b holds vs fails"
+          ],
+          "checks": [
+            "expired",
+            "policy_denied"
+          ],
+          "cost": 1
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "changes",
+          "separation": "2",
+          "coverage": "2"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "transform",
+        "partition": "p1",
+        "run": "t1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E16"
+      ],
+      "bytes_read": 323,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "transform",
+        "partition": "p1",
+        "run": "t1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E17"
+      ],
+      "bytes_read": 323,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F7 holds vs fails"
+          ],
+          "checks": [
+            "retries_left"
+          ],
+          "cost": 1
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "changes",
+          "separation": "1",
+          "coverage": "1"
+        }
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "report",
+        "partition": "p1",
+        "run": "r1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 323,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "ingest",
+        "partition": "p1",
+        "run": "i1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 4,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "transform",
+        "partition": "p1",
+        "run": "t1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 4,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "report",
+        "partition": "p1",
+        "run": "r1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 4,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "report",
+      "partition": "p1",
+      "kind": "volume",
+      "alerts": [
+        "a",
+        "a"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:05:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": false
+    },
+    "E4": {
+      "source": "metrics",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": true
+    },
+    "E5": {
+      "source": "edges",
+      "row": 1,
+      "src": "ingest",
+      "dst": "transform",
+      "affected": false
+    },
+    "E6": {
+      "source": "edges",
+      "row": 2,
+      "src": "transform",
+      "dst": "report",
+      "affected": true
+    },
+    "E7": {
+      "source": "edges",
+      "row": 3,
+      "src": "ingest",
+      "dst": "report",
+      "affected": true
+    },
+    "E8": {
+      "source": "runs",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:30:00Z",
+      "run": "i1",
+      "status": "failed",
+      "version": "v1"
+    },
+    "E9": {
+      "source": "runs",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:00:00Z",
+      "run": "t1",
+      "status": "failed",
+      "version": "v1"
+    },
+    "E10": {
+      "source": "runs",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:30:00Z",
+      "run": "r1",
+      "status": "ok",
+      "version": "v1"
+    },
+    "E11": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:34:00Z",
+      "run": "i1"
+    },
+    "E12": {
+      "source": "manifests",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:04:00Z",
+      "run": "t1"
+    },
+    "E13": {
+      "source": "manifests",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:34:00Z",
+      "run": "r1"
+    },
+    "E14": {
+      "source": "logs",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:29:00Z",
+      "run": "i1",
+      "field": "denied",
+      "value": 3
+    },
+    "E15": {
+      "source": "changes",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:04:00Z",
+      "run": "i1",
+      "field": "expired",
+      "value": 1
+    },
+    "E16": {
+      "source": "logs",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T08:59:00Z",
+      "run": "t1",
+      "field": "http_status",
+      "value": 429
+    },
+    "E17": {
+      "source": "changes",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T08:34:00Z",
+      "run": "t1",
+      "field": "retries_left",
+      "value": 0
+    }
+  },
+  "updates": [
+    {
+      "asset": "report",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "r1 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E10",
+        "E13"
+      ]
+    },
+    {
+      "asset": "ingest",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "i1 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E8",
+        "E11"
+      ]
+    },
+    {
+      "asset": "transform",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "t1 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E9",
+        "E12"
+      ]
+    },
+    {
+      "asset": "report",
+      "partition": "p1",
+      "run": "r1",
+      "opened": [],
+      "refs": [
+        "E10",
+        "E13"
+      ]
+    },
+    {
+      "asset": "ingest",
+      "partition": "p1",
+      "run": "i1",
+      "opened": [
+        "F5"
+      ],
+      "refs": [
+        "E8",
+        "E11"
+      ]
+    },
+    {
+      "asset": "transform",
+      "partition": "p1",
+      "run": "t1",
+      "opened": [
+        "F7"
+      ],
+      "refs": [
+        "E9",
+        "E12"
+      ]
+    },
+    {
+      "asset": "ingest",
+      "run": "i1",
+      "decision": "supported",
+      "mechanism": "Access denied with expired credentials",
+      "refs": [
+        "E8",
+        "E11",
+        "E14",
+        "E15",
+        "E10",
+        "E13",
+        "E7",
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "asset": "transform",
+      "run": "t1",
+      "decision": "supported",
+      "mechanism": "API rate limit with retries exhausted",
+      "refs": [
+        "E9",
+        "E12",
+        "E16",
+        "E17",
+        "E10",
+        "E13",
+        "E6",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 3.1",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 13,
+    "bytes_read": 3492,
+    "records_returned": 17,
+    "elapsed_ms": 30.007,
+    "cpu_ms": 31.25,
+    "peak_python_bytes": 53044
+  }
+}

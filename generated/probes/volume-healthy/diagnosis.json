@@ -1,0 +1,136 @@
+{
+  "incident_id": "invoice_materialization/batch-603/2026-12-21T16:50:00Z",
+  "incident": false,
+  "requested_symptoms": [],
+  "unexplained_symptoms": [],
+  "failure_domains": [],
+  "review_state": "Human review only",
+  "signal": {
+    "ref": "E1",
+    "asset": "invoice_materialization",
+    "partition": "batch-603",
+    "kind": "volume",
+    "alerts": [
+      "volume-A"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 0,
+  "detection": [
+    {
+      "ref": "E2",
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  ],
+  "status": "false alarm",
+  "summary": "Reported contract met at observation time",
+  "classification": "false alarm",
+  "classes": [],
+  "severity": "none",
+  "impact": [],
+  "impact_evidence": [],
+  "first_observed": null,
+  "dependencies": [],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [],
+  "confidence": "high",
+  "rationale": "The measured alert contract was satisfied at the observation time. A critical SLA breach raises severity to high.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-21T16:50:00Z",
+      "source": "metrics",
+      "asset": "invoice_materialization",
+      "ref": "E2"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 129,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 233,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "kind": "volume",
+      "alerts": [
+        "volume-A"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  },
+  "updates": [],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 12,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 3.1",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 364,
+    "records_returned": 2,
+    "elapsed_ms": 21.178,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 14454
+  }
+}

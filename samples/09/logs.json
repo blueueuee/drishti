@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "report",
+    "partition": "p1",
+    "run": "r1",
+    "time": "2026-12-18T09:29:00Z",
+    "field": "exceptions",
+    "value": 2
+  }
+]

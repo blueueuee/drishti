@@ -1,0 +1,12 @@
+[
+  {
+    "affected": true,
+    "dst": "dispatch.v7",
+    "src": "reserve-03"
+  },
+  {
+    "affected": true,
+    "dst": "dispatch.v7",
+    "src": "belt:w"
+  }
+]

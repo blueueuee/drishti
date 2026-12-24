@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "reserve-03",
+    "field": "http_status",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:25:00Z",
+    "value": 429
+  }
+]

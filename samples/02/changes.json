@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "transform",
+    "partition": "p1",
+    "run": "t1",
+    "time": "2026-12-18T08:34:00Z",
+    "field": "required_columns",
+    "value": 8
+  }
+]

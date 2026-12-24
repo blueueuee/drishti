@@ -1,0 +1,22 @@
+[
+  {
+    "actual": 391,
+    "asset": "belt:w",
+    "critical": false,
+    "delay_minutes": 12,
+    "expected": 724,
+    "partition": "night-Q4",
+    "sla_minutes": 5,
+    "time": "2026-12-20T23:28:00Z"
+  },
+  {
+    "actual": 391,
+    "asset": "dispatch.v7",
+    "critical": true,
+    "delay_minutes": 12,
+    "expected": 724,
+    "partition": "night-Q4",
+    "sla_minutes": 5,
+    "time": "2026-12-20T23:48:00Z"
+  }
+]

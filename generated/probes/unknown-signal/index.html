@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-61XE+75CdL3reo1oDy7VNS4ew25Yooquognettfn9Bw='; style-src 'sha256-MSpdxukLi5VbVR4L+1ZsiK/tShlWaBJmZABw4eGNoiI='; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Drishti | Incident review</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:20px;width:min(1160px,100%);background:#f2f5f6;color:#163247;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+header{justify-content:space-between;margin-bottom:16px;color:#096b60;font-size:14px}
+header strong{letter-spacing:3px}main{background:#102f42;color:#f9fcff;padding:clamp(16px,3vw,35px);border-radius:14px}
+h1{font-size:clamp(23px,3vw,35px);line-height:1.18;max-width:42ch;margin:12px 0 24px;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;border-top:1px solid #486171;padding-top:16px}
+.stats b{font-size:19px}small{display:block;color:#a7e5db;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+nav{padding:14px 2px}a{color:#00675c;text-underline-offset:3px;font-weight:600}
+nav a{text-decoration:none}a:hover{text-decoration:underline}section{margin-bottom:16px;border:1px solid #d7e1e6;background:white;border-radius:12px;padding:clamp(14px,2vw,24px)}
+h2,h3,p{margin:0 0 10px}h2{font-size:21px}h3{font-size:17px}section p:last-child{margin-bottom:0}
+article,details{border-top:1px solid #e0e7ec;padding:12px 0}article details{border:0;padding:5px 0 0}
+summary{cursor:pointer;color:#17475c;font-weight:600}summary:hover{color:#007061}
+dl{display:grid;grid-template-columns:minmax(80px,23%) minmax(0,1fr);gap:5px 10px;margin:.5rem 0}
+dt,.muted,output{color:#506879}dd{margin:0}dl dl{margin:0}.item+.item{border-top:1px dotted #b9c8ce}
+.warn{border-left:5px solid #ba690d;background:#fffbef}.badge,.ref{display:inline-block;padding:2px 7px;background:#edf2f6;border-radius:5px;font-size:14px;font-weight:650}
+.supported,.ref{background:#e3f4ef;color:#096050}.unresolved{background:#fff0cf;color:#804000}.ref{text-decoration:none;margin:2px 1px}
+:target{outline:3px solid #008879;outline-offset:3px}article:target{background:#f0faf7}article,section{scroll-margin:12px}
+.filters{margin-bottom:12px;display:none}.enhanced .filters{display:flex}
+input,select,button{border:1px solid #afbfc8;border-radius:6px;background:white;color:#163247;padding:7px 10px;font:inherit;max-width:100%}
+button{cursor:pointer}button:hover{background:#e3f4ef}time{font:14px ui-monospace,monospace}
+[hidden]{display:none!important}ul{padding-left:22px}li+li{margin-top:6px}
+@media(max-width:570px){body{padding:10px}.row{gap:6px 10px}dl dl{display:block}.stats{grid-template-columns:1fr 1fr}}
+@media print{.enhanced .filters,nav{display:none}main{background:white;color:black;padding:0}small{color:black}article{break-inside:avoid}}
+</style></head><body id="top"><header><strong>DRISHTI</strong>Read-only incident review</header><main>invoice_materialization/batch-603/2026-12-21T16:50:00Z<h1>Unable to verify the reported alert</h1><div class="stats"><div><small>status</small><b>inconclusive</b></div><div><small>severity</small><b>unknown</b></div><div><small>confidence</small><b>low</b></div><div><small>classification</small><b>inconclusive</b></div><div><small>Tool reads</small><b>3</b></div></div></main><nav aria-label="Report sections"><a href="#impact">Impact</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#trace">Investigation</a><a href="#evidence">Evidence</a></nav><section class="warn"><h2>Evidence gaps</h2><ul><li>No measurement contract for this alert kind</li></ul></section><section id="impact"><h2>Impact on invoice_materialization</h2><p><b>72 of 72 rows</b> · 3 min delay against a 7 min limit <a class="ref" href="#E2">E2</a></p><p>Affected assets &nbsp; —</p><p class="muted">Unresolved checks or contradictory evidence limit the conclusion. A critical SLA breach raises severity to high.</p><details><summary>Signal and detection</summary><div class="item"><dl><dt>ref</dt><dd><a class="ref" href="#E1">E1</a></dd><dt>asset</dt><dd>invoice_materialization</dd><dt>partition</dt><dd>batch-603</dd><dt>kind</dt><dd>unknown</dd><dt>alerts</dt><dd>volume-A</dd><dt>text</dt><dd>Free text withheld</dd></dl></div><div class="item"><dl><dt>ref</dt><dd><a class="ref" href="#E2">E2</a></dd><dt>asset</dt><dd>invoice_materialization</dd><dt>partition</dt><dd>batch-603</dd><dt>time</dt><dd>2026-12-21T16:50:00Z</dd><dt>actual</dt><dd>72</dd><dt>expected</dt><dd>72</dd><dt>sla minutes</dt><dd>7</dd><dt>delay minutes</dt><dd>3</dd><dt>critical</dt><dd>True</dd></dl></div></details><details><summary>Dependency transfers</summary>—</details><details><summary>Resource usage</summary><dl><dt>model</dt><dd>RSEO symbolic 3.1</dd><dt>model invocations</dt><dd>1</dd><dt>tokens</dt><dd>0</dd><dt>external calls</dt><dd>0</dd><dt>tool calls</dt><dd>3</dd><dt>bytes read</dt><dd>365</dd><dt>records returned</dt><dd>2</dd><dt>elapsed ms</dt><dd>19.719</dd><dt>cpu ms</dt><dd>31.25</dd><dt>peak python bytes</dt><dd>14398</dd></dl></details><details><summary>Additional diagnostic fields</summary><dl><dt>incident</dt><dd>—</dd><dt>requested symptoms</dt><dd>—</dd><dt>unexplained symptoms</dt><dd>—</dd><dt>failure domains</dt><dd>—</dd><dt>review state</dt><dd>Human review only</dd><dt>duplicate alerts</dt><dd>0</dd><dt>classes</dt><dd>—</dd><dt>impact evidence</dt><dd>—</dd><dt>first observed</dt><dd>—</dd><dt>downstream</dt><dd>—</dd><dt>causes</dt><dd>—</dd><dt>mode</dt><dd>adaptive</dd><dt>usage policy</dt><dd><dl><dt>read limit</dt><dd>12</dd><dt>costs</dt><dd><dl><dt>logs</dt><dd>2</dd><dt>profiles</dt><dd>3</dd><dt>changes</dt><dd>1</dd><dt>code</dt><dd>2</dd><dt>manifests</dt><dd>1</dd></dl></dd></dl></dd></dl></details></section><section id="hypotheses" data-search><h2>Hypotheses</h2><p>None recorded.</p></section><section><details><summary>Attempt selection and candidate history</summary>—</details></section><section id="timeline" data-search><h2>Timeline</h2><div class="row filters"><input type="search" aria-label="Search Timeline" placeholder="Search timeline"><select aria-label="Filter Timeline by assets"><option value="">All assets</option><option value="invoice_materialization">invoice_materialization</option></select><button type="button">Clear</button><output aria-live="polite"></output></div><article data-group="invoice_materialization"><div class="row"><time>2026-12-21T16:50:00Z</time><b>invoice_materialization</b><span>metrics</span><span></span><a class="ref" href="#E2">E2</a></div></article></section><section id="trace" data-search><h2>Investigation trace</h2><div class="row filters"><input type="search" aria-label="Search Investigation trace" placeholder="Search investigation trace"><select aria-label="Filter Investigation trace by tools"><option value="">All tools</option><option value="edges">edges</option><option value="metrics">metrics</option><option value="signal">signal</option></select><button type="button">Clear</button><output aria-live="polite"></output></div><article data-group="signal"><div class="row"><b>1. signal</b><span>Identify reported asset and partition</span><span class="badge">retrieved</span></div><a class="ref" href="#E1">E1</a><details><summary>Read details</summary><dl><dt>tool</dt><dd>signal</dd><dt>filters</dt><dd>—</dd><dt>reason</dt><dd>Identify reported asset and partition</dd><dt>refs</dt><dd><a class="ref" href="#E1">E1</a></dd><dt>bytes read</dt><dd>130</dd><dt>status</dt><dd>retrieved</dd></dl></details></article><article data-group="metrics"><div class="row"><b>2. metrics</b><span>Check exported volume and freshness contracts</span><span class="badge">retrieved</span></div><a class="ref" href="#E2">E2</a><details><summary>Read details</summary><dl><dt>tool</dt><dd>metrics</dd><dt>filters</dt><dd><dl><dt>partition</dt><dd>batch-603</dd></dl></dd><dt>reason</dt><dd>Check exported volume and freshness contracts</dd><dt>refs</dt><dd><a class="ref" href="#E2">E2</a></dd><dt>bytes read</dt><dd>233</dd><dt>status</dt><dd>retrieved</dd></dl></details></article><article data-group="edges"><div class="row"><b>3. edges</b><span>Map upstream causes and downstream exposure</span><span class="badge">empty</span></div>—<details><summary>Read details</summary><dl><dt>tool</dt><dd>edges</dd><dt>filters</dt><dd>—</dd><dt>reason</dt><dd>Map upstream causes and downstream exposure</dd><dt>refs</dt><dd>—</dd><dt>bytes read</dt><dd>2</dd><dt>status</dt><dd>empty</dd></dl></details></article></section><section id="evidence" data-search><h2>Evidence</h2><div class="row filters"><input type="search" aria-label="Search Evidence" placeholder="Search evidence"><select aria-label="Filter Evidence by sources"><option value="">All sources</option><option value="metrics">metrics</option><option value="signal">signal</option></select><button type="button">Clear</button><output aria-live="polite"></output></div><article id="E1" tabindex="-1" data-group="signal"><div class="row"><b>E1</b><span>signal.json · row 1</span><a href="#top">Overview ↑</a></div><dl><dt>source</dt><dd>signal</dd><dt>row</dt><dd>1</dd><dt>asset</dt><dd>invoice_materialization</dd><dt>partition</dt><dd>batch-603</dd><dt>kind</dt><dd>unknown</dd><dt>alerts</dt><dd>volume-A</dd><dt>text</dt><dd>Free text withheld</dd></dl></article><article id="E2" tabindex="-1" data-group="metrics"><div class="row"><b>E2</b><span>metrics.json · row 1</span><a href="#top">Overview ↑</a></div><dl><dt>source</dt><dd>metrics</dd><dt>row</dt><dd>1</dd><dt>asset</dt><dd>invoice_materialization</dd><dt>partition</dt><dd>batch-603</dd><dt>time</dt><dd>2026-12-21T16:50:00Z</dd><dt>actual</dt><dd>72</dd><dt>expected</dt><dd>72</dd><dt>sla minutes</dt><dd>7</dd><dt>delay minutes</dt><dd>3</dd><dt>critical</dt><dd>True</dd></dl></article></section><script>
+'use strict';
+const launch = document.querySelector?.('#run');
+if (launch) launch.addEventListener('click', () => {
+  const budget = document.querySelector('#budget');
+  if (!budget.reportValidity()) return;
+  location.search = new URLSearchParams({case:document.querySelector('#case').value,budget:budget.value});
+});
+const groups = new Map();
+for (const section of document.querySelectorAll('section[data-search]')) {
+  const input = section.querySelector('input');
+  const select = section.querySelector('select');
+  if (!input || !select) continue;
+  const rows = Array.from(section.querySelectorAll('article'));
+  const output = section.querySelector('output');
+  const index = rows.map(row => row.textContent.toLowerCase());
+  function filter() {
+    const term = input.value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach((row,i) => {
+      row.hidden = (select.value !== '' && row.dataset.group !== select.value) || !index[i].includes(term);
+      if (!row.hidden) shown++;
+    });
+    output.textContent = shown + ' of ' + rows.length;
+  }
+  function reset() {
+    input.value = select.value = '';
+    filter();
+  }
+  groups.set(section.id, reset);
+  input.addEventListener('input',filter);
+  select.addEventListener('change',filter);
+  section.querySelector('button').addEventListener('click',reset);
+  filter();
+}
+document.documentElement.classList.add('enhanced');
+function reveal(hash) {
+  if (!/^#E[0-9]+$/.test(hash)) return;
+  const row = document.getElementById(hash.slice(1));
+  if (!row) return;
+  if (row.hidden) groups.get('evidence')();
+  row.scrollIntoView({block:'start'});
+  row.focus({preventScroll:true});
+}
+window.addEventListener('hashchange',() => reveal(location.hash));
+document.addEventListener('click',event => {
+  const link = event.target.closest('a.ref');
+  if (link) reveal(link.hash);
+});
+reveal(location.hash);
+</script></body></html>

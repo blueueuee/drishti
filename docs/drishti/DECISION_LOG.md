@@ -88,3 +88,7 @@ D001–D005 record team governance and documentation decisions. The official pro
 | Risks | Proposed mechanisms in analysis could be treated as finalized decisions prematurely. |
 | Affected tasks | T01–T10 |
 | Conditions for reconsideration | Follow the relevant roadmap stage and record its approved decision with supporting evidence. |
+
+## D006 | Level 1 delivery, 24 December 2026
+
+The team requested reuse of the supplied working Python implementation, fixes for diagnosis and a local combined dashboard, with redesign deferred. Keep the symbolic planner, typed read-only snapshots and SQLite demonstration. Serve the existing report on loopback. The trade-off is an explicit adapter contract for provider exports. The agent has no remediation authority. See the technical design and the Level 1 development log.

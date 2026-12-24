@@ -105,3 +105,7 @@ When a status changes, update its checkbox, the active task, the date and the hi
 | 2026-12-18 | Initialized the roadmap under [D001](DECISION_LOG.md#d001). Opened T01 for requirements extraction. | 0/12 (0%) |
 | 2026-12-18 | Set T01 to Under Review at the project owner's request. Recorded reported analytical completion and pending audit import and independent repository verification. | 0/12 (0%) |
 | 2026-12-18 | Imported the supplied audit, cross-checked the five-page organizer PDF, drafted acceptance criteria and recorded Q01–Q15. Resolved the source-access blocker. Independent verification of the committed documents remains pending. | 0/12 (0%) |
+
+## Level 1 branch update | 24 December 2026
+
+The roadmap above records the original planning state. D006 documents the supplied implementation and authorized Level 1 changes. T08–T12 are under review for Level 1 only. See [development](11_DEVELOPMENT_LOG.md) and [evaluation](12_EVALUATION_REPORT.md). No full-roadmap completion is asserted. Official input compatibility is still open under Q02 and Q03.

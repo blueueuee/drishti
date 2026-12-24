@@ -1,0 +1,8 @@
+[
+  {
+    "asset": "invoice_materialization",
+    "partition": "batch-603",
+    "run": "attempt-3",
+    "time": "2026-12-21T16:46:00Z"
+  }
+]

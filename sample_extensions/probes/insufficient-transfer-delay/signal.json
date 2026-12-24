@@ -1,0 +1,8 @@
+{
+  "alerts": [
+    "volume-A"
+  ],
+  "asset": "ledger",
+  "kind": "freshness",
+  "partition": "batch-603"
+}

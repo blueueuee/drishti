@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "ingest",
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-18T08:30:00Z",
+    "status": "ok",
+    "version": "v1"
+  },
+  {
+    "asset": "transform",
+    "partition": "p1",
+    "run": "t1",
+    "time": "2026-12-18T09:00:00Z",
+    "status": "ok",
+    "version": "v1"
+  },
+  {
+    "asset": "report",
+    "partition": "p1",
+    "run": "r1",
+    "time": "2026-12-18T09:30:00Z",
+    "status": "failed",
+    "version": "v2"
+  }
+]

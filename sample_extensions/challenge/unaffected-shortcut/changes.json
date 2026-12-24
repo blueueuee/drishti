@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "dock_scan",
+    "field": "timeout",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:02:00Z",
+    "value": 600
+  }
+]
