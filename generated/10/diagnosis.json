@@ -1,0 +1,206 @@
+{
+  "incident_id": "report/p1/2026-12-18T09:35:00Z",
+  "incident": false,
+  "requested_symptoms": [],
+  "unexplained_symptoms": [],
+  "failure_domains": [],
+  "review_state": "Human review only",
+  "signal": {
+    "ref": "E1",
+    "asset": "report",
+    "partition": "p1",
+    "kind": "volume",
+    "alerts": [
+      "a",
+      "a"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 1,
+  "detection": [
+    {
+      "ref": "E4",
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 100,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 2,
+      "critical": true
+    }
+  ],
+  "status": "false alarm",
+  "summary": "Reported contract met at observation time",
+  "classification": "false alarm",
+  "classes": [],
+  "severity": "none",
+  "impact": [],
+  "impact_evidence": [],
+  "first_observed": null,
+  "dependencies": [
+    {
+      "ref": "E5",
+      "src": "ingest",
+      "dst": "transform",
+      "affected": false
+    },
+    {
+      "ref": "E6",
+      "src": "transform",
+      "dst": "report",
+      "affected": false
+    }
+  ],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [],
+  "confidence": "high",
+  "rationale": "The measured alert contract was satisfied at the observation time. A critical SLA breach raises severity to high.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-18T08:35:00Z",
+      "source": "metrics",
+      "asset": "ingest",
+      "ref": "E2"
+    },
+    {
+      "time": "2026-12-18T09:05:00Z",
+      "source": "metrics",
+      "asset": "transform",
+      "ref": "E3"
+    },
+    {
+      "time": "2026-12-18T09:35:00Z",
+      "source": "metrics",
+      "asset": "report",
+      "ref": "E4"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 157,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "bytes_read": 637,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "bytes_read": 167,
+      "status": "retrieved"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "report",
+      "partition": "p1",
+      "kind": "volume",
+      "alerts": [
+        "a",
+        "a"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:35:00Z",
+      "actual": 100,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 2,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:05:00Z",
+      "actual": 100,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 2,
+      "critical": false
+    },
+    "E4": {
+      "source": "metrics",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 100,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 2,
+      "critical": true
+    },
+    "E5": {
+      "source": "edges",
+      "row": 1,
+      "src": "ingest",
+      "dst": "transform",
+      "affected": false
+    },
+    "E6": {
+      "source": "edges",
+      "row": 2,
+      "src": "transform",
+      "dst": "report",
+      "affected": false
+    }
+  },
+  "updates": [],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 3.1",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 961,
+    "records_returned": 6,
+    "elapsed_ms": 6.471,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 17045
+  }
+}

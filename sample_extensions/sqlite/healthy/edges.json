@@ -1,0 +1,20 @@
+[
+  {
+    "consumed_at": "2026-12-21T08:10:00Z",
+    "dst": "transform",
+    "dst_run": "t1",
+    "expected_rows": 60,
+    "input_rows": 60,
+    "src": "ingest",
+    "src_run": "i1"
+  },
+  {
+    "consumed_at": "2026-12-21T08:30:00Z",
+    "dst": "report",
+    "dst_run": "r1",
+    "expected_rows": 60,
+    "input_rows": 60,
+    "src": "transform",
+    "src_run": "t1"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "affected": false,
+    "dst": "dispatch.v7",
+    "src": "dock_scan"
+  },
+  {
+    "affected": true,
+    "dst": "belt:w",
+    "src": "dock_scan"
+  },
+  {
+    "affected": true,
+    "dst": "dispatch.v7",
+    "src": "belt:w"
+  }
+]

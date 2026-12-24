@@ -1,0 +1,12 @@
+[
+  {
+    "actual": 72,
+    "asset": "invoice_materialization",
+    "critical": true,
+    "delay_minutes": 3,
+    "expected": 72,
+    "partition": "batch-603",
+    "sla_minutes": 7,
+    "time": "2026-12-21T16:50:00Z"
+  }
+]

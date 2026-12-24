@@ -1,0 +1,12 @@
+[
+  {
+    "asset": "invoice_materialization",
+    "delay_minutes": 15,
+    "event": "delay",
+    "field": "duration",
+    "lost_rows": 0,
+    "partition": "batch-603",
+    "run": "attempt-4",
+    "time": "2026-12-21T16:47:00Z"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "ingest",
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-18T08:04:00Z",
+    "field": "timeout",
+    "value": 900
+  }
+]

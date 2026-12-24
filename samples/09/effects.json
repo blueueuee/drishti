@@ -1,0 +1,12 @@
+[
+  {
+    "asset": "report",
+    "partition": "p1",
+    "run": "r1",
+    "time": "2026-12-18T09:30:00Z",
+    "event": "blocked",
+    "field": "exceptions",
+    "lost_rows": 100,
+    "delay_minutes": 20
+  }
+]

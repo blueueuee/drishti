@@ -1,0 +1,6 @@
+healthy false alarm Reported contract met at observation time 3 reads
+fanout diagnosed Join multiplied rows under a uniqueness contract at transform / t1 10 reads
+recovered false alarm Reported contract met at observation time 3 reads
+retry_failure diagnosed Join multiplied rows under a uniqueness contract at transform / t2 10 reads
+schema diagnosed Required columns missing at ingest / i1 9 reads
+duplicate diagnosed Duplicate keys exceeded data contract at ingest / i1 9 reads

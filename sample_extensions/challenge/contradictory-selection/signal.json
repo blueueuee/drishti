@@ -1,0 +1,10 @@
+{
+  "alerts": [
+    "late",
+    "late",
+    "count"
+  ],
+  "asset": "dispatch.v7",
+  "partition": "night-Q4",
+  "text": "Warehouse dispatch board stalled"
+}

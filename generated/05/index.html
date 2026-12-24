@@ -1,0 +1,778 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-w6rrxMP9pNOZ44afJCH9qRbSIwG2ZonYAOx+W1YlkUY='; script-src 'sha256-hDvAMG56c58o6aRcEg88UWlJF27S6Br9ZRNdDpnAICg='; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drishti | Investigation record</title><style>
+:root{color-scheme:dark;background:#0e1014;color:#f0f1f3;font:16px/1.6 system-ui}
+body{max-width:900px;margin:5vw auto;padding:0 5vw}
+h1{font-size:clamp(28px,4vw,54px);line-height:1.12;letter-spacing:-.035em}
+h2{margin-top:2.5em}a,small,output{color:#adcaed}
+nav,form{display:flex;gap:16px;flex-wrap:wrap;margin:1em 0}
+input,button,select{font:inherit;padding:.4em .7em;max-width:100%;border-radius:.5em}
+summary,button{cursor:pointer}
+pre{white-space:pre-wrap;font-size:.9em;margin:1em 0}
+article,details{background:#181c23;padding:1em;margin:.75em 0;border-radius:.6em}
+body,pre{overflow-wrap:anywhere}article:target{outline:2px solid #adcaed}
+@media print{:root{background:white;color:black}nav,form{display:none}article,details{background:white}a,small{color:black}}
+</style><body><small>DRISHTI &nbsp; / &nbsp; INVESTIGATION RECORD</small><h1>Conditional attribution · Access denied with expired credentials at ingest / i1</h1><p>diagnosed · high · medium confidence</p><nav><a href="#hypotheses">Hypotheses</a><a href="#trace">Trace</a><a href="#evidence">Evidence</a></nav><h2 id="rationale">Rationale</h2><p>Conditional on the failed run preventing publication. Direct effect or consumption evidence is incomplete. A critical SLA breach raises severity to high.</p><h2 id="missing">Missing</h2><p>None recorded.</p><h2 id="detection">Detection</h2><details><summary>2026-12-18T09:35:00Z</summary><pre>{
+  &quot;ref&quot;: &quot;E4&quot;,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:35:00Z&quot;,
+  &quot;actual&quot;: 0,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 20,
+  &quot;critical&quot;: true
+}</pre></details><h2 id="hypotheses">Hypotheses</h2><details><summary>Access denied with expired credentials</summary><a href="#E7">E7</a> <a href="#E10">E10</a> <a href="#E13">E13</a> <a href="#E14">E14</a> <a href="#E8">E8</a> <a href="#E11">E11</a> <a href="#E9">E9</a> <a href="#E12">E12</a> <a href="#E5">E5</a> <a href="#E6">E6</a> <a href="#E2">E2</a> <a href="#E3">E3</a> <a href="#E4">E4</a><pre>{
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;run&quot;: &quot;i1&quot;,
+  &quot;code&quot;: &quot;F5&quot;,
+  &quot;rule&quot;: &quot;F5&quot;,
+  &quot;mechanism&quot;: &quot;Access denied with expired credentials&quot;,
+  &quot;explained&quot;: [
+    &quot;volume&quot;
+  ],
+  &quot;basis&quot;: &quot;conditional&quot;,
+  &quot;occurrence&quot;: &quot;supported&quot;,
+  &quot;applicability&quot;: &quot;selected&quot;,
+  &quot;propagation&quot;: &quot;observed&quot;,
+  &quot;path&quot;: [
+    &quot;ingest&quot;,
+    &quot;transform&quot;,
+    &quot;report&quot;
+  ],
+  &quot;verdict&quot;: &quot;supported&quot;,
+  &quot;symptom_paths&quot;: {
+    &quot;volume&quot;: [
+      &quot;ingest&quot;,
+      &quot;transform&quot;,
+      &quot;report&quot;
+    ]
+  },
+  &quot;refs&quot;: [
+    &quot;E7&quot;,
+    &quot;E10&quot;,
+    &quot;E13&quot;,
+    &quot;E14&quot;,
+    &quot;E8&quot;,
+    &quot;E11&quot;,
+    &quot;E9&quot;,
+    &quot;E12&quot;,
+    &quot;E5&quot;,
+    &quot;E6&quot;,
+    &quot;E2&quot;,
+    &quot;E3&quot;,
+    &quot;E4&quot;
+  ]
+}</pre></details><h2 id="timeline">Timeline</h2><details><summary>2026-12-18T08:04:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T08:04:00Z&quot;,
+  &quot;source&quot;: &quot;changes&quot;,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;ref&quot;: &quot;E14&quot;
+}</pre></details><details><summary>2026-12-18T08:29:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T08:29:00Z&quot;,
+  &quot;source&quot;: &quot;logs&quot;,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;ref&quot;: &quot;E13&quot;
+}</pre></details><details><summary>2026-12-18T08:30:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T08:30:00Z&quot;,
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;ref&quot;: &quot;E7&quot;
+}</pre></details><details><summary>2026-12-18T08:34:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T08:34:00Z&quot;,
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;ref&quot;: &quot;E10&quot;
+}</pre></details><details><summary>2026-12-18T08:35:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T08:35:00Z&quot;,
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;ref&quot;: &quot;E2&quot;
+}</pre></details><details><summary>2026-12-18T09:00:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:00:00Z&quot;,
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;ref&quot;: &quot;E8&quot;
+}</pre></details><details><summary>2026-12-18T09:04:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:04:00Z&quot;,
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;ref&quot;: &quot;E11&quot;
+}</pre></details><details><summary>2026-12-18T09:05:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:05:00Z&quot;,
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;ref&quot;: &quot;E3&quot;
+}</pre></details><details><summary>2026-12-18T09:30:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:30:00Z&quot;,
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;ref&quot;: &quot;E9&quot;
+}</pre></details><details><summary>2026-12-18T09:34:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:34:00Z&quot;,
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;ref&quot;: &quot;E12&quot;
+}</pre></details><details><summary>2026-12-18T09:35:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:35:00Z&quot;,
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;ref&quot;: &quot;E4&quot;
+}</pre></details><h2 id="updates">Updates</h2><details><summary>report</summary><a href="#E9">E9</a> <a href="#E12">E12</a><pre>{
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;decision&quot;: &quot;Compare possible producers&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;pairs&quot;: [
+        &quot;r1 vs [other]&quot;
+      ],
+      &quot;checks&quot;: [
+        &quot;producer&quot;
+      ],
+      &quot;cost&quot;: 1
+    }
+  ],
+  &quot;refs&quot;: [
+    &quot;E9&quot;,
+    &quot;E12&quot;
+  ]
+}</pre></details><details><summary>transform</summary><a href="#E8">E8</a> <a href="#E11">E11</a><pre>{
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;decision&quot;: &quot;Compare possible producers&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;pairs&quot;: [
+        &quot;t1 vs [other]&quot;
+      ],
+      &quot;checks&quot;: [
+        &quot;producer&quot;
+      ],
+      &quot;cost&quot;: 1
+    }
+  ],
+  &quot;refs&quot;: [
+    &quot;E8&quot;,
+    &quot;E11&quot;
+  ]
+}</pre></details><details><summary>ingest</summary><a href="#E7">E7</a> <a href="#E10">E10</a><pre>{
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;decision&quot;: &quot;Compare possible producers&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;pairs&quot;: [
+        &quot;i1 vs [other]&quot;
+      ],
+      &quot;checks&quot;: [
+        &quot;producer&quot;
+      ],
+      &quot;cost&quot;: 1
+    }
+  ],
+  &quot;refs&quot;: [
+    &quot;E7&quot;,
+    &quot;E10&quot;
+  ]
+}</pre></details><details><summary>report</summary><a href="#E9">E9</a> <a href="#E12">E12</a><pre>{
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;run&quot;: &quot;r1&quot;,
+  &quot;opened&quot;: [],
+  &quot;refs&quot;: [
+    &quot;E9&quot;,
+    &quot;E12&quot;
+  ]
+}</pre></details><details><summary>transform</summary><a href="#E8">E8</a> <a href="#E11">E11</a><pre>{
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;opened&quot;: [],
+  &quot;refs&quot;: [
+    &quot;E8&quot;,
+    &quot;E11&quot;
+  ]
+}</pre></details><details><summary>ingest</summary><a href="#E7">E7</a> <a href="#E10">E10</a><pre>{
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;run&quot;: &quot;i1&quot;,
+  &quot;opened&quot;: [
+    &quot;F5&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;E7&quot;,
+    &quot;E10&quot;
+  ]
+}</pre></details><details><summary>Access denied with expired credentials</summary><a href="#E7">E7</a> <a href="#E10">E10</a> <a href="#E13">E13</a> <a href="#E14">E14</a> <a href="#E8">E8</a> <a href="#E11">E11</a> <a href="#E9">E9</a> <a href="#E12">E12</a> <a href="#E5">E5</a> <a href="#E6">E6</a> <a href="#E2">E2</a> <a href="#E3">E3</a> <a href="#E4">E4</a><pre>{
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;run&quot;: &quot;i1&quot;,
+  &quot;decision&quot;: &quot;supported&quot;,
+  &quot;mechanism&quot;: &quot;Access denied with expired credentials&quot;,
+  &quot;refs&quot;: [
+    &quot;E7&quot;,
+    &quot;E10&quot;,
+    &quot;E13&quot;,
+    &quot;E14&quot;,
+    &quot;E8&quot;,
+    &quot;E11&quot;,
+    &quot;E9&quot;,
+    &quot;E12&quot;,
+    &quot;E5&quot;,
+    &quot;E6&quot;,
+    &quot;E2&quot;,
+    &quot;E3&quot;,
+    &quot;E4&quot;
+  ]
+}</pre></details><h2 id="trace">Trace</h2><details><summary>Identify reported asset and partition</summary><a href="#E1">E1</a><pre>{
+  &quot;tool&quot;: &quot;signal&quot;,
+  &quot;filters&quot;: {},
+  &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+  &quot;refs&quot;: [
+    &quot;E1&quot;
+  ],
+  &quot;bytes_read&quot;: 157,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><details><summary>Check exported volume and freshness contracts</summary><a href="#E2">E2</a> <a href="#E3">E3</a> <a href="#E4">E4</a><pre>{
+  &quot;tool&quot;: &quot;metrics&quot;,
+  &quot;filters&quot;: {
+    &quot;partition&quot;: &quot;p1&quot;
+  },
+  &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+  &quot;refs&quot;: [
+    &quot;E2&quot;,
+    &quot;E3&quot;,
+    &quot;E4&quot;
+  ],
+  &quot;bytes_read&quot;: 634,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><details><summary>Map upstream causes and downstream exposure</summary><a href="#E5">E5</a> <a href="#E6">E6</a><pre>{
+  &quot;tool&quot;: &quot;edges&quot;,
+  &quot;filters&quot;: {},
+  &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+  &quot;refs&quot;: [
+    &quot;E5&quot;,
+    &quot;E6&quot;
+  ],
+  &quot;bytes_read&quot;: 165,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><details><summary>Enumerate attempts in the observed partition</summary><a href="#E7">E7</a> <a href="#E8">E8</a> <a href="#E9">E9</a><pre>{
+  &quot;tool&quot;: &quot;runs&quot;,
+  &quot;filters&quot;: {
+    &quot;partition&quot;: &quot;p1&quot;
+  },
+  &quot;reason&quot;: &quot;Enumerate attempts in the observed partition&quot;,
+  &quot;refs&quot;: [
+    &quot;E7&quot;,
+    &quot;E8&quot;,
+    &quot;E9&quot;
+  ],
+  &quot;bytes_read&quot;: 480,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><details><summary>Resolve producer identities across the partition</summary><a href="#E10">E10</a> <a href="#E11">E11</a> <a href="#E12">E12</a><pre>{
+  &quot;tool&quot;: &quot;manifests&quot;,
+  &quot;filters&quot;: {
+    &quot;partition&quot;: &quot;p1&quot;
+  },
+  &quot;reason&quot;: &quot;Resolve producer identities across the partition&quot;,
+  &quot;refs&quot;: [
+    &quot;E10&quot;,
+    &quot;E11&quot;,
+    &quot;E12&quot;
+  ],
+  &quot;bytes_read&quot;: 347,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><details><summary>Test outstanding conditions for this attempt</summary><a href="#E13">E13</a><pre>{
+  &quot;tool&quot;: &quot;logs&quot;,
+  &quot;filters&quot;: {
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;i1&quot;
+  },
+  &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+  &quot;refs&quot;: [
+    &quot;E13&quot;
+  ],
+  &quot;bytes_read&quot;: 159,
+  &quot;status&quot;: &quot;retrieved&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore logs&quot;
+      ],
+      &quot;cost&quot;: 2
+    },
+    {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore profiles&quot;
+      ],
+      &quot;cost&quot;: 3
+    }
+  ],
+  &quot;policy&quot;: &quot;adaptive&quot;,
+  &quot;alternatives&quot;: [
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;run&quot;: &quot;i1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    }
+  ]
+}</pre></details><details><summary>Test outstanding conditions for this attempt</summary><a href="#E14">E14</a><pre>{
+  &quot;tool&quot;: &quot;changes&quot;,
+  &quot;filters&quot;: {
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;i1&quot;
+  },
+  &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+  &quot;refs&quot;: [
+    &quot;E14&quot;
+  ],
+  &quot;bytes_read&quot;: 160,
+  &quot;status&quot;: &quot;retrieved&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;pairs&quot;: [
+        &quot;F5 holds vs fails&quot;,
+        &quot;F5b holds vs fails&quot;
+      ],
+      &quot;checks&quot;: [
+        &quot;expired&quot;,
+        &quot;policy_denied&quot;
+      ],
+      &quot;cost&quot;: 1
+    },
+    {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore profiles&quot;
+      ],
+      &quot;cost&quot;: 3
+    }
+  ],
+  &quot;policy&quot;: &quot;adaptive&quot;,
+  &quot;alternatives&quot;: [
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;run&quot;: &quot;i1&quot;,
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;separation&quot;: &quot;2&quot;,
+      &quot;coverage&quot;: &quot;2&quot;
+    }
+  ]
+}</pre></details><details><summary>Test outstanding conditions for this attempt</summary><pre>{
+  &quot;tool&quot;: &quot;logs&quot;,
+  &quot;filters&quot;: {
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;r1&quot;
+  },
+  &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+  &quot;refs&quot;: [],
+  &quot;bytes_read&quot;: 159,
+  &quot;status&quot;: &quot;empty&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore logs&quot;
+      ],
+      &quot;cost&quot;: 2
+    },
+    {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore profiles&quot;
+      ],
+      &quot;cost&quot;: 3
+    }
+  ],
+  &quot;policy&quot;: &quot;adaptive&quot;,
+  &quot;alternatives&quot;: [
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;run&quot;: &quot;i1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    }
+  ]
+}</pre></details><details><summary>Test outstanding conditions for this attempt</summary><pre>{
+  &quot;tool&quot;: &quot;logs&quot;,
+  &quot;filters&quot;: {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;t1&quot;
+  },
+  &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+  &quot;refs&quot;: [],
+  &quot;bytes_read&quot;: 159,
+  &quot;status&quot;: &quot;empty&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore logs&quot;
+      ],
+      &quot;cost&quot;: 2
+    },
+    {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore profiles&quot;
+      ],
+      &quot;cost&quot;: 3
+    }
+  ],
+  &quot;policy&quot;: &quot;adaptive&quot;,
+  &quot;alternatives&quot;: [
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/2&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;run&quot;: &quot;i1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    }
+  ]
+}</pre></details><details><summary>Test outstanding conditions for this attempt</summary><pre>{
+  &quot;tool&quot;: &quot;profiles&quot;,
+  &quot;filters&quot;: {
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;i1&quot;
+  },
+  &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+  &quot;refs&quot;: [],
+  &quot;bytes_read&quot;: 4,
+  &quot;status&quot;: &quot;empty&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore profiles&quot;
+      ],
+      &quot;cost&quot;: 3
+    }
+  ],
+  &quot;policy&quot;: &quot;adaptive&quot;,
+  &quot;alternatives&quot;: [
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;run&quot;: &quot;i1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    }
+  ]
+}</pre></details><details><summary>Test outstanding conditions for this attempt</summary><pre>{
+  &quot;tool&quot;: &quot;profiles&quot;,
+  &quot;filters&quot;: {
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;r1&quot;
+  },
+  &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+  &quot;refs&quot;: [],
+  &quot;bytes_read&quot;: 4,
+  &quot;status&quot;: &quot;empty&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore profiles&quot;
+      ],
+      &quot;cost&quot;: 3
+    }
+  ],
+  &quot;policy&quot;: &quot;adaptive&quot;,
+  &quot;alternatives&quot;: [
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    }
+  ]
+}</pre></details><details><summary>Test outstanding conditions for this attempt</summary><pre>{
+  &quot;tool&quot;: &quot;profiles&quot;,
+  &quot;filters&quot;: {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;t1&quot;
+  },
+  &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+  &quot;refs&quot;: [],
+  &quot;bytes_read&quot;: 4,
+  &quot;status&quot;: &quot;empty&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;pairs&quot;: [],
+      &quot;checks&quot;: [
+        &quot;explore profiles&quot;
+      ],
+      &quot;cost&quot;: 3
+    }
+  ],
+  &quot;policy&quot;: &quot;adaptive&quot;,
+  &quot;alternatives&quot;: [
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;separation&quot;: &quot;0&quot;,
+      &quot;coverage&quot;: &quot;1/3&quot;
+    }
+  ]
+}</pre></details><h2 id="usage">Usage</h2><details><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;RSEO symbolic 3.1&quot;,
+  &quot;model_invocations&quot;: 1,
+  &quot;tokens&quot;: 0,
+  &quot;external_calls&quot;: 0,
+  &quot;tool_calls&quot;: 12,
+  &quot;bytes_read&quot;: 2432,
+  &quot;records_returned&quot;: 14,
+  &quot;elapsed_ms&quot;: 22.181,
+  &quot;cpu_ms&quot;: 15.625,
+  &quot;peak_python_bytes&quot;: 46742
+}</pre></details><section id="evidence"><h2>Evidence</h2><form><input type="search" aria-label="Search evidence" placeholder="Search evidence"><select aria-label="Source"><option value="">All sources</option><option>changes</option><option>edges</option><option>logs</option><option>manifests</option><option>metrics</option><option>runs</option><option>signal</option></select><button type="button">Reset</button><output></output></form><article id="E1" tabindex="-1" data-group="signal"><strong>E1 · signal</strong><pre>{
+  &quot;source&quot;: &quot;signal&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;kind&quot;: &quot;volume&quot;,
+  &quot;alerts&quot;: [
+    &quot;a&quot;,
+    &quot;a&quot;
+  ],
+  &quot;text&quot;: &quot;Free text withheld&quot;
+}</pre></article><article id="E2" tabindex="-1" data-group="metrics"><strong>E2 · metrics</strong><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T08:35:00Z&quot;,
+  &quot;actual&quot;: 0,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 20,
+  &quot;critical&quot;: false
+}</pre></article><article id="E3" tabindex="-1" data-group="metrics"><strong>E3 · metrics</strong><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:05:00Z&quot;,
+  &quot;actual&quot;: 0,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 20,
+  &quot;critical&quot;: false
+}</pre></article><article id="E4" tabindex="-1" data-group="metrics"><strong>E4 · metrics</strong><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:35:00Z&quot;,
+  &quot;actual&quot;: 0,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 20,
+  &quot;critical&quot;: true
+}</pre></article><article id="E5" tabindex="-1" data-group="edges"><strong>E5 · edges</strong><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 1,
+  &quot;src&quot;: &quot;ingest&quot;,
+  &quot;dst&quot;: &quot;transform&quot;,
+  &quot;affected&quot;: true
+}</pre></article><article id="E6" tabindex="-1" data-group="edges"><strong>E6 · edges</strong><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 2,
+  &quot;src&quot;: &quot;transform&quot;,
+  &quot;dst&quot;: &quot;report&quot;,
+  &quot;affected&quot;: true
+}</pre></article><article id="E7" tabindex="-1" data-group="runs"><strong>E7 · runs</strong><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T08:30:00Z&quot;,
+  &quot;run&quot;: &quot;i1&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;version&quot;: &quot;v1&quot;
+}</pre></article><article id="E8" tabindex="-1" data-group="runs"><strong>E8 · runs</strong><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:00:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;version&quot;: &quot;v1&quot;
+}</pre></article><article id="E9" tabindex="-1" data-group="runs"><strong>E9 · runs</strong><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:30:00Z&quot;,
+  &quot;run&quot;: &quot;r1&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;version&quot;: &quot;v1&quot;
+}</pre></article><article id="E10" tabindex="-1" data-group="manifests"><strong>E10 · manifests</strong><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T08:34:00Z&quot;,
+  &quot;run&quot;: &quot;i1&quot;
+}</pre></article><article id="E11" tabindex="-1" data-group="manifests"><strong>E11 · manifests</strong><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:04:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;
+}</pre></article><article id="E12" tabindex="-1" data-group="manifests"><strong>E12 · manifests</strong><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:34:00Z&quot;,
+  &quot;run&quot;: &quot;r1&quot;
+}</pre></article><article id="E13" tabindex="-1" data-group="logs"><strong>E13 · logs</strong><pre>{
+  &quot;source&quot;: &quot;logs&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T08:29:00Z&quot;,
+  &quot;run&quot;: &quot;i1&quot;,
+  &quot;field&quot;: &quot;denied&quot;,
+  &quot;value&quot;: 3
+}</pre></article><article id="E14" tabindex="-1" data-group="changes"><strong>E14 · changes</strong><pre>{
+  &quot;source&quot;: &quot;changes&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T08:04:00Z&quot;,
+  &quot;run&quot;: &quot;i1&quot;,
+  &quot;field&quot;: &quot;expired&quot;,
+  &quot;value&quot;: 1
+}</pre></article></section><script>
+for (const panel of document.querySelectorAll('#evidence')) {
+  const input=panel.querySelector('input'),select=panel.querySelector('select')
+  if (!input || !select) continue
+  const items=panel.querySelectorAll('article'), output=panel.querySelector('output')
+  function filter(){
+    let count=0
+    for(const row of items){
+      row.hidden=!!((select.value && row.dataset.group!==select.value) ||
+        !row.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))
+      if(!row.hidden) count++
+    }
+    output.textContent=count+' of '+items.length
+  }
+  function reset(){input.value=select.value='';filter()}
+  function follow(){
+    if(!/^#E[0-9]+$/.test(location.hash))return
+    const record=document.getElementById(location.hash.slice(1))
+    if(record){reset();record.focus();record.scrollIntoView()}
+  }
+  input.addEventListener('input',filter)
+  select.addEventListener('change',filter)
+  panel.querySelector('button').addEventListener('click',reset)
+  window.addEventListener('hashchange',follow)
+  filter()
+  follow()
+}
+</script></body></html>

@@ -1,0 +1,12 @@
+[
+  {
+    "src": "ingest",
+    "dst": "transform",
+    "affected": true
+  },
+  {
+    "src": "transform",
+    "dst": "report",
+    "affected": true
+  }
+]

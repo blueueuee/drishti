@@ -1,0 +1,10 @@
+{
+  "asset": "report",
+  "partition": "p1",
+  "kind": "volume",
+  "text": "Check the published parcel count",
+  "alerts": [
+    "a",
+    "a"
+  ]
+}

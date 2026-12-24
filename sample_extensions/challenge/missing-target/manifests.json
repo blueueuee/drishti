@@ -1,0 +1,14 @@
+[
+  {
+    "asset": "belt:w",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:26:00Z"
+  },
+  {
+    "asset": "dispatch.v7",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:46:00Z"
+  }
+]

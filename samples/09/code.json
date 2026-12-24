@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "report",
+    "partition": "p1",
+    "run": "r1",
+    "time": "2026-12-18T08:05:00Z",
+    "version": "v2",
+    "revision": "rev-v2"
+  }
+]

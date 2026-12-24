@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-w6rrxMP9pNOZ44afJCH9qRbSIwG2ZonYAOx+W1YlkUY='; script-src 'sha256-hDvAMG56c58o6aRcEg88UWlJF27S6Br9ZRNdDpnAICg='; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drishti | Investigation record</title><style>
+:root{color-scheme:dark;background:#0e1014;color:#f0f1f3;font:16px/1.6 system-ui}
+body{max-width:900px;margin:5vw auto;padding:0 5vw}
+h1{font-size:clamp(28px,4vw,54px);line-height:1.12;letter-spacing:-.035em}
+h2{margin-top:2.5em}a,small,output{color:#adcaed}
+nav,form{display:flex;gap:16px;flex-wrap:wrap;margin:1em 0}
+input,button,select{font:inherit;padding:.4em .7em;max-width:100%;border-radius:.5em}
+summary,button{cursor:pointer}
+pre{white-space:pre-wrap;font-size:.9em;margin:1em 0}
+article,details{background:#181c23;padding:1em;margin:.75em 0;border-radius:.6em}
+body,pre{overflow-wrap:anywhere}article:target{outline:2px solid #adcaed}
+@media print{:root{background:white;color:black}nav,form{display:none}article,details{background:white}a,small{color:black}}
+</style><body><small>DRISHTI &nbsp; / &nbsp; INVESTIGATION RECORD</small><h1>Reported contract met at observation time</h1><p>false alarm · none · high confidence</p><nav><a href="#hypotheses">Hypotheses</a><a href="#trace">Trace</a><a href="#evidence">Evidence</a></nav><h2 id="rationale">Rationale</h2><p>The measured alert contract was satisfied at the observation time. A critical SLA breach raises severity to high.</p><h2 id="missing">Missing</h2><p>None recorded.</p><h2 id="detection">Detection</h2><details><summary>2026-12-18T09:35:00Z</summary><pre>{
+  &quot;ref&quot;: &quot;E4&quot;,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:35:00Z&quot;,
+  &quot;actual&quot;: 100,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 2,
+  &quot;critical&quot;: true
+}</pre></details><h2 id="hypotheses">Hypotheses</h2><p>None recorded.</p><h2 id="timeline">Timeline</h2><details><summary>2026-12-18T08:35:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T08:35:00Z&quot;,
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;ref&quot;: &quot;E2&quot;
+}</pre></details><details><summary>2026-12-18T09:05:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:05:00Z&quot;,
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;ref&quot;: &quot;E3&quot;
+}</pre></details><details><summary>2026-12-18T09:35:00Z</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-18T09:35:00Z&quot;,
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;ref&quot;: &quot;E4&quot;
+}</pre></details><h2 id="updates">Updates</h2><p>None recorded.</p><h2 id="trace">Trace</h2><details><summary>Identify reported asset and partition</summary><a href="#E1">E1</a><pre>{
+  &quot;tool&quot;: &quot;signal&quot;,
+  &quot;filters&quot;: {},
+  &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+  &quot;refs&quot;: [
+    &quot;E1&quot;
+  ],
+  &quot;bytes_read&quot;: 157,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><details><summary>Check exported volume and freshness contracts</summary><a href="#E2">E2</a> <a href="#E3">E3</a> <a href="#E4">E4</a><pre>{
+  &quot;tool&quot;: &quot;metrics&quot;,
+  &quot;filters&quot;: {
+    &quot;partition&quot;: &quot;p1&quot;
+  },
+  &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+  &quot;refs&quot;: [
+    &quot;E2&quot;,
+    &quot;E3&quot;,
+    &quot;E4&quot;
+  ],
+  &quot;bytes_read&quot;: 637,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><details><summary>Map upstream causes and downstream exposure</summary><a href="#E5">E5</a> <a href="#E6">E6</a><pre>{
+  &quot;tool&quot;: &quot;edges&quot;,
+  &quot;filters&quot;: {},
+  &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+  &quot;refs&quot;: [
+    &quot;E5&quot;,
+    &quot;E6&quot;
+  ],
+  &quot;bytes_read&quot;: 167,
+  &quot;status&quot;: &quot;retrieved&quot;
+}</pre></details><h2 id="usage">Usage</h2><details><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;RSEO symbolic 3.1&quot;,
+  &quot;model_invocations&quot;: 1,
+  &quot;tokens&quot;: 0,
+  &quot;external_calls&quot;: 0,
+  &quot;tool_calls&quot;: 3,
+  &quot;bytes_read&quot;: 961,
+  &quot;records_returned&quot;: 6,
+  &quot;elapsed_ms&quot;: 6.471,
+  &quot;cpu_ms&quot;: 0.0,
+  &quot;peak_python_bytes&quot;: 17045
+}</pre></details><section id="evidence"><h2>Evidence</h2><form><input type="search" aria-label="Search evidence" placeholder="Search evidence"><select aria-label="Source"><option value="">All sources</option><option>edges</option><option>metrics</option><option>signal</option></select><button type="button">Reset</button><output></output></form><article id="E1" tabindex="-1" data-group="signal"><strong>E1 · signal</strong><pre>{
+  &quot;source&quot;: &quot;signal&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;kind&quot;: &quot;volume&quot;,
+  &quot;alerts&quot;: [
+    &quot;a&quot;,
+    &quot;a&quot;
+  ],
+  &quot;text&quot;: &quot;Free text withheld&quot;
+}</pre></article><article id="E2" tabindex="-1" data-group="metrics"><strong>E2 · metrics</strong><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T08:35:00Z&quot;,
+  &quot;actual&quot;: 100,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 2,
+  &quot;critical&quot;: false
+}</pre></article><article id="E3" tabindex="-1" data-group="metrics"><strong>E3 · metrics</strong><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:05:00Z&quot;,
+  &quot;actual&quot;: 100,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 2,
+  &quot;critical&quot;: false
+}</pre></article><article id="E4" tabindex="-1" data-group="metrics"><strong>E4 · metrics</strong><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-18T09:35:00Z&quot;,
+  &quot;actual&quot;: 100,
+  &quot;expected&quot;: 100,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 2,
+  &quot;critical&quot;: true
+}</pre></article><article id="E5" tabindex="-1" data-group="edges"><strong>E5 · edges</strong><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 1,
+  &quot;src&quot;: &quot;ingest&quot;,
+  &quot;dst&quot;: &quot;transform&quot;,
+  &quot;affected&quot;: false
+}</pre></article><article id="E6" tabindex="-1" data-group="edges"><strong>E6 · edges</strong><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 2,
+  &quot;src&quot;: &quot;transform&quot;,
+  &quot;dst&quot;: &quot;report&quot;,
+  &quot;affected&quot;: false
+}</pre></article></section><script>
+for (const panel of document.querySelectorAll('#evidence')) {
+  const input=panel.querySelector('input'),select=panel.querySelector('select')
+  if (!input || !select) continue
+  const items=panel.querySelectorAll('article'), output=panel.querySelector('output')
+  function filter(){
+    let count=0
+    for(const row of items){
+      row.hidden=!!((select.value && row.dataset.group!==select.value) ||
+        !row.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))
+      if(!row.hidden) count++
+    }
+    output.textContent=count+' of '+items.length
+  }
+  function reset(){input.value=select.value='';filter()}
+  function follow(){
+    if(!/^#E[0-9]+$/.test(location.hash))return
+    const record=document.getElementById(location.hash.slice(1))
+    if(record){reset();record.focus();record.scrollIntoView()}
+  }
+  input.addEventListener('input',filter)
+  select.addEventListener('change',filter)
+  panel.querySelector('button').addEventListener('click',reset)
+  window.addEventListener('hashchange',follow)
+  filter()
+  follow()
+}
+</script></body></html>

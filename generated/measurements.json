@@ -1,0 +1,530 @@
+{
+  "python": "3.12.10",
+  "system": "Windows",
+  "runs": [
+    {
+      "case": "01",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F1"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2449,
+      "records_returned": 14,
+      "elapsed_ms": 46.523,
+      "cpu_ms": 46.875,
+      "peak_python_bytes": 254910
+    },
+    {
+      "case": "01",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F1"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 2102,
+      "records_returned": 11,
+      "elapsed_ms": 20.919,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 46024
+    },
+    {
+      "case": "02",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F2"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2482,
+      "records_returned": 14,
+      "elapsed_ms": 22.84,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 48047
+    },
+    {
+      "case": "02",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F2"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 2135,
+      "records_returned": 11,
+      "elapsed_ms": 15.762,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 42738
+    },
+    {
+      "case": "03",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F3"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 13,
+      "bytes_read": 3128,
+      "records_returned": 16,
+      "elapsed_ms": 24.698,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 50417
+    },
+    {
+      "case": "03",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F3"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2781,
+      "records_returned": 13,
+      "elapsed_ms": 15.194,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 44914
+    },
+    {
+      "case": "04",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F4"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2774,
+      "records_returned": 14,
+      "elapsed_ms": 24.569,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 46794
+    },
+    {
+      "case": "04",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F4"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 2427,
+      "records_returned": 11,
+      "elapsed_ms": 15.475,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 42576
+    },
+    {
+      "case": "05",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F5"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2432,
+      "records_returned": 14,
+      "elapsed_ms": 22.181,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 46742
+    },
+    {
+      "case": "05",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F5"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 2085,
+      "records_returned": 11,
+      "elapsed_ms": 15.263,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 42585
+    },
+    {
+      "case": "06",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F6"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2478,
+      "records_returned": 14,
+      "elapsed_ms": 23.528,
+      "cpu_ms": 31.25,
+      "peak_python_bytes": 47040
+    },
+    {
+      "case": "06",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F6"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 2131,
+      "records_returned": 11,
+      "elapsed_ms": 17.665,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 42450
+    },
+    {
+      "case": "07",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F7"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2458,
+      "records_returned": 14,
+      "elapsed_ms": 33.739,
+      "cpu_ms": 31.25,
+      "peak_python_bytes": 46692
+    },
+    {
+      "case": "07",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F7"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 2111,
+      "records_returned": 11,
+      "elapsed_ms": 18.441,
+      "cpu_ms": 31.25,
+      "peak_python_bytes": 42307
+    },
+    {
+      "case": "08",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F8"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 2452,
+      "records_returned": 14,
+      "elapsed_ms": 25.367,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 46584
+    },
+    {
+      "case": "08",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F8"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 2105,
+      "records_returned": 11,
+      "elapsed_ms": 15.444,
+      "cpu_ms": 0.0,
+      "peak_python_bytes": 41928
+    },
+    {
+      "case": "09",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F9"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 10,
+      "bytes_read": 2509,
+      "records_returned": 16,
+      "elapsed_ms": 21.775,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 42795
+    },
+    {
+      "case": "09",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F9"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 9,
+      "bytes_read": 2162,
+      "records_returned": 13,
+      "elapsed_ms": 12.281,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 38210
+    },
+    {
+      "case": "10",
+      "mode": "adaptive",
+      "match": true,
+      "status": "false alarm",
+      "classes": [],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 3,
+      "bytes_read": 961,
+      "records_returned": 6,
+      "elapsed_ms": 6.471,
+      "cpu_ms": 0.0,
+      "peak_python_bytes": 17045
+    },
+    {
+      "case": "10",
+      "mode": "latest",
+      "match": true,
+      "status": "false alarm",
+      "classes": [],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 3,
+      "bytes_read": 961,
+      "records_returned": 6,
+      "elapsed_ms": 3.779,
+      "cpu_ms": 0.0,
+      "peak_python_bytes": 17162
+    },
+    {
+      "case": "11",
+      "mode": "adaptive",
+      "match": true,
+      "status": "inconclusive",
+      "classes": [],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 17,
+      "bytes_read": 4899,
+      "records_returned": 19,
+      "elapsed_ms": 42.428,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 60871
+    },
+    {
+      "case": "11",
+      "mode": "latest",
+      "match": false,
+      "status": "diagnosed",
+      "classes": [
+        "F8"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 3409,
+      "records_returned": 12,
+      "elapsed_ms": 15.389,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 45361
+    },
+    {
+      "case": "12",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F3"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 13,
+      "bytes_read": 4091,
+      "records_returned": 17,
+      "elapsed_ms": 25.45,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 52575
+    },
+    {
+      "case": "12",
+      "mode": "latest",
+      "match": false,
+      "status": "diagnosed",
+      "classes": [
+        "F8"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 11,
+      "bytes_read": 3409,
+      "records_returned": 12,
+      "elapsed_ms": 16.381,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 44424
+    },
+    {
+      "case": "13",
+      "mode": "adaptive",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F5",
+        "F7"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 13,
+      "bytes_read": 3492,
+      "records_returned": 17,
+      "elapsed_ms": 30.007,
+      "cpu_ms": 31.25,
+      "peak_python_bytes": 53044
+    },
+    {
+      "case": "13",
+      "mode": "latest",
+      "match": true,
+      "status": "diagnosed",
+      "classes": [
+        "F5",
+        "F7"
+      ],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 12,
+      "bytes_read": 3145,
+      "records_returned": 14,
+      "elapsed_ms": 16.669,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 47786
+    },
+    {
+      "case": "14",
+      "mode": "adaptive",
+      "match": true,
+      "status": "inconclusive",
+      "classes": [],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 14,
+      "bytes_read": 2569,
+      "records_returned": 15,
+      "elapsed_ms": 22.197,
+      "cpu_ms": 0.0,
+      "peak_python_bytes": 47227
+    },
+    {
+      "case": "14",
+      "mode": "latest",
+      "match": true,
+      "status": "inconclusive",
+      "classes": [],
+      "model": "RSEO symbolic 3.1",
+      "model_invocations": 1,
+      "tokens": 0,
+      "external_calls": 0,
+      "tool_calls": 13,
+      "bytes_read": 2222,
+      "records_returned": 12,
+      "elapsed_ms": 14.166,
+      "cpu_ms": 15.625,
+      "peak_python_bytes": 42547
+    }
+  ]
+}

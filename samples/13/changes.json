@@ -1,0 +1,18 @@
+[
+  {
+    "asset": "ingest",
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-18T08:04:00Z",
+    "field": "expired",
+    "value": 1
+  },
+  {
+    "asset": "transform",
+    "partition": "p1",
+    "run": "t1",
+    "time": "2026-12-18T08:34:00Z",
+    "field": "retries_left",
+    "value": 0
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "asset": "ingest",
+    "field": "required_columns",
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-21T08:00:00Z",
+    "value": 3
+  },
+  {
+    "asset": "ingest",
+    "field": "allowed_nulls",
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-21T08:00:00Z",
+    "value": 0
+  },
+  {
+    "asset": "ingest",
+    "field": "allowed_duplicates",
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-21T08:00:00Z",
+    "value": 0
+  },
+  {
+    "asset": "transform",
+    "field": "unique_required",
+    "partition": "p1",
+    "run": "t1",
+    "time": "2026-12-21T08:10:00Z",
+    "value": 1
+  },
+  {
+    "asset": "transform",
+    "field": "preserve_rows",
+    "partition": "p1",
+    "run": "t1",
+    "time": "2026-12-21T08:10:00Z",
+    "value": 1
+  },
+  {
+    "asset": "transform",
+    "field": "unique_required",
+    "partition": "p1",
+    "run": "t2",
+    "time": "2026-12-21T08:20:00Z",
+    "value": 1
+  },
+  {
+    "asset": "transform",
+    "field": "preserve_rows",
+    "partition": "p1",
+    "run": "t2",
+    "time": "2026-12-21T08:20:00Z",
+    "value": 1
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "asset": "ingest",
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-18T08:34:00Z"
+  },
+  {
+    "asset": "report",
+    "partition": "p1",
+    "run": "r1",
+    "time": "2026-12-18T09:34:00Z"
+  }
+]

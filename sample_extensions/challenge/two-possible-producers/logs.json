@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "belt:w",
+    "field": "memory_peak",
+    "partition": "night-Q4",
+    "run": "late-retry",
+    "time": "2026-12-20T23:26:00Z",
+    "value": 1025
+  }
+]

@@ -1,0 +1,696 @@
+{
+  "incident_id": "dispatch.v7/night-Q4/2026-12-20T23:48:00Z",
+  "incident": true,
+  "requested_symptoms": [
+    "freshness",
+    "volume"
+  ],
+  "unexplained_symptoms": [
+    "freshness"
+  ],
+  "failure_domains": [
+    "Infrastructure"
+  ],
+  "review_state": "Human review only",
+  "signal": {
+    "ref": "E1",
+    "asset": "dispatch.v7",
+    "partition": "night-Q4",
+    "kind": "unspecified",
+    "alerts": [
+      "late",
+      "late",
+      "count"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 1,
+  "detection": [
+    {
+      "ref": "E3",
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    }
+  ],
+  "status": "diagnosed",
+  "summary": "Conditional attribution \u00b7 Memory limit exceeded at belt:w / late-retry \u00b7 Unexplained freshness",
+  "classification": "F6",
+  "classes": [
+    "F6"
+  ],
+  "severity": "high",
+  "impact": [
+    "belt:w",
+    "dispatch.v7"
+  ],
+  "impact_evidence": [
+    {
+      "ref": "E2",
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:28:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": false
+    },
+    {
+      "ref": "E3",
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    }
+  ],
+  "first_observed": "belt:w",
+  "dependencies": [
+    {
+      "ref": "E4",
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": true
+    }
+  ],
+  "downstream": [],
+  "causes": [
+    "Memory limit exceeded at belt:w / late-retry"
+  ],
+  "hypotheses": [
+    {
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "run": "late-retry",
+      "code": "F6",
+      "rule": "F6",
+      "mechanism": "Memory limit exceeded",
+      "explained": [
+        "volume"
+      ],
+      "basis": "conditional",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "belt:w",
+        "dispatch.v7"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "volume": [
+          "belt:w",
+          "dispatch.v7"
+        ]
+      },
+      "refs": [
+        "E7",
+        "E8",
+        "E10",
+        "E11",
+        "E6",
+        "E9",
+        "E4",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "confidence": "medium",
+  "rationale": "Conditional on the failed run preventing publication. Direct effect or consumption evidence is incomplete. A critical SLA breach raises severity to high.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-20T23:04:00Z",
+      "source": "changes",
+      "asset": "belt:w",
+      "ref": "E11"
+    },
+    {
+      "time": "2026-12-20T23:25:00Z",
+      "source": "runs",
+      "asset": "belt:w",
+      "ref": "E5"
+    },
+    {
+      "time": "2026-12-20T23:26:00Z",
+      "source": "logs",
+      "asset": "belt:w",
+      "ref": "E10"
+    },
+    {
+      "time": "2026-12-20T23:27:00Z",
+      "source": "runs",
+      "asset": "belt:w",
+      "ref": "E7"
+    },
+    {
+      "time": "2026-12-20T23:27:00Z",
+      "source": "manifests",
+      "asset": "belt:w",
+      "ref": "E8"
+    },
+    {
+      "time": "2026-12-20T23:28:00Z",
+      "source": "metrics",
+      "asset": "belt:w",
+      "ref": "E2"
+    },
+    {
+      "time": "2026-12-20T23:45:00Z",
+      "source": "runs",
+      "asset": "dispatch.v7",
+      "ref": "E6"
+    },
+    {
+      "time": "2026-12-20T23:46:00Z",
+      "source": "manifests",
+      "asset": "dispatch.v7",
+      "ref": "E9"
+    },
+    {
+      "time": "2026-12-20T23:48:00Z",
+      "source": "metrics",
+      "asset": "dispatch.v7",
+      "ref": "E3"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 165,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "bytes_read": 439,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E4"
+      ],
+      "bytes_read": 85,
+      "status": "retrieved"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "bytes_read": 534,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E8",
+        "E9"
+      ],
+      "bytes_read": 257,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "belt:w",
+        "partition": "night-Q4",
+        "run": "late-retry"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E10"
+      ],
+      "bytes_read": 179,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "belt:w",
+          "run": "late-retry",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "belt:w",
+        "partition": "night-Q4",
+        "run": "late-retry"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E11"
+      ],
+      "bytes_read": 350,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F6 holds vs fails"
+          ],
+          "checks": [
+            "memory_limit"
+          ],
+          "cost": 1
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "belt:w",
+          "run": "late-retry",
+          "source": "changes",
+          "separation": "1",
+          "coverage": "1"
+        }
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 179,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "belt:w",
+          "run": "late-retry",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "belt:w",
+        "partition": "night-Q4",
+        "run": "late-retry"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 165,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "belt:w",
+          "run": "late-retry",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 165,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "kind": "unspecified",
+      "alerts": [
+        "late",
+        "late",
+        "count"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:28:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    },
+    "E4": {
+      "source": "edges",
+      "row": 1,
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": true
+    },
+    "E5": {
+      "source": "runs",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:25:00Z",
+      "run": "try-A",
+      "status": "failed",
+      "version": "build-22"
+    },
+    "E6": {
+      "source": "runs",
+      "row": 2,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:45:00Z",
+      "run": "try-A",
+      "status": "ok",
+      "version": "build-22"
+    },
+    "E7": {
+      "source": "runs",
+      "row": 3,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:27:00Z",
+      "run": "late-retry",
+      "status": "failed",
+      "version": "build-22"
+    },
+    "E8": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:27:00Z",
+      "run": "late-retry"
+    },
+    "E9": {
+      "source": "manifests",
+      "row": 2,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:46:00Z",
+      "run": "try-A"
+    },
+    "E10": {
+      "source": "logs",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:26:00Z",
+      "run": "late-retry",
+      "field": "memory_peak",
+      "value": 1025
+    },
+    "E11": {
+      "source": "changes",
+      "row": 2,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:04:00Z",
+      "run": "late-retry",
+      "field": "memory_limit",
+      "value": 1024
+    }
+  },
+  "updates": [
+    {
+      "asset": "dispatch.v7",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "try-A vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E6",
+        "E9"
+      ]
+    },
+    {
+      "asset": "belt:w",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "late-retry vs [other]",
+            "late-retry vs try-A",
+            "try-A vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E5",
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "opened": [],
+      "refs": [
+        "E6",
+        "E9"
+      ]
+    },
+    {
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "decision": "Excluded by producer selection",
+      "refs": [
+        "E5",
+        "E8"
+      ]
+    },
+    {
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "run": "late-retry",
+      "opened": [
+        "F6"
+      ],
+      "refs": [
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "asset": "belt:w",
+      "run": "late-retry",
+      "decision": "supported",
+      "mechanism": "Memory limit exceeded",
+      "refs": [
+        "E7",
+        "E8",
+        "E10",
+        "E11",
+        "E6",
+        "E9",
+        "E4",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 3.1",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 10,
+    "bytes_read": 2518,
+    "records_returned": 11,
+    "elapsed_ms": 25.817,
+    "cpu_ms": 31.25,
+    "peak_python_bytes": 39534
+  }
+}

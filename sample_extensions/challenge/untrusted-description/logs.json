@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "dispatch.v7",
+    "field": "denied",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:43:00Z",
+    "value": 1
+  }
+]

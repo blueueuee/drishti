@@ -1,0 +1,32 @@
+[
+  {
+    "asset": "ingest",
+    "partition": "p1",
+    "time": "2026-12-18T08:35:00Z",
+    "actual": 100,
+    "expected": 100,
+    "sla_minutes": 10,
+    "delay_minutes": 2,
+    "critical": false
+  },
+  {
+    "asset": "transform",
+    "partition": "p1",
+    "time": "2026-12-18T09:05:00Z",
+    "actual": 100,
+    "expected": 100,
+    "sla_minutes": 10,
+    "delay_minutes": 2,
+    "critical": false
+  },
+  {
+    "asset": "report",
+    "partition": "p1",
+    "time": "2026-12-18T09:35:00Z",
+    "actual": 0,
+    "expected": 100,
+    "sla_minutes": 10,
+    "delay_minutes": 20,
+    "critical": true
+  }
+]

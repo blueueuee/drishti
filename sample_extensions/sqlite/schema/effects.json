@@ -1,0 +1,12 @@
+[
+  {
+    "asset": "ingest",
+    "delay_minutes": 0,
+    "event": "quarantine",
+    "field": "matched_columns",
+    "lost_rows": 60,
+    "partition": "p1",
+    "run": "i1",
+    "time": "2026-12-21T08:02:00Z"
+  }
+]

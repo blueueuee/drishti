@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "reserve-03",
+    "field": "retries_left",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:03:00Z",
+    "value": 0
+  }
+]

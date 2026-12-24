@@ -1,0 +1,12 @@
+[
+  {
+    "consumed_at": "2026-12-21T16:46:00Z",
+    "dst": "ledger",
+    "dst_run": "final",
+    "due_at": "2026-12-21T16:30:00Z",
+    "expected_rows": 72,
+    "input_rows": 72,
+    "src": "invoice_materialization",
+    "src_run": "attempt-4"
+  }
+]

@@ -88,3 +88,19 @@ D001–D005 record team governance and documentation decisions. The official pro
 | Risks | Proposed mechanisms in analysis could be treated as finalized decisions prematurely. |
 | Affected tasks | T01–T10 |
 | Conditions for reconsideration | Follow the relevant roadmap stage and record its approved decision with supporting evidence. |
+
+## D006 | Level 1 delivery, 24 December 2026
+
+The team requested reuse of the supplied working Python implementation, fixes for diagnosis and a local combined dashboard, with redesign deferred. Keep the symbolic planner, typed read-only snapshots and SQLite demonstration. Serve the existing report on loopback. The trade-off is an explicit adapter contract for provider exports. The agent has no remediation authority. See the technical design and the Level 1 development log.
+
+## D007 | Investigation studio, 24 December 2026
+
+The team requested an original, multi-view interface with Blender interaction on a new branch. Keep the reviewed Python diagnosis engine and serve a new browser client on loopback. The catalog, report and recovery routes are read-only. The interface separates selection, diagnosis, chronology and evidence. Use local assets and a graphics fallback for machines without WebGL. Static exports remain a separate CLI feature.
+
+## D008 | Guided homepage, 24 December 2026
+
+Separate the homepage from the case catalog. The illustrated parcel walkthrough uses a bundled SQLite example and links to its computed report. Educational descriptions live in the browser only. The engine never uses them for diagnosis.
+
+## D009 | Single application, 24 December 2026
+
+The team requested removal of the original frontend after integration checks. Studio is the only application. Portable HTML exports now use a separate document template for offline review. The scroll prompt and chapter transitions use whitespace. Pointer focus brackets highlight controls.

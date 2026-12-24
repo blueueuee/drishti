@@ -1,0 +1,18 @@
+[
+  {
+    "asset": "belt:w",
+    "field": "allowed_nulls",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:04:00Z",
+    "value": 5
+  },
+  {
+    "asset": "belt:w",
+    "field": "allowed_nulls",
+    "partition": "night-Q4",
+    "run": "try-A",
+    "time": "2026-12-20T23:04:00Z",
+    "value": 9
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "alerts": [
+    "volume-A"
+  ],
+  "asset": "invoice_materialization",
+  "kind": "unknown",
+  "partition": "batch-603"
+}
