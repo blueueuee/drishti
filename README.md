@@ -4,21 +4,15 @@ A late parcel report has two upstream failures. Which attempt explains the missi
 
 ## Run in one command
 
-Run `python server.py --open` in this folder or double-click **Start_Drishti.cmd** on Windows. The local dashboard and Python backend share http://127.0.0.1:8765/. No separate frontend build is required. Use Python 3.10+ and stop with Ctrl+C.
+Extract the entire archive. With Python 3.10+ installed, double-click **Start_Drishti.cmd** on Windows or run `python server.py --open`. Open [Drishti](http://127.0.0.1:8770/) and leave the terminal running. Ctrl+C stops the app. Use `--port 8771` if the default port is busy.
 
-Choose an incident and click **Investigate**. The server reads the snapshot again on every request. The JSON link repeats the same investigation, so resource measurements may vary.
+The browser and read-only API share one local server. No build, keys or cloud services are required. The default case uses a local SQLite example. To inspect your own compatible snapshot, run `python server.py --snapshot "path/to/snapshot" --open`.
 
-| Demonstration | What to check |
-|---|---|
-| sqlite/fanout | A SQLite join over 60 synthetic rows produces 75. Quarantine leaves zero published rows. |
-| 11 and 12 | Changing only the manifest changes which attempt the evidence supports. Both investigate missing rows. Neither establishes the cause of the delay. |
-| probes/late-full-transfer | All 72 rows arrived, but the transfer missed its due time by 15 minutes. |
-| probes/effect-after-consumption | The recorded effect is too late to explain the report. |
-| Recovery demo | One duplicate and a healthy observation ten minutes later. |
+1. On Overview, drag the optical assembly and try **Explode view**. Choose **Investigate** to inspect the current case or **Browse cases** to select another.
+2. In Diagnosis, open a numbered citation to see the retrieved record. Compare Timeline with Evidence, then export the report as JSON.
+3. Compare samples 11 and 12. Try a read budget of 3 and select **Run again** to see how limited evidence affects attribution.
 
-Use `python server.py --snapshot path/to/snapshot` for a trusted, pre-sanitized external export. Publish complete snapshots between requests. The command selects the folder at startup. The browser cannot supply arbitrary filesystem paths. Use only on a trusted machine. For live judging, the simulator runs actual SQL via `python demo.py --sqlite --console`. A direct feed to an organizer platform requires its endpoint and schema.
-
-[Level 1 presentation](Drishti_Level1_Presentation.pdf) · [Technical design](Drishti_Technical_Design.pdf) · [Usage](USAGE.md)
+The web client lives in studio/. The original Blender scene and authoring scripts are in art/. WebGL 2 renders the exported mesh and a still image is available for unsupported browsers. Anton is bundled under the SIL Open Font License in studio/OFL.txt. Blender is optional for editing the model.
 
 ## Export a standalone report
 

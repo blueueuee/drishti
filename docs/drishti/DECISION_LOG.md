@@ -92,3 +92,7 @@ D001–D005 record team governance and documentation decisions. The official pro
 ## D006 | Level 1 delivery, 24 December 2026
 
 The team requested reuse of the supplied working Python implementation, fixes for diagnosis and a local combined dashboard, with redesign deferred. Keep the symbolic planner, typed read-only snapshots and SQLite demonstration. Serve the existing report on loopback. The trade-off is an explicit adapter contract for provider exports. The agent has no remediation authority. See the technical design and the Level 1 development log.
+
+## D007 | Investigation studio, 24 December 2026
+
+The team requested an original, multi-view interface with Blender interaction on a new branch. Keep the reviewed Python diagnosis engine and serve a new browser client on loopback. The catalog, report and recovery routes are read-only. The interface separates selection, diagnosis, chronology and evidence. Use local assets and a graphics fallback for machines without WebGL. Static exports remain a separate CLI feature.
