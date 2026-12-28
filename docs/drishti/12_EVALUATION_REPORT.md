@@ -6,3 +6,11 @@ Run python refresh.py from the repository root on a clean working copy. The gene
 ## Investigation Studio | 24 December 2026
 
 Branch `frontend/investigation-studio` adds a local web client on port 8770. The investigation engine remains unchanged. Browser checks covered the Blender lens, case switching, diagnosis citations, timeline, evidence and mobile layout. A clean extraction returned 63 reports with 631 total tool calls, respected the three-read limit for sample 12 and identified the transient breach in the recovery sequence. The Python suite passed 74 tests with one skip. These checks cover the bundled fixtures only.
+
+## Level 2 | 27 December 2026
+
+See ../../VERIFICATION.md, level2-strict.txt and level2-benchmark.txt. The 63 current review exports are separate from the archived Level 1 reports.
+
+## 28 December 2026 | Level 2 rerun
+
+99 tests passed, one Windows symlink test skipped. Chrome passed at widths 1366 and 390. At 50 reads, adaptive matched 14/14 original, 20/21 challenge, 8/8 SQLite and 20/20 evidence probes. The 63 packages contain 21 proposed plans across 20 cases, 4 no-change recommendations and 39 requests for further investigation. These are synthetic checks, with no expert grading of the plans. See VERIFICATION.md and USAGE.md in the project root.

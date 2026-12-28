@@ -1,0 +1,277 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Drishti | Engineering review</title><style>body{max-width:880px;margin:4% auto;padding:24px;font:17px/1.55 system-ui;color:#19283a}
+h1{font-size:34px;line-height:1.15}small{letter-spacing:.1em;color:#235679}summary{cursor:pointer;font-weight:bold}
+article,details{border-top:1px solid #ccd7df;padding:14px 0}pre,body{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap}
+a{color:#125990}h2{font-size:22px}@media print{article{break-inside:avoid}}</style><body><small>DRISHTI / ENGINEERING REVIEW</small><h1>Unable to verify the reported alert</h1><p>dispatch.v7/night-Q4/unknown · low confidence · unknown severity</p><b>PENDING · No change applied</b><p>Unresolved checks or contradictory evidence limit the conclusion.</p><h2>Investigate further</h2>Withhold changes until attribution is complete.<p>Need one unambiguous target metric</p><p>Specify the alert kind before dismissing a signal</p><details><summary>Approval</summary><pre>{
+  &quot;status&quot;: &quot;PENDING&quot;,
+  &quot;applied&quot;: false,
+  &quot;history&quot;: []
+}</pre></details><details><summary>Hypotheses</summary><pre>[]</pre></details><details><summary>Timeline</summary><pre>[
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E2&quot;
+  }
+]</pre></details><details><summary>Trace</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;signal&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E1&quot;
+    ],
+    &quot;bytes_read&quot;: 165,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;night-Q4&quot;
+    },
+    &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+    &quot;refs&quot;: [
+      &quot;E2&quot;
+    ],
+    &quot;bytes_read&quot;: 219,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;edges&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+    &quot;refs&quot;: [
+      &quot;E3&quot;
+    ],
+    &quot;bytes_read&quot;: 85,
+    &quot;status&quot;: &quot;retrieved&quot;
+  }
+]</pre></details><details><summary>Updates</summary><pre>[]</pre></details><details><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+  &quot;model_invocations&quot;: 1,
+  &quot;tokens&quot;: 0,
+  &quot;external_calls&quot;: 0,
+  &quot;tool_calls&quot;: 3,
+  &quot;bytes_read&quot;: 469,
+  &quot;records_returned&quot;: 3,
+  &quot;elapsed_ms&quot;: 3.595,
+  &quot;cpu_ms&quot;: 0.0,
+  &quot;peak_python_bytes&quot;: 14762,
+  &quot;integrity_scans&quot;: 2,
+  &quot;integrity_bytes&quot;: 2838,
+  &quot;local_model_calls&quot;: 0
+}</pre></details><details><summary>Advisor</summary><pre>{
+  &quot;mode&quot;: &quot;symbolic&quot;,
+  &quot;context_leads&quot;: [],
+  &quot;suggestions&quot;: [],
+  &quot;calls&quot;: 0,
+  &quot;tokens&quot;: 0
+}</pre></details><h2>Source records</h2><div id="E1"><details><summary>E1 / signal</summary><pre>{
+  &quot;source&quot;: &quot;signal&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;dispatch.v7&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;kind&quot;: &quot;unspecified&quot;,
+  &quot;alerts&quot;: [
+    &quot;late&quot;,
+    &quot;late&quot;,
+    &quot;count&quot;
+  ],
+  &quot;text&quot;: &quot;Free text withheld&quot;
+}</pre></details></div><div id="E2"><details><summary>E2 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+  &quot;actual&quot;: 391,
+  &quot;expected&quot;: 724,
+  &quot;sla_minutes&quot;: 5,
+  &quot;delay_minutes&quot;: 12,
+  &quot;critical&quot;: false
+}</pre></details></div><div id="E3"><details><summary>E3 / edges</summary><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 1,
+  &quot;src&quot;: &quot;belt:w&quot;,
+  &quot;dst&quot;: &quot;dispatch.v7&quot;,
+  &quot;affected&quot;: true
+}</pre></details></div><details><summary>Complete JSON package</summary><pre>{
+  &quot;incident_id&quot;: &quot;dispatch.v7/night-Q4/unknown&quot;,
+  &quot;incident&quot;: null,
+  &quot;requested_symptoms&quot;: [],
+  &quot;unexplained_symptoms&quot;: [],
+  &quot;failure_domains&quot;: [],
+  &quot;review_state&quot;: &quot;PENDING&quot;,
+  &quot;signal&quot;: {
+    &quot;ref&quot;: &quot;E1&quot;,
+    &quot;asset&quot;: &quot;dispatch.v7&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;kind&quot;: &quot;unspecified&quot;,
+    &quot;alerts&quot;: [
+      &quot;late&quot;,
+      &quot;late&quot;,
+      &quot;count&quot;
+    ],
+    &quot;text&quot;: &quot;Free text withheld&quot;
+  },
+  &quot;duplicate_alerts&quot;: 1,
+  &quot;detection&quot;: [],
+  &quot;status&quot;: &quot;inconclusive&quot;,
+  &quot;summary&quot;: &quot;Unable to verify the reported alert&quot;,
+  &quot;classification&quot;: &quot;inconclusive&quot;,
+  &quot;classes&quot;: [],
+  &quot;severity&quot;: &quot;unknown&quot;,
+  &quot;impact&quot;: [],
+  &quot;impact_evidence&quot;: [],
+  &quot;first_observed&quot;: null,
+  &quot;dependencies&quot;: [
+    {
+      &quot;ref&quot;: &quot;E3&quot;,
+      &quot;src&quot;: &quot;belt:w&quot;,
+      &quot;dst&quot;: &quot;dispatch.v7&quot;,
+      &quot;affected&quot;: true
+    }
+  ],
+  &quot;downstream&quot;: [],
+  &quot;causes&quot;: [],
+  &quot;hypotheses&quot;: [],
+  &quot;confidence&quot;: &quot;low&quot;,
+  &quot;severity_factors&quot;: [],
+  &quot;max_loss_percent&quot;: 0,
+  &quot;rationale&quot;: &quot;Unresolved checks or contradictory evidence limit the conclusion.&quot;,
+  &quot;missing&quot;: [
+    &quot;Need one unambiguous target metric&quot;,
+    &quot;Specify the alert kind before dismissing a signal&quot;
+  ],
+  &quot;timeline&quot;: [
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E2&quot;
+    }
+  ],
+  &quot;trace&quot;: [
+    {
+      &quot;tool&quot;: &quot;signal&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E1&quot;
+      ],
+      &quot;bytes_read&quot;: 165,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;metrics&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;night-Q4&quot;
+      },
+      &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+      &quot;refs&quot;: [
+        &quot;E2&quot;
+      ],
+      &quot;bytes_read&quot;: 219,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;edges&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+      &quot;refs&quot;: [
+        &quot;E3&quot;
+      ],
+      &quot;bytes_read&quot;: 85,
+      &quot;status&quot;: &quot;retrieved&quot;
+    }
+  ],
+  &quot;evidence&quot;: {
+    &quot;E1&quot;: {
+      &quot;source&quot;: &quot;signal&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;kind&quot;: &quot;unspecified&quot;,
+      &quot;alerts&quot;: [
+        &quot;late&quot;,
+        &quot;late&quot;,
+        &quot;count&quot;
+      ],
+      &quot;text&quot;: &quot;Free text withheld&quot;
+    },
+    &quot;E2&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+      &quot;actual&quot;: 391,
+      &quot;expected&quot;: 724,
+      &quot;sla_minutes&quot;: 5,
+      &quot;delay_minutes&quot;: 12,
+      &quot;critical&quot;: false
+    },
+    &quot;E3&quot;: {
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;row&quot;: 1,
+      &quot;src&quot;: &quot;belt:w&quot;,
+      &quot;dst&quot;: &quot;dispatch.v7&quot;,
+      &quot;affected&quot;: true
+    }
+  },
+  &quot;updates&quot;: [],
+  &quot;mode&quot;: &quot;adaptive&quot;,
+  &quot;usage_policy&quot;: {
+    &quot;read_limit&quot;: 50,
+    &quot;costs&quot;: {
+      &quot;logs&quot;: 2,
+      &quot;profiles&quot;: 3,
+      &quot;changes&quot;: 1,
+      &quot;code&quot;: 2,
+      &quot;manifests&quot;: 1
+    }
+  },
+  &quot;usage&quot;: {
+    &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+    &quot;model_invocations&quot;: 1,
+    &quot;tokens&quot;: 0,
+    &quot;external_calls&quot;: 0,
+    &quot;tool_calls&quot;: 3,
+    &quot;bytes_read&quot;: 469,
+    &quot;records_returned&quot;: 3,
+    &quot;elapsed_ms&quot;: 3.595,
+    &quot;cpu_ms&quot;: 0.0,
+    &quot;peak_python_bytes&quot;: 14762,
+    &quot;integrity_scans&quot;: 2,
+    &quot;integrity_bytes&quot;: 2838,
+    &quot;local_model_calls&quot;: 0
+  },
+  &quot;recommendation&quot;: {
+    &quot;disposition&quot;: &quot;Investigate further&quot;,
+    &quot;reason&quot;: &quot;Withhold changes until attribution is complete.&quot;,
+    &quot;missing&quot;: [
+      &quot;Need one unambiguous target metric&quot;,
+      &quot;Specify the alert kind before dismissing a signal&quot;
+    ],
+    &quot;plans&quot;: []
+  },
+  &quot;advisor&quot;: {
+    &quot;mode&quot;: &quot;symbolic&quot;,
+    &quot;context_leads&quot;: [],
+    &quot;suggestions&quot;: [],
+    &quot;calls&quot;: 0,
+    &quot;tokens&quot;: 0
+  },
+  &quot;schema_version&quot;: &quot;2.0&quot;,
+  &quot;snapshot_digest&quot;: &quot;611a4a0276c311b989d357efc40c7df42e87c3f71f48ed0fe6c1f080c3a986de&quot;,
+  &quot;created&quot;: &quot;2026-12-28T16:04:54+00:00&quot;,
+  &quot;approval&quot;: {
+    &quot;status&quot;: &quot;PENDING&quot;,
+    &quot;applied&quot;: false,
+    &quot;history&quot;: []
+  },
+  &quot;package_id&quot;: &quot;9fa89457b433b55738f3b3c1985b4b6d&quot;,
+  &quot;version&quot;: 1,
+  &quot;source_key&quot;: &quot;challenge/missing-target&quot;
+}</pre></details></body></html>

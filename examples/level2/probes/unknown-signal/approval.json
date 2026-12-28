@@ -1,0 +1,169 @@
+{
+  "incident_id": "invoice_materialization/batch-603/2026-12-21T16:50:00Z",
+  "incident": null,
+  "requested_symptoms": [],
+  "unexplained_symptoms": [],
+  "failure_domains": [],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "invoice_materialization",
+    "partition": "batch-603",
+    "kind": "unknown",
+    "alerts": [
+      "volume-A"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 0,
+  "detection": [
+    {
+      "ref": "E2",
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  ],
+  "status": "inconclusive",
+  "summary": "Unable to verify the reported alert",
+  "classification": "inconclusive",
+  "classes": [],
+  "severity": "unknown",
+  "impact": [],
+  "impact_evidence": [],
+  "first_observed": null,
+  "dependencies": [],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [],
+  "confidence": "low",
+  "severity_factors": [],
+  "max_loss_percent": 0,
+  "rationale": "Unresolved checks or contradictory evidence limit the conclusion.",
+  "missing": [
+    "No measurement contract for this alert kind"
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-21T16:50:00Z",
+      "source": "metrics",
+      "asset": "invoice_materialization",
+      "ref": "E2"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 130,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 233,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "kind": "unknown",
+      "alerts": [
+        "volume-A"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  },
+  "updates": [],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 365,
+    "records_returned": 2,
+    "elapsed_ms": 8.534,
+    "cpu_ms": 15.625,
+    "peak_python_bytes": 14608,
+    "integrity_scans": 2,
+    "integrity_bytes": 1816,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "Investigate further",
+    "reason": "Withhold changes until attribution is complete.",
+    "missing": [
+      "No measurement contract for this alert kind"
+    ],
+    "plans": []
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "832cb5de1f8ecee86c2dc99c6ffeeb17c8377648225e55d27443df00f0f33cdb",
+  "created": "2026-12-28T16:04:57+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "96489f580fd2a14c4018617e28360c96",
+  "version": 1,
+  "source_key": "probes/unknown-signal"
+}

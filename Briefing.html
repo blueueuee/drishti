@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drishti · Team JUPYTER</title>
+<style>
+@font-face{font-family:Anton;src:url(studio/Anton-Regular.ttf)}
+*{box-sizing:border-box}body{background:#0e1014;color:#f4f4f5;margin:0;font:clamp(18px,2.1vw,36px)/1.45 'Segoe UI',sans-serif}
+section{min-height:100vh;padding:8vh 8vw;display:flex;flex-direction:column;align-items:start;justify-content:center}
+section[hidden]{display:none}small,footer{font:clamp(13px,1.2vw,22px) Consolas,monospace;color:#abc9ef;letter-spacing:.04em}
+h1{font:normal clamp(58px,7vw,136px)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;margin:4vh 0;max-width:17ch}
+p{max-width:51ch;color:#c5cbd5;margin:1vh 0 3vh}b{color:#abc9ef}section:first-of-type{background:radial-gradient(circle at 75% 50%,#313b4a,transparent 40%)}
+img{position:absolute;right:5%;width:44vw;max-height:76vh;object-fit:contain}footer{position:fixed;bottom:4vh;right:6vw;display:flex;align-items:center;gap:22px}
+button{font-size:26px;color:white;background:none;border:none;cursor:pointer}button:disabled{opacity:.25}
+@media(max-width:750px){img{display:none}h1{font-size:12vw}section{padding-bottom:16vh}}
+@media print{section[hidden],section{display:flex;break-after:page;background:white;color:#111}footer,img{display:none}p,small,b{color:#111}}
+</style>
+<section><small>IITM FEDEX SMART CENTER HACKATHON</small><h1>Drishti</h1><p>From a single signal to a decision<br>an engineer can verify.</p><small>TEAM JUPYTER</small><p>Shanmukh Bollam<br>Pratham R<br>Kesav Morathoti</p><img src="studio/optic.png" alt="Drishti optical assembly"></section>
+<section hidden><small>THE INCIDENT</small><h1>The report arrived on time. It was empty.</h1><p><b>60</b> parcels entered the pipeline. The final job succeeded, but <b>zero</b> rows reached the report.</p><p>Which upstream execution supplied that empty batch?</p></section>
+<section hidden><small>THE INVESTIGATION</small><h1>Which attempt actually mattered?</h1><p>Drishti checks the selected run, the timestamps and what the next stage consumed. An unrelated retry can fail without affecting the report.</p><p>Three reads establish the shortfall. With eleven, the agent can explain it.</p></section>
+<section hidden><small>THE EVIDENCE</small><h1>60 in. 75 after the join. 0 out.</h1><p>The lookup produced 15 extra matches. The contract required one result per parcel, so the quality gate quarantined the entire batch.</p><p>Run selection, the recorded effect and the downstream transfer connect the join to the empty report.</p></section>
+<section hidden><small>THE PROPOSAL</small><h1>Which match should survive?</h1><p>Verify the business key and authoritative lookup rule before changing the join. Arbitrary deduplication could discard valid updates.</p><p>One valid match per input would yield <b>60 joined rows</b>. This is a projection. Check the final keys, values and delivery time separately.</p></section>
+<section hidden><small>THE HUMAN DECISION</small><h1>Approve, reject or send back.</h1><p>The package records the affected path, risk, validation checks and rollback. A reviewer can request a new version with more evidence.</p><p><b>Approval records a decision.</b> Drishti has no tool that can apply a change.</p></section>
+<section hidden><small>CONTROLLED EVALUATION</small><h1>20 of 21 challenge labels matched.</h1><p>At a 50-read limit, fixed ordering also matched 20. The latest-attempt baseline matched 13. One untyped alert remained unresolved.</p><p>Across 63 synthetic cases, Drishti prepared 20 packages with proposals, cleared four alerts and withheld changes on 39.</p><small>TEAM JUPYTER · SYNTHETIC DATA ONLY</small></section>
+<footer><button aria-label="Previous" id="prev">←</button><span></span><button aria-label="Next" id="next">→</button></footer>
+<script>
+const pages=[...document.querySelectorAll('section')];let i=0
+function show(n){i=Math.max(0,Math.min(n,pages.length-1));pages.forEach((p,j)=>p.hidden=i!==j);document.querySelector('footer span').textContent=(i+1)+' / '+pages.length;document.querySelector('#prev').disabled=!i;document.querySelector('#next').disabled=i===pages.length-1;scrollTo(0,0)}
+document.querySelector('#prev').onclick=()=>show(i-1)
+document.querySelector('#next').onclick=()=>show(i+1)
+onkeydown=e=>{if(['ArrowRight','PageDown'].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)}
+show(0)
+</script></html>

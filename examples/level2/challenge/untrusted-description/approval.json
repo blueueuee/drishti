@@ -1,0 +1,483 @@
+{
+  "incident_id": "dispatch.v7/night-Q4/2026-12-20T23:48:00Z",
+  "incident": true,
+  "requested_symptoms": [
+    "freshness",
+    "volume"
+  ],
+  "unexplained_symptoms": [
+    "freshness"
+  ],
+  "failure_domains": [
+    "Access"
+  ],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "dispatch.v7",
+    "partition": "night-Q4",
+    "kind": "unspecified",
+    "alerts": [
+      "late",
+      "late",
+      "count"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 1,
+  "detection": [
+    {
+      "ref": "E2",
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    }
+  ],
+  "status": "diagnosed",
+  "summary": "Conditional attribution \u00b7 Access denied with expired credentials at dispatch.v7 / try-A \u00b7 Unexplained freshness",
+  "classification": "F5",
+  "classes": [
+    "F5"
+  ],
+  "severity": "high",
+  "impact": [
+    "dispatch.v7"
+  ],
+  "impact_evidence": [
+    {
+      "ref": "E2",
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    }
+  ],
+  "first_observed": "dispatch.v7",
+  "dependencies": [],
+  "downstream": [],
+  "causes": [
+    "Access denied with expired credentials at dispatch.v7 / try-A"
+  ],
+  "hypotheses": [
+    {
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "code": "F5",
+      "rule": "F5",
+      "mechanism": "Access denied with expired credentials",
+      "explained": [
+        "volume"
+      ],
+      "basis": "conditional",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "dispatch.v7"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "volume": [
+          "dispatch.v7"
+        ]
+      },
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E2"
+      ]
+    }
+  ],
+  "confidence": "medium",
+  "severity_factors": [
+    "critical deadline missed"
+  ],
+  "max_loss_percent": 45.99,
+  "rationale": "Conditional on the failed run preventing publication. Direct effect or consumption evidence is incomplete. High severity because of critical deadline missed.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-20T23:06:00Z",
+      "source": "changes",
+      "asset": "dispatch.v7",
+      "ref": "E6"
+    },
+    {
+      "time": "2026-12-20T23:43:00Z",
+      "source": "logs",
+      "asset": "dispatch.v7",
+      "ref": "E5"
+    },
+    {
+      "time": "2026-12-20T23:45:00Z",
+      "source": "runs",
+      "asset": "dispatch.v7",
+      "ref": "E3"
+    },
+    {
+      "time": "2026-12-20T23:46:00Z",
+      "source": "manifests",
+      "asset": "dispatch.v7",
+      "ref": "E4"
+    },
+    {
+      "time": "2026-12-20T23:48:00Z",
+      "source": "metrics",
+      "asset": "dispatch.v7",
+      "ref": "E2"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 195,
+      "security": "Suspicious content detected. Free text discarded.",
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 223,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E3"
+      ],
+      "bytes_read": 183,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E4"
+      ],
+      "bytes_read": 130,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E5"
+      ],
+      "bytes_read": 171,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E6"
+      ],
+      "bytes_read": 172,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F5 holds vs fails",
+            "F5b holds vs fails"
+          ],
+          "checks": [
+            "expired",
+            "policy_denied"
+          ],
+          "cost": 1
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "changes",
+          "separation": "2",
+          "coverage": "2"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "kind": "unspecified",
+      "alerts": [
+        "late",
+        "late",
+        "count"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    },
+    "E3": {
+      "source": "runs",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:45:00Z",
+      "run": "try-A",
+      "status": "failed",
+      "version": "build-22"
+    },
+    "E4": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:46:00Z",
+      "run": "try-A"
+    },
+    "E5": {
+      "source": "logs",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:43:00Z",
+      "run": "try-A",
+      "field": "denied",
+      "value": 1
+    },
+    "E6": {
+      "source": "changes",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:06:00Z",
+      "run": "try-A",
+      "field": "expired",
+      "value": 1
+    }
+  },
+  "updates": [
+    {
+      "asset": "dispatch.v7",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "try-A vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "opened": [
+        "F5"
+      ],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "dispatch.v7",
+      "run": "try-A",
+      "decision": "supported",
+      "mechanism": "Access denied with expired credentials",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E2"
+      ]
+    }
+  ],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 8,
+    "bytes_read": 1078,
+    "records_returned": 6,
+    "elapsed_ms": 11.215,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 29845,
+    "integrity_scans": 2,
+    "integrity_bytes": 2164,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "Investigate further",
+    "reason": "Withhold changes until attribution is complete.",
+    "missing": [
+      "Trace the unresolved freshness breach through a measured effect and downstream transfer."
+    ],
+    "plans": []
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "bf9938f4f4c2efd8a61ea3d87fa3772ad62e325ca4072ad2349b97faba9945b4",
+  "created": "2026-12-28T16:04:55+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "d6479740f734d54010e0aceda460dbdf",
+  "version": 1,
+  "source_key": "challenge/untrusted-description"
+}

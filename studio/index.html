@@ -5,11 +5,11 @@
 <meta name="theme-color" content="#101216"><title>Drishti — Incident intelligence</title>
 <link rel="preload" href="/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/app.css"><script type="module" src="/app.js"></script>
-</head>
+<link rel="stylesheet" href="/workbench.css"></head>
 <body>
 <header>
 <a class="brand" href="#home" aria-label="Drishti home"><svg width="42" height="32" viewBox="0 0 52 36" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 18Q26-14 52 18Q26 50 0 18M11 18Q26 0 41 18Q26 36 11 18"/><circle cx="26" cy="18" r="7" fill="currentColor"/></svg>Drishti</a>
-<nav><a href="#home">Home</a><a href="#library">Cases</a><a href="#diagnosis">Diagnosis</a><a href="#timeline">Timeline</a><a href="#evidence">Evidence</a></nav>
+<nav><a href="#home">Home</a><a href="#investigate">Investigate</a><a href="#library">Cases</a><a href="#diagnosis">Diagnosis</a><a href="#timeline">Timeline</a><a href="#evidence">Evidence</a><a href="#remediation">Remediation</a><a href="#approval">Approval</a></nav>
 <div id="state" role="status">Connecting</div>
 </header>
 <main>
@@ -17,8 +17,8 @@
 <div class="hero">
 <div class="lead">
 <h1><span><b>Incident</b></span><span><b>Intelligence</b></span></h1>
-<p>When a report looks wrong, Drishti follows the data back to the step that failed and shows you the proof.</p>
-<div class="actions"><a class="primary" href="#library">Explore cases <span>↗</span></a><a href="#how">How it works <span>↓</span></a></div>
+<p>Trace an alert to its source, compare proposed fixes and review the evidence before deciding what changes.</p>
+<div class="actions"><a class="primary" href="#investigate">Investigate data <span>↗</span></a><a href="#how">How it works <span>↓</span></a></div>
 </div>
 <div id="model">
 <img src="/optic.png" alt="" draggable="false">
@@ -71,7 +71,7 @@
 <path class="scanbeam" stroke="url(#beam)" stroke-width="2" d="M16 200H384"/>
 </svg><small>03 &nbsp; / &nbsp; Human review</small><h2>You stay<br>in control.</h2>
 <p>Drishti only reads the systems it investigates. Review the timeline, check the evidence and share the findings as JSON. Your team decides what to change.</p>
-<div class="actions"><a class="primary" href="#library">Explore cases <span>↗</span></a><a href="#home">Back to top ↑</a></div></section>
+<div class="actions"><a class="primary" href="#investigate">Investigate data <span>↗</span></a><a href="#home">Back to top ↑</a></div></section>
 </section>
 <section id="library" hidden>
 <div class="heading"><h2>Cases</h2><input type="search" id="search" placeholder="Search all cases" aria-label="Search all cases"></div>
@@ -79,6 +79,7 @@
 <div id="groups" class="tabs"></div><p id="guide"></p><div id="cases"></div>
 <div id="pager"><small id="range" role="status"></small><div class="arrows"><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div></div>
 </section>
+<section id="intake" hidden></section>
 <section id="review" hidden>
 <div class="toolbar"><a href="#library" id="switcher"></a><div><label>Read budget <input type="number" id="budget" min="3" max="100" value="50" required></label><button id="rerun">Run again ↻</button><button id="save">Export JSON ↓</button></div></div>
 <div id="content"></div>

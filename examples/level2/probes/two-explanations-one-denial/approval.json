@@ -1,0 +1,607 @@
+{
+  "incident_id": "invoice_materialization/batch-603/2026-12-21T16:50:00Z",
+  "incident": true,
+  "requested_symptoms": [
+    "volume"
+  ],
+  "unexplained_symptoms": [
+    "volume"
+  ],
+  "failure_domains": [
+    "Unknown"
+  ],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "invoice_materialization",
+    "partition": "batch-603",
+    "kind": "volume",
+    "alerts": [
+      "volume-A"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 0,
+  "detection": [
+    {
+      "ref": "E2",
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 0,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  ],
+  "status": "inconclusive",
+  "summary": "Insufficient evidence to assign a cause",
+  "classification": "unclassified",
+  "classes": [],
+  "severity": "high",
+  "impact": [
+    "invoice_materialization"
+  ],
+  "impact_evidence": [
+    {
+      "ref": "E2",
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 0,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  ],
+  "first_observed": "invoice_materialization",
+  "dependencies": [],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "code": "F5",
+      "rule": "F5",
+      "mechanism": "Access denied with expired credentials",
+      "explained": [],
+      "basis": "unresolved",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "invoice_materialization"
+      ],
+      "verdict": "unresolved",
+      "symptom_paths": {},
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E2",
+        "E8",
+        "E7"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "code": "F5",
+      "rule": "F5b",
+      "mechanism": "Access denied by policy",
+      "explained": [],
+      "basis": "unresolved",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "invoice_materialization"
+      ],
+      "verdict": "unresolved",
+      "symptom_paths": {},
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E7",
+        "E2",
+        "E8",
+        "E6"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "mechanism": "Unclassified failure",
+      "verdict": "unresolved",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    }
+  ],
+  "confidence": "low",
+  "severity_factors": [
+    "critical asset missing at least half its rows"
+  ],
+  "max_loss_percent": 100.0,
+  "rationale": "Unresolved checks or contradictory evidence limit the conclusion. High severity because of critical asset missing at least half its rows.",
+  "missing": [
+    "attempt-4 Disambiguate expiry and policy denial for attempt-4",
+    "Need additional telemetry for failed attempt attempt-4",
+    "Need measurements distinguishing the remaining mechanisms"
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-21T16:06:00Z",
+      "source": "changes",
+      "asset": "invoice_materialization",
+      "ref": "E6"
+    },
+    {
+      "time": "2026-12-21T16:07:00Z",
+      "source": "changes",
+      "asset": "invoice_materialization",
+      "ref": "E7"
+    },
+    {
+      "time": "2026-12-21T16:40:00Z",
+      "source": "logs",
+      "asset": "invoice_materialization",
+      "ref": "E5"
+    },
+    {
+      "time": "2026-12-21T16:42:00Z",
+      "source": "effects",
+      "asset": "invoice_materialization",
+      "ref": "E8"
+    },
+    {
+      "time": "2026-12-21T16:45:00Z",
+      "source": "runs",
+      "asset": "invoice_materialization",
+      "ref": "E3"
+    },
+    {
+      "time": "2026-12-21T16:46:00Z",
+      "source": "manifests",
+      "asset": "invoice_materialization",
+      "ref": "E4"
+    },
+    {
+      "time": "2026-12-21T16:50:00Z",
+      "source": "metrics",
+      "asset": "invoice_materialization",
+      "ref": "E2"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 129,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 232,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E3"
+      ],
+      "bytes_read": 195,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E4"
+      ],
+      "bytes_read": 147,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E5"
+      ],
+      "bytes_read": 188,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E6",
+        "E7"
+      ],
+      "bytes_read": 381,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F5 holds vs fails",
+            "F5b holds vs fails"
+          ],
+          "checks": [
+            "expired",
+            "policy_denied"
+          ],
+          "cost": 1
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "changes",
+          "separation": "2",
+          "coverage": "2"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "effects",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Check recorded consequence of the fault",
+      "refs": [
+        "E8"
+      ],
+      "bytes_read": 243,
+      "status": "retrieved"
+    },
+    {
+      "tool": "history",
+      "filters": {
+        "asset": "invoice_materialization"
+      },
+      "reason": "Seek comparable incidents as context only",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "kind": "volume",
+      "alerts": [
+        "volume-A"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 0,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    },
+    "E3": {
+      "source": "runs",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:45:00Z",
+      "run": "attempt-4",
+      "status": "failed",
+      "version": "r32"
+    },
+    "E4": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:46:00Z",
+      "run": "attempt-4"
+    },
+    "E5": {
+      "source": "logs",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:40:00Z",
+      "run": "attempt-4",
+      "field": "denied",
+      "value": 1
+    },
+    "E6": {
+      "source": "changes",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:06:00Z",
+      "run": "attempt-4",
+      "field": "expired",
+      "value": 1
+    },
+    "E7": {
+      "source": "changes",
+      "row": 2,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:07:00Z",
+      "run": "attempt-4",
+      "field": "policy_denied",
+      "value": 1
+    },
+    "E8": {
+      "source": "effects",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "time": "2026-12-21T16:42:00Z",
+      "event": "blocked",
+      "field": "denied",
+      "lost_rows": 72,
+      "delay_minutes": 0
+    }
+  },
+  "updates": [
+    {
+      "asset": "invoice_materialization",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "attempt-4 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "opened": [
+        "F5",
+        "F5b"
+      ],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "run": "attempt-4",
+      "decision": "unresolved",
+      "mechanism": "Access denied with expired credentials",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E2",
+        "E8",
+        "E7"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "run": "attempt-4",
+      "decision": "unresolved",
+      "mechanism": "Access denied by policy",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E7",
+        "E2",
+        "E8",
+        "E6"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "run": "attempt-4",
+      "decision": "unresolved",
+      "mechanism": "Unclassified failure",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    }
+  ],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 10,
+    "bytes_read": 1521,
+    "records_returned": 8,
+    "elapsed_ms": 22.146,
+    "cpu_ms": 31.25,
+    "peak_python_bytes": 36445,
+    "integrity_scans": 2,
+    "integrity_bytes": 3046,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "Investigate further",
+    "reason": "Withhold changes until attribution is complete.",
+    "missing": [
+      "attempt-4 Disambiguate expiry and policy denial for attempt-4",
+      "Need additional telemetry for failed attempt attempt-4",
+      "Need measurements distinguishing the remaining mechanisms",
+      "Trace the unresolved volume breach through a measured effect and downstream transfer."
+    ],
+    "plans": []
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "582751f8c9209a8449c53852d1206404e32179b843c56504fcfaa3e67a7773df",
+  "created": "2026-12-28T16:04:56+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "ccebbd0c8c53b5f04d0d7dca9eeb30c9",
+  "version": 1,
+  "source_key": "probes/two-explanations-one-denial"
+}

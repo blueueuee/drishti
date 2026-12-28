@@ -1,4 +1,4 @@
-"""Drishti Level 1. Offline symbolic investigation over typed snapshots."""
+"""Drishti Level 2. Offline symbolic investigation over typed snapshots."""
 import argparse
 from causal import unique_keys, symptoms, eligible_edges, explain
 import json
@@ -33,11 +33,12 @@ RULES.update({
  'F6b': ('Disk allocation exceeded available capacity','disk_requested',gt,'disk_free',None),
  'F7b': ('Upstream gateway timeout after retries','http_status',eq,504,('retries_left',0)),
  'F8b': ('Duplicate keys exceeded data contract','duplicates',gt,'allowed_duplicates',None),
+ 'F8c': ('Quality indicator exceeded declared ceiling','quality_value',gt,'quality_limit',None),
  'F9b': ('Application dependency below required major version','min_major',gt,'loaded_major',('import_failed',1)),
 })
 FIELDS={'logs':'queue_seconds quota_rejections disk_requested loaded_major import_failed duration service_errors denied memory_peak http_status exceptions',
-        'profiles':'type_errors rows_before rows_after duplicates matched_columns join_rows input_rows health_ok nulls',
-        'changes':'queue_limit strict_types preserve_rows quota_remaining policy_denied disk_free allowed_duplicates min_major timeout required_columns unique_required expired memory_limit retries_left allowed_nulls version_changed'}
+        'profiles':'quality_value type_errors rows_before rows_after duplicates matched_columns join_rows input_rows health_ok nulls',
+        'changes':'quality_limit queue_limit strict_types preserve_rows quota_remaining policy_denied disk_free allowed_duplicates min_major timeout required_columns unique_required expired memory_limit retries_left allowed_nulls version_changed'}
 LOCATION={f:s for s,fs in FIELDS.items() for f in fs.split()}
 SCHEMA={'signal':'asset partition','edges':'src dst affected',
         'metrics':'asset partition time actual expected sla_minutes delay_minutes critical',
@@ -207,7 +208,16 @@ def diagnose(r,mode,costs):
     strict=signal.get('require_effects',False) or (r.root/'effects.json').is_symlink() or (r.root/'effects.json').exists() or any('src_run' in e for e in links)
     if any('src_run' in e for e in links) and any('src_run' not in e for e in links):
         raise ValueError('Mixed transfer formats')
-    severe=any(m['critical'] and m['delay_minutes']>m['sla_minutes'] for m in impact.values())
+    losses=[max(0,1-m['actual']/m['expected']) for m in impact.values() if m['expected']]
+    factors=[]
+    if any(m['critical'] and m['delay_minutes']>m['sla_minutes'] for m in impact.values()):
+        factors.append('critical deadline missed')
+    if any(m['critical'] and m['expected'] and m['actual'] <= m['expected']/2 for m in impact.values()):
+        factors.append('critical asset missing at least half its rows')
+    if len(impact)>=4: factors.append('four or more measured breaches')
+    if any(m['delay_minutes']-m['sla_minutes']>=60 for m in impact.values()):
+        factors.append('at least an hour beyond the deadline')
+    severe=bool(factors)
     severity=('high' if severe else 'medium') if active else (
         'none' if r.cutoff and kind not in ('unknown','unspecified') else 'unknown')
     hypotheses,updates=[],[]
@@ -268,10 +278,16 @@ def diagnose(r,mode,costs):
                 and carries(e,symptom)]
         affected={a:m for a,m in impact.items() if symptom in symptoms(m)}
         verified_routes[symptom]=valid_paths(target,usable,transfers,affected)
-    # With explicit effects, only failed runs can satisfy this model's publication gate.
+    # Successful jobs can publish a bad partition. Check direct effects before
+    # scheduling their measurements, never infer a fault from success alone.
+    silent=set()
+    if strict and any(a in impact and v and any(t['status']=='ok' and t['run'] in ids for t in rows)
+                      for a,rows,m,ids,v in work):
+        for effect in read('effects','Find publication effects even on successful jobs',partition=p):
+            silent.add((effect['asset'],effect['run']))
     candidates=work
     if strict:
-        candidates=[(a,[row for row in rows if row['status']=='failed'],m,ids,v)
+        candidates=[(a,[row for row in rows if row['status']=='failed' or (a,row['run']) in silent and a in impact],m,ids,v)
                     for a,rows,m,ids,v in work]
     schedule(candidates,read,r.trace,RULES,LOCATION,costs,mode)
     for asset,rows,manifest,selected,verified in work:
@@ -283,7 +299,7 @@ def diagnose(r,mode,costs):
             if rid not in selected and mode!='eager':
                 updates.append(dict(**scope,decision='Excluded by producer selection',refs=refs))
                 continue
-            if strict and run['status']=='ok':
+            if strict and run['status']=='ok' and ((asset,rid) not in silent or asset not in impact):
                 updates.append(dict(**scope,decision='Successful attempt checked for propagation only',refs=refs))
                 continue
             vals=defaultdict(set)
@@ -314,7 +330,7 @@ def diagnose(r,mode,costs):
                 if left=='denied' and extra[0] not in vals and ('expired' in vals or 'policy_denied' in vals): continue
                 pending[code]=needed
             updates.append(dict(**scope,opened=list(pending),refs=refs))
-            if 'changes' not in done and run['status']=='failed':
+            if 'changes' not in done and (run['status']=='failed' or strict and pending):
                 fetch('changes')
             revision_ok=True
             if any(c[:2] in ('F3','F9') for c in pending):
@@ -325,7 +341,7 @@ def diagnose(r,mode,costs):
                 if len({x['revision'] for x in revisions})>1 or any(x['version']!=run['version'] or x['time']>run['time'] for x in revisions):
                     missing.append('Revision mismatch for '+rid)
                     revision_ok=False
-            effects=read('effects','Check recorded consequence of the fault',**scope) if strict and pending and run['status']=='failed' else []
+            effects=read('effects','Check recorded consequence of the fault',**scope) if strict and pending else []
             rivals=('expired' in vals and 'policy_denied' in vals and vals['expired']==vals['policy_denied']=={1})
             matched=False
             for code,needed in pending.items():
@@ -432,7 +448,9 @@ def diagnose(r,mode,costs):
         classification=', '.join(classes) or ('unclassified' if active else status),classes=classes,severity=severity,
         impact=sorted(impact),impact_evidence=list(impact.values()),first_observed=min(impact,key=lambda a:impact[a]['time'],default=None),
         dependencies=links,downstream=sorted(downstream),causes=causes,hypotheses=hypotheses,confidence=confidence,
-        rationale=basis+' A critical SLA breach raises severity to high.',
+        severity_factors=factors if active else [], max_loss_percent=round(100*max(losses,default=0),2),
+        rationale=basis+(' High severity because of '+', '.join(factors)+'.' if factors and active else
+                        ' Measured breach below high-severity thresholds.' if active else ''),
         missing=missing,timeline=timeline,trace=r.trace,evidence=r.evidence,updates=updates,mode=mode)
 
 def investigate(folder,budget=50,mode='adaptive',costs=None):
@@ -442,7 +460,7 @@ def investigate(folder,budget=50,mode='adaptive',costs=None):
         if type(budget)!=int or not 3<=budget<=100: raise ValueError('Invalid read budget')
         d=diagnose(Reader(folder,budget),mode,{**COST,**(costs or {})})
         d['usage_policy']=dict(read_limit=budget,costs={**COST,**(costs or {})})
-        d['usage']=dict(model='RSEO symbolic 3.1',model_invocations=1,tokens=0,external_calls=0,tool_calls=len(d['trace']),
+        d['usage']=dict(model='RSEO symbolic 4.0',model_invocations=1,tokens=0,external_calls=0,tool_calls=len(d['trace']),
             bytes_read=sum(e.get('bytes_read',0) for e in d['trace']),records_returned=len(d['evidence']),
             elapsed_ms=round((time.perf_counter()-start)*1000,3),cpu_ms=round((time.process_time()-cpu)*1000,3),
             peak_python_bytes=tracemalloc.get_traced_memory()[1])

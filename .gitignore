@@ -6,3 +6,6 @@ __pycache__/
 .venv/
 inbox/
 snapshot/
+
+*.sqlite*
+round2-reports/

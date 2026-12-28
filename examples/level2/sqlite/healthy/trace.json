@@ -1,0 +1,138 @@
+{
+  "package_id": "b3704639b7e7a88b56a6108d826fe022",
+  "incident_id": "report/p1/2026-12-21T08:35:00Z",
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 138,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "bytes_read": 629,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "bytes_read": 391,
+      "status": "retrieved"
+    }
+  ],
+  "updates": [],
+  "hypotheses": [],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "report",
+      "partition": "p1",
+      "kind": "volume",
+      "alerts": [
+        "delivery"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-21T08:05:00Z",
+      "actual": 60,
+      "expected": 60,
+      "sla_minutes": 10,
+      "delay_minutes": 0,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-21T08:15:00Z",
+      "actual": 60,
+      "expected": 60,
+      "sla_minutes": 10,
+      "delay_minutes": 0,
+      "critical": false
+    },
+    "E4": {
+      "source": "metrics",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-21T08:35:00Z",
+      "actual": 60,
+      "expected": 60,
+      "sla_minutes": 10,
+      "delay_minutes": 0,
+      "critical": true
+    },
+    "E5": {
+      "source": "edges",
+      "row": 1,
+      "src": "ingest",
+      "dst": "transform",
+      "src_run": "i1",
+      "dst_run": "t1",
+      "consumed_at": "2026-12-21T08:10:00Z",
+      "input_rows": 60,
+      "expected_rows": 60,
+      "affected": false
+    },
+    "E6": {
+      "source": "edges",
+      "row": 2,
+      "src": "transform",
+      "dst": "report",
+      "src_run": "t1",
+      "dst_run": "r1",
+      "consumed_at": "2026-12-21T08:30:00Z",
+      "input_rows": 60,
+      "expected_rows": 60,
+      "affected": false
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 1158,
+    "records_returned": 6,
+    "elapsed_ms": 9.192,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 17870,
+    "integrity_scans": 2,
+    "integrity_bytes": 8844,
+    "local_model_calls": 0
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  }
+}

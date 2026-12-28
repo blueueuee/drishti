@@ -1,0 +1,425 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Drishti | Engineering review</title><style>body{max-width:880px;margin:4% auto;padding:24px;font:17px/1.55 system-ui;color:#19283a}
+h1{font-size:34px;line-height:1.15}small{letter-spacing:.1em;color:#235679}summary{cursor:pointer;font-weight:bold}
+article,details{border-top:1px solid #ccd7df;padding:14px 0}pre,body{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap}
+a{color:#125990}h2{font-size:22px}@media print{article{break-inside:avoid}}</style><body><small>DRISHTI / ENGINEERING REVIEW</small><h1>Reported contract met at observation time</h1><p>report/p1/2026-12-21T08:35:00Z · high confidence · none severity</p><p>report delivered 60 of 60 rows. Delay 0 min against 10 min.</p><b>PENDING · No change applied</b><p>The measured alert contract was satisfied at the observation time.</p><h2>No change</h2>The reported contract was met. Monitor the next delivery.<details><summary>Approval</summary><pre>{
+  &quot;status&quot;: &quot;PENDING&quot;,
+  &quot;applied&quot;: false,
+  &quot;history&quot;: []
+}</pre></details><details><summary>Hypotheses</summary><pre>[]</pre></details><details><summary>Timeline</summary><pre>[
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;ref&quot;: &quot;E2&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+    &quot;source&quot;: &quot;edges&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E5&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E3&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+    &quot;source&quot;: &quot;edges&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;ref&quot;: &quot;E6&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;ref&quot;: &quot;E4&quot;
+  }
+]</pre></details><details><summary>Trace</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;signal&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E1&quot;
+    ],
+    &quot;bytes_read&quot;: 138,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;p1&quot;
+    },
+    &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+    &quot;refs&quot;: [
+      &quot;E2&quot;,
+      &quot;E3&quot;,
+      &quot;E4&quot;
+    ],
+    &quot;bytes_read&quot;: 629,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;edges&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E6&quot;
+    ],
+    &quot;bytes_read&quot;: 391,
+    &quot;status&quot;: &quot;retrieved&quot;
+  }
+]</pre></details><details><summary>Updates</summary><pre>[]</pre></details><details><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+  &quot;model_invocations&quot;: 1,
+  &quot;tokens&quot;: 0,
+  &quot;external_calls&quot;: 0,
+  &quot;tool_calls&quot;: 3,
+  &quot;bytes_read&quot;: 1158,
+  &quot;records_returned&quot;: 6,
+  &quot;elapsed_ms&quot;: 9.192,
+  &quot;cpu_ms&quot;: 0.0,
+  &quot;peak_python_bytes&quot;: 17870,
+  &quot;integrity_scans&quot;: 2,
+  &quot;integrity_bytes&quot;: 8844,
+  &quot;local_model_calls&quot;: 0
+}</pre></details><details><summary>Advisor</summary><pre>{
+  &quot;mode&quot;: &quot;symbolic&quot;,
+  &quot;context_leads&quot;: [],
+  &quot;suggestions&quot;: [],
+  &quot;calls&quot;: 0,
+  &quot;tokens&quot;: 0
+}</pre></details><h2>Source records</h2><div id="E1"><details><summary>E1 / signal</summary><pre>{
+  &quot;source&quot;: &quot;signal&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;kind&quot;: &quot;volume&quot;,
+  &quot;alerts&quot;: [
+    &quot;delivery&quot;
+  ],
+  &quot;text&quot;: &quot;Free text withheld&quot;
+}</pre></details></div><div id="E2"><details><summary>E2 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+  &quot;actual&quot;: 60,
+  &quot;expected&quot;: 60,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 0,
+  &quot;critical&quot;: false
+}</pre></details></div><div id="E3"><details><summary>E3 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+  &quot;actual&quot;: 60,
+  &quot;expected&quot;: 60,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 0,
+  &quot;critical&quot;: false
+}</pre></details></div><div id="E4"><details><summary>E4 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+  &quot;actual&quot;: 60,
+  &quot;expected&quot;: 60,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 0,
+  &quot;critical&quot;: true
+}</pre></details></div><div id="E5"><details><summary>E5 / edges</summary><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 1,
+  &quot;src&quot;: &quot;ingest&quot;,
+  &quot;dst&quot;: &quot;transform&quot;,
+  &quot;src_run&quot;: &quot;i1&quot;,
+  &quot;dst_run&quot;: &quot;t1&quot;,
+  &quot;consumed_at&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+  &quot;input_rows&quot;: 60,
+  &quot;expected_rows&quot;: 60,
+  &quot;affected&quot;: false
+}</pre></details></div><div id="E6"><details><summary>E6 / edges</summary><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 2,
+  &quot;src&quot;: &quot;transform&quot;,
+  &quot;dst&quot;: &quot;report&quot;,
+  &quot;src_run&quot;: &quot;t1&quot;,
+  &quot;dst_run&quot;: &quot;r1&quot;,
+  &quot;consumed_at&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+  &quot;input_rows&quot;: 60,
+  &quot;expected_rows&quot;: 60,
+  &quot;affected&quot;: false
+}</pre></details></div><details><summary>Complete JSON package</summary><pre>{
+  &quot;incident_id&quot;: &quot;report/p1/2026-12-21T08:35:00Z&quot;,
+  &quot;incident&quot;: false,
+  &quot;requested_symptoms&quot;: [],
+  &quot;unexplained_symptoms&quot;: [],
+  &quot;failure_domains&quot;: [],
+  &quot;review_state&quot;: &quot;PENDING&quot;,
+  &quot;signal&quot;: {
+    &quot;ref&quot;: &quot;E1&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;kind&quot;: &quot;volume&quot;,
+    &quot;alerts&quot;: [
+      &quot;delivery&quot;
+    ],
+    &quot;text&quot;: &quot;Free text withheld&quot;
+  },
+  &quot;duplicate_alerts&quot;: 0,
+  &quot;detection&quot;: [
+    {
+      &quot;ref&quot;: &quot;E4&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+      &quot;actual&quot;: 60,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: true
+    }
+  ],
+  &quot;status&quot;: &quot;false alarm&quot;,
+  &quot;summary&quot;: &quot;Reported contract met at observation time&quot;,
+  &quot;classification&quot;: &quot;false alarm&quot;,
+  &quot;classes&quot;: [],
+  &quot;severity&quot;: &quot;none&quot;,
+  &quot;impact&quot;: [],
+  &quot;impact_evidence&quot;: [],
+  &quot;first_observed&quot;: null,
+  &quot;dependencies&quot;: [
+    {
+      &quot;ref&quot;: &quot;E5&quot;,
+      &quot;src&quot;: &quot;ingest&quot;,
+      &quot;dst&quot;: &quot;transform&quot;,
+      &quot;src_run&quot;: &quot;i1&quot;,
+      &quot;dst_run&quot;: &quot;t1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;input_rows&quot;: 60,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: false
+    },
+    {
+      &quot;ref&quot;: &quot;E6&quot;,
+      &quot;src&quot;: &quot;transform&quot;,
+      &quot;dst&quot;: &quot;report&quot;,
+      &quot;src_run&quot;: &quot;t1&quot;,
+      &quot;dst_run&quot;: &quot;r1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+      &quot;input_rows&quot;: 60,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: false
+    }
+  ],
+  &quot;downstream&quot;: [],
+  &quot;causes&quot;: [],
+  &quot;hypotheses&quot;: [],
+  &quot;confidence&quot;: &quot;high&quot;,
+  &quot;severity_factors&quot;: [],
+  &quot;max_loss_percent&quot;: 0,
+  &quot;rationale&quot;: &quot;The measured alert contract was satisfied at the observation time.&quot;,
+  &quot;missing&quot;: [],
+  &quot;timeline&quot;: [
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;ref&quot;: &quot;E2&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E5&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E3&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;ref&quot;: &quot;E6&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;ref&quot;: &quot;E4&quot;
+    }
+  ],
+  &quot;trace&quot;: [
+    {
+      &quot;tool&quot;: &quot;signal&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E1&quot;
+      ],
+      &quot;bytes_read&quot;: 138,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;metrics&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;p1&quot;
+      },
+      &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+      &quot;refs&quot;: [
+        &quot;E2&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;
+      ],
+      &quot;bytes_read&quot;: 629,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;edges&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E6&quot;
+      ],
+      &quot;bytes_read&quot;: 391,
+      &quot;status&quot;: &quot;retrieved&quot;
+    }
+  ],
+  &quot;evidence&quot;: {
+    &quot;E1&quot;: {
+      &quot;source&quot;: &quot;signal&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;kind&quot;: &quot;volume&quot;,
+      &quot;alerts&quot;: [
+        &quot;delivery&quot;
+      ],
+      &quot;text&quot;: &quot;Free text withheld&quot;
+    },
+    &quot;E2&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+      &quot;actual&quot;: 60,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: false
+    },
+    &quot;E3&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+      &quot;actual&quot;: 60,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: false
+    },
+    &quot;E4&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 3,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+      &quot;actual&quot;: 60,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: true
+    },
+    &quot;E5&quot;: {
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;row&quot;: 1,
+      &quot;src&quot;: &quot;ingest&quot;,
+      &quot;dst&quot;: &quot;transform&quot;,
+      &quot;src_run&quot;: &quot;i1&quot;,
+      &quot;dst_run&quot;: &quot;t1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;input_rows&quot;: 60,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: false
+    },
+    &quot;E6&quot;: {
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;row&quot;: 2,
+      &quot;src&quot;: &quot;transform&quot;,
+      &quot;dst&quot;: &quot;report&quot;,
+      &quot;src_run&quot;: &quot;t1&quot;,
+      &quot;dst_run&quot;: &quot;r1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+      &quot;input_rows&quot;: 60,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: false
+    }
+  },
+  &quot;updates&quot;: [],
+  &quot;mode&quot;: &quot;adaptive&quot;,
+  &quot;usage_policy&quot;: {
+    &quot;read_limit&quot;: 50,
+    &quot;costs&quot;: {
+      &quot;logs&quot;: 2,
+      &quot;profiles&quot;: 3,
+      &quot;changes&quot;: 1,
+      &quot;code&quot;: 2,
+      &quot;manifests&quot;: 1
+    }
+  },
+  &quot;usage&quot;: {
+    &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+    &quot;model_invocations&quot;: 1,
+    &quot;tokens&quot;: 0,
+    &quot;external_calls&quot;: 0,
+    &quot;tool_calls&quot;: 3,
+    &quot;bytes_read&quot;: 1158,
+    &quot;records_returned&quot;: 6,
+    &quot;elapsed_ms&quot;: 9.192,
+    &quot;cpu_ms&quot;: 0.0,
+    &quot;peak_python_bytes&quot;: 17870,
+    &quot;integrity_scans&quot;: 2,
+    &quot;integrity_bytes&quot;: 8844,
+    &quot;local_model_calls&quot;: 0
+  },
+  &quot;recommendation&quot;: {
+    &quot;disposition&quot;: &quot;No change&quot;,
+    &quot;reason&quot;: &quot;The reported contract was met. Monitor the next delivery.&quot;,
+    &quot;plans&quot;: []
+  },
+  &quot;advisor&quot;: {
+    &quot;mode&quot;: &quot;symbolic&quot;,
+    &quot;context_leads&quot;: [],
+    &quot;suggestions&quot;: [],
+    &quot;calls&quot;: 0,
+    &quot;tokens&quot;: 0
+  },
+  &quot;schema_version&quot;: &quot;2.0&quot;,
+  &quot;snapshot_digest&quot;: &quot;dd769e2561bfd31de3434a9313ee8d11b46a94a3c91471602ef662818ba3c05b&quot;,
+  &quot;created&quot;: &quot;2026-12-28T16:04:57+00:00&quot;,
+  &quot;approval&quot;: {
+    &quot;status&quot;: &quot;PENDING&quot;,
+    &quot;applied&quot;: false,
+    &quot;history&quot;: []
+  },
+  &quot;package_id&quot;: &quot;b3704639b7e7a88b56a6108d826fe022&quot;,
+  &quot;version&quot;: 1,
+  &quot;source_key&quot;: &quot;sqlite/healthy&quot;
+}</pre></details></body></html>

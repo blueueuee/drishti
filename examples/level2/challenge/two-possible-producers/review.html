@@ -1,0 +1,1894 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Drishti | Engineering review</title><style>body{max-width:880px;margin:4% auto;padding:24px;font:17px/1.55 system-ui;color:#19283a}
+h1{font-size:34px;line-height:1.15}small{letter-spacing:.1em;color:#235679}summary{cursor:pointer;font-weight:bold}
+article,details{border-top:1px solid #ccd7df;padding:14px 0}pre,body{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap}
+a{color:#125990}h2{font-size:22px}@media print{article{break-inside:avoid}}</style><body><small>DRISHTI / ENGINEERING REVIEW</small><h1>Insufficient evidence to assign a cause</h1><p>dispatch.v7/night-Q4/2026-12-20T23:48:00Z · low confidence · high severity</p><p>dispatch.v7 delivered 391 of 724 rows. Delay 12 min against 5 min.</p><b>PENDING · No change applied</b><p>Unresolved checks or contradictory evidence limit the conclusion. High severity because of critical deadline missed.</p><h2>Investigate further</h2>Withhold changes until attribution is complete.<p>Need unambiguous producing run for belt:w</p><p>Verify impact path from belt:w</p><p>Need additional telemetry for failed attempt try-A</p><p>Need additional telemetry for failed attempt late-retry</p><p>Need measurements distinguishing the remaining mechanisms</p><p>Trace the unresolved freshness breach through a measured effect and downstream transfer.</p><p>Trace the unresolved volume breach through a measured effect and downstream transfer.</p><details><summary>Approval</summary><pre>{
+  &quot;status&quot;: &quot;PENDING&quot;,
+  &quot;applied&quot;: false,
+  &quot;history&quot;: []
+}</pre></details><details><summary>Hypotheses</summary><pre>[
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;run&quot;: &quot;try-A&quot;,
+    &quot;code&quot;: &quot;F8&quot;,
+    &quot;rule&quot;: &quot;F8&quot;,
+    &quot;mechanism&quot;: &quot;Null count exceeded data contract&quot;,
+    &quot;explained&quot;: [],
+    &quot;basis&quot;: &quot;unresolved&quot;,
+    &quot;occurrence&quot;: &quot;supported&quot;,
+    &quot;applicability&quot;: &quot;ambiguous&quot;,
+    &quot;propagation&quot;: &quot;unverified&quot;,
+    &quot;path&quot;: [
+      &quot;belt:w&quot;,
+      &quot;dispatch.v7&quot;
+    ],
+    &quot;verdict&quot;: &quot;unresolved&quot;,
+    &quot;symptom_paths&quot;: {},
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E11&quot;,
+      &quot;E12&quot;,
+      &quot;E6&quot;,
+      &quot;E8&quot;,
+      &quot;E4&quot;,
+      &quot;E2&quot;,
+      &quot;E3&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;run&quot;: &quot;try-A&quot;,
+    &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+    &quot;verdict&quot;: &quot;unresolved&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E11&quot;,
+      &quot;E12&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;run&quot;: &quot;late-retry&quot;,
+    &quot;code&quot;: &quot;F6&quot;,
+    &quot;rule&quot;: &quot;F6&quot;,
+    &quot;mechanism&quot;: &quot;Memory limit exceeded&quot;,
+    &quot;explained&quot;: [],
+    &quot;basis&quot;: &quot;unresolved&quot;,
+    &quot;occurrence&quot;: &quot;supported&quot;,
+    &quot;applicability&quot;: &quot;ambiguous&quot;,
+    &quot;propagation&quot;: &quot;unverified&quot;,
+    &quot;path&quot;: [
+      &quot;belt:w&quot;,
+      &quot;dispatch.v7&quot;
+    ],
+    &quot;verdict&quot;: &quot;unresolved&quot;,
+    &quot;symptom_paths&quot;: {},
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E9&quot;,
+      &quot;E10&quot;,
+      &quot;E6&quot;,
+      &quot;E8&quot;,
+      &quot;E4&quot;,
+      &quot;E2&quot;,
+      &quot;E3&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;run&quot;: &quot;late-retry&quot;,
+    &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+    &quot;verdict&quot;: &quot;unresolved&quot;,
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E9&quot;,
+      &quot;E10&quot;
+    ]
+  }
+]</pre></details><details><summary>Timeline</summary><pre>[
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+    &quot;source&quot;: &quot;changes&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E10&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+    &quot;source&quot;: &quot;changes&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E12&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:24:00Z&quot;,
+    &quot;source&quot;: &quot;profiles&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E11&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:25:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E5&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:26:00Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E9&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:27:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E7&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;ref&quot;: &quot;E2&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:45:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;dispatch.v7&quot;,
+    &quot;ref&quot;: &quot;E6&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:46:00Z&quot;,
+    &quot;source&quot;: &quot;manifests&quot;,
+    &quot;asset&quot;: &quot;dispatch.v7&quot;,
+    &quot;ref&quot;: &quot;E8&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-20T23:48:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;dispatch.v7&quot;,
+    &quot;ref&quot;: &quot;E3&quot;
+  }
+]</pre></details><details><summary>Trace</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;signal&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E1&quot;
+    ],
+    &quot;bytes_read&quot;: 165,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;night-Q4&quot;
+    },
+    &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+    &quot;refs&quot;: [
+      &quot;E2&quot;,
+      &quot;E3&quot;
+    ],
+    &quot;bytes_read&quot;: 439,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;edges&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+    &quot;refs&quot;: [
+      &quot;E4&quot;
+    ],
+    &quot;bytes_read&quot;: 85,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;runs&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;night-Q4&quot;
+    },
+    &quot;reason&quot;: &quot;Enumerate attempts in the observed partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E6&quot;,
+      &quot;E7&quot;
+    ],
+    &quot;bytes_read&quot;: 534,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;manifests&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;night-Q4&quot;
+    },
+    &quot;reason&quot;: &quot;Resolve producer identities across the partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E8&quot;
+    ],
+    &quot;bytes_read&quot;: 130,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;logs&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [],
+    &quot;bytes_read&quot;: 179,
+    &quot;status&quot;: &quot;empty&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore logs&quot;
+        ],
+        &quot;cost&quot;: 2
+      },
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;dispatch.v7&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;logs&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [],
+    &quot;bytes_read&quot;: 179,
+    &quot;status&quot;: &quot;empty&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore logs&quot;
+        ],
+        &quot;cost&quot;: 2
+      },
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;dispatch.v7&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;logs&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E9&quot;
+    ],
+    &quot;bytes_read&quot;: 179,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore logs&quot;
+        ],
+        &quot;cost&quot;: 2
+      },
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;dispatch.v7&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;changes&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E10&quot;
+    ],
+    &quot;bytes_read&quot;: 350,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;pairs&quot;: [
+          &quot;F6 holds vs fails&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;memory_limit&quot;
+        ],
+        &quot;cost&quot;: 1
+      },
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;dispatch.v7&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;profiles&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [],
+    &quot;bytes_read&quot;: 165,
+    &quot;status&quot;: &quot;empty&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;dispatch.v7&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;profiles&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E11&quot;
+    ],
+    &quot;bytes_read&quot;: 165,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;changes&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E12&quot;
+    ],
+    &quot;bytes_read&quot;: 350,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;pairs&quot;: [
+          &quot;F8 holds vs fails&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;allowed_nulls&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;try-A&quot;,
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1&quot;
+      },
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;profiles&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [],
+    &quot;bytes_read&quot;: 165,
+    &quot;status&quot;: &quot;empty&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;history&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;belt:w&quot;
+    },
+    &quot;reason&quot;: &quot;Seek comparable incidents as context only&quot;,
+    &quot;refs&quot;: [],
+    &quot;bytes_read&quot;: 2,
+    &quot;status&quot;: &quot;empty&quot;
+  }
+]</pre></details><details><summary>Updates</summary><pre>[
+  {
+    &quot;asset&quot;: &quot;dispatch.v7&quot;,
+    &quot;decision&quot;: &quot;Compare possible producers&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;manifests&quot;,
+        &quot;pairs&quot;: [
+          &quot;try-A vs [other]&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;producer&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;refs&quot;: [
+      &quot;E6&quot;,
+      &quot;E8&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;decision&quot;: &quot;Compare possible producers&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;manifests&quot;,
+        &quot;pairs&quot;: [
+          &quot;late-retry vs [other]&quot;,
+          &quot;late-retry vs try-A&quot;,
+          &quot;try-A vs [other]&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;producer&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E7&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;decision&quot;: &quot;Producer unknown or inconsistent&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E7&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;dispatch.v7&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;run&quot;: &quot;try-A&quot;,
+    &quot;opened&quot;: [],
+    &quot;refs&quot;: [
+      &quot;E6&quot;,
+      &quot;E8&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;run&quot;: &quot;try-A&quot;,
+    &quot;opened&quot;: [
+      &quot;F8&quot;
+    ],
+    &quot;refs&quot;: [
+      &quot;E5&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;run&quot;: &quot;late-retry&quot;,
+    &quot;opened&quot;: [
+      &quot;F6&quot;
+    ],
+    &quot;refs&quot;: [
+      &quot;E7&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;run&quot;: &quot;try-A&quot;,
+    &quot;decision&quot;: &quot;unresolved&quot;,
+    &quot;mechanism&quot;: &quot;Null count exceeded data contract&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E11&quot;,
+      &quot;E12&quot;,
+      &quot;E6&quot;,
+      &quot;E8&quot;,
+      &quot;E4&quot;,
+      &quot;E2&quot;,
+      &quot;E3&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;run&quot;: &quot;try-A&quot;,
+    &quot;decision&quot;: &quot;unresolved&quot;,
+    &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E11&quot;,
+      &quot;E12&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;run&quot;: &quot;late-retry&quot;,
+    &quot;decision&quot;: &quot;unresolved&quot;,
+    &quot;mechanism&quot;: &quot;Memory limit exceeded&quot;,
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E9&quot;,
+      &quot;E10&quot;,
+      &quot;E6&quot;,
+      &quot;E8&quot;,
+      &quot;E4&quot;,
+      &quot;E2&quot;,
+      &quot;E3&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;belt:w&quot;,
+    &quot;run&quot;: &quot;late-retry&quot;,
+    &quot;decision&quot;: &quot;unresolved&quot;,
+    &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E9&quot;,
+      &quot;E10&quot;
+    ]
+  }
+]</pre></details><details><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+  &quot;model_invocations&quot;: 1,
+  &quot;tokens&quot;: 0,
+  &quot;external_calls&quot;: 0,
+  &quot;tool_calls&quot;: 14,
+  &quot;bytes_read&quot;: 3087,
+  &quot;records_returned&quot;: 12,
+  &quot;elapsed_ms&quot;: 25.752,
+  &quot;cpu_ms&quot;: 31.25,
+  &quot;peak_python_bytes&quot;: 49738,
+  &quot;integrity_scans&quot;: 2,
+  &quot;integrity_bytes&quot;: 4102,
+  &quot;local_model_calls&quot;: 0
+}</pre></details><details><summary>Advisor</summary><pre>{
+  &quot;mode&quot;: &quot;symbolic&quot;,
+  &quot;context_leads&quot;: [],
+  &quot;suggestions&quot;: [],
+  &quot;calls&quot;: 0,
+  &quot;tokens&quot;: 0
+}</pre></details><h2>Source records</h2><div id="E1"><details><summary>E1 / signal</summary><pre>{
+  &quot;source&quot;: &quot;signal&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;dispatch.v7&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;kind&quot;: &quot;unspecified&quot;,
+  &quot;alerts&quot;: [
+    &quot;late&quot;,
+    &quot;late&quot;,
+    &quot;count&quot;
+  ],
+  &quot;text&quot;: &quot;Free text withheld&quot;
+}</pre></details></div><div id="E2"><details><summary>E2 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+  &quot;actual&quot;: 391,
+  &quot;expected&quot;: 724,
+  &quot;sla_minutes&quot;: 5,
+  &quot;delay_minutes&quot;: 12,
+  &quot;critical&quot;: false
+}</pre></details></div><div id="E3"><details><summary>E3 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;dispatch.v7&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:48:00Z&quot;,
+  &quot;actual&quot;: 391,
+  &quot;expected&quot;: 724,
+  &quot;sla_minutes&quot;: 5,
+  &quot;delay_minutes&quot;: 12,
+  &quot;critical&quot;: true
+}</pre></details></div><div id="E4"><details><summary>E4 / edges</summary><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 1,
+  &quot;src&quot;: &quot;belt:w&quot;,
+  &quot;dst&quot;: &quot;dispatch.v7&quot;,
+  &quot;affected&quot;: true
+}</pre></details></div><div id="E5"><details><summary>E5 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:25:00Z&quot;,
+  &quot;run&quot;: &quot;try-A&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;version&quot;: &quot;build-22&quot;
+}</pre></details></div><div id="E6"><details><summary>E6 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;dispatch.v7&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:45:00Z&quot;,
+  &quot;run&quot;: &quot;try-A&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;version&quot;: &quot;build-22&quot;
+}</pre></details></div><div id="E7"><details><summary>E7 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:27:00Z&quot;,
+  &quot;run&quot;: &quot;late-retry&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;version&quot;: &quot;build-22&quot;
+}</pre></details></div><div id="E8"><details><summary>E8 / manifests</summary><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;dispatch.v7&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:46:00Z&quot;,
+  &quot;run&quot;: &quot;try-A&quot;
+}</pre></details></div><div id="E9"><details><summary>E9 / logs</summary><pre>{
+  &quot;source&quot;: &quot;logs&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:26:00Z&quot;,
+  &quot;run&quot;: &quot;late-retry&quot;,
+  &quot;field&quot;: &quot;memory_peak&quot;,
+  &quot;value&quot;: 1025
+}</pre></details></div><div id="E10"><details><summary>E10 / changes</summary><pre>{
+  &quot;source&quot;: &quot;changes&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+  &quot;run&quot;: &quot;late-retry&quot;,
+  &quot;field&quot;: &quot;memory_limit&quot;,
+  &quot;value&quot;: 1024
+}</pre></details></div><div id="E11"><details><summary>E11 / profiles</summary><pre>{
+  &quot;source&quot;: &quot;profiles&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:24:00Z&quot;,
+  &quot;run&quot;: &quot;try-A&quot;,
+  &quot;field&quot;: &quot;nulls&quot;,
+  &quot;value&quot;: 6
+}</pre></details></div><div id="E12"><details><summary>E12 / changes</summary><pre>{
+  &quot;source&quot;: &quot;changes&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;belt:w&quot;,
+  &quot;partition&quot;: &quot;night-Q4&quot;,
+  &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+  &quot;run&quot;: &quot;try-A&quot;,
+  &quot;field&quot;: &quot;allowed_nulls&quot;,
+  &quot;value&quot;: 5
+}</pre></details></div><details><summary>Complete JSON package</summary><pre>{
+  &quot;incident_id&quot;: &quot;dispatch.v7/night-Q4/2026-12-20T23:48:00Z&quot;,
+  &quot;incident&quot;: true,
+  &quot;requested_symptoms&quot;: [
+    &quot;freshness&quot;,
+    &quot;volume&quot;
+  ],
+  &quot;unexplained_symptoms&quot;: [
+    &quot;freshness&quot;,
+    &quot;volume&quot;
+  ],
+  &quot;failure_domains&quot;: [
+    &quot;Unknown&quot;
+  ],
+  &quot;review_state&quot;: &quot;PENDING&quot;,
+  &quot;signal&quot;: {
+    &quot;ref&quot;: &quot;E1&quot;,
+    &quot;asset&quot;: &quot;dispatch.v7&quot;,
+    &quot;partition&quot;: &quot;night-Q4&quot;,
+    &quot;kind&quot;: &quot;unspecified&quot;,
+    &quot;alerts&quot;: [
+      &quot;late&quot;,
+      &quot;late&quot;,
+      &quot;count&quot;
+    ],
+    &quot;text&quot;: &quot;Free text withheld&quot;
+  },
+  &quot;duplicate_alerts&quot;: 1,
+  &quot;detection&quot;: [
+    {
+      &quot;ref&quot;: &quot;E3&quot;,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:48:00Z&quot;,
+      &quot;actual&quot;: 391,
+      &quot;expected&quot;: 724,
+      &quot;sla_minutes&quot;: 5,
+      &quot;delay_minutes&quot;: 12,
+      &quot;critical&quot;: true
+    }
+  ],
+  &quot;status&quot;: &quot;inconclusive&quot;,
+  &quot;summary&quot;: &quot;Insufficient evidence to assign a cause&quot;,
+  &quot;classification&quot;: &quot;unclassified&quot;,
+  &quot;classes&quot;: [],
+  &quot;severity&quot;: &quot;high&quot;,
+  &quot;impact&quot;: [
+    &quot;belt:w&quot;,
+    &quot;dispatch.v7&quot;
+  ],
+  &quot;impact_evidence&quot;: [
+    {
+      &quot;ref&quot;: &quot;E2&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+      &quot;actual&quot;: 391,
+      &quot;expected&quot;: 724,
+      &quot;sla_minutes&quot;: 5,
+      &quot;delay_minutes&quot;: 12,
+      &quot;critical&quot;: false
+    },
+    {
+      &quot;ref&quot;: &quot;E3&quot;,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:48:00Z&quot;,
+      &quot;actual&quot;: 391,
+      &quot;expected&quot;: 724,
+      &quot;sla_minutes&quot;: 5,
+      &quot;delay_minutes&quot;: 12,
+      &quot;critical&quot;: true
+    }
+  ],
+  &quot;first_observed&quot;: &quot;belt:w&quot;,
+  &quot;dependencies&quot;: [
+    {
+      &quot;ref&quot;: &quot;E4&quot;,
+      &quot;src&quot;: &quot;belt:w&quot;,
+      &quot;dst&quot;: &quot;dispatch.v7&quot;,
+      &quot;affected&quot;: true
+    }
+  ],
+  &quot;downstream&quot;: [],
+  &quot;causes&quot;: [],
+  &quot;hypotheses&quot;: [
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;code&quot;: &quot;F8&quot;,
+      &quot;rule&quot;: &quot;F8&quot;,
+      &quot;mechanism&quot;: &quot;Null count exceeded data contract&quot;,
+      &quot;explained&quot;: [],
+      &quot;basis&quot;: &quot;unresolved&quot;,
+      &quot;occurrence&quot;: &quot;supported&quot;,
+      &quot;applicability&quot;: &quot;ambiguous&quot;,
+      &quot;propagation&quot;: &quot;unverified&quot;,
+      &quot;path&quot;: [
+        &quot;belt:w&quot;,
+        &quot;dispatch.v7&quot;
+      ],
+      &quot;verdict&quot;: &quot;unresolved&quot;,
+      &quot;symptom_paths&quot;: {},
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E11&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E8&quot;,
+        &quot;E4&quot;,
+        &quot;E2&quot;,
+        &quot;E3&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+      &quot;verdict&quot;: &quot;unresolved&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E11&quot;,
+        &quot;E12&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;code&quot;: &quot;F6&quot;,
+      &quot;rule&quot;: &quot;F6&quot;,
+      &quot;mechanism&quot;: &quot;Memory limit exceeded&quot;,
+      &quot;explained&quot;: [],
+      &quot;basis&quot;: &quot;unresolved&quot;,
+      &quot;occurrence&quot;: &quot;supported&quot;,
+      &quot;applicability&quot;: &quot;ambiguous&quot;,
+      &quot;propagation&quot;: &quot;unverified&quot;,
+      &quot;path&quot;: [
+        &quot;belt:w&quot;,
+        &quot;dispatch.v7&quot;
+      ],
+      &quot;verdict&quot;: &quot;unresolved&quot;,
+      &quot;symptom_paths&quot;: {},
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E9&quot;,
+        &quot;E10&quot;,
+        &quot;E6&quot;,
+        &quot;E8&quot;,
+        &quot;E4&quot;,
+        &quot;E2&quot;,
+        &quot;E3&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+      &quot;verdict&quot;: &quot;unresolved&quot;,
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E9&quot;,
+        &quot;E10&quot;
+      ]
+    }
+  ],
+  &quot;confidence&quot;: &quot;low&quot;,
+  &quot;severity_factors&quot;: [
+    &quot;critical deadline missed&quot;
+  ],
+  &quot;max_loss_percent&quot;: 45.99,
+  &quot;rationale&quot;: &quot;Unresolved checks or contradictory evidence limit the conclusion. High severity because of critical deadline missed.&quot;,
+  &quot;missing&quot;: [
+    &quot;Need unambiguous producing run for belt:w&quot;,
+    &quot;Verify impact path from belt:w&quot;,
+    &quot;Need additional telemetry for failed attempt try-A&quot;,
+    &quot;Need additional telemetry for failed attempt late-retry&quot;,
+    &quot;Need measurements distinguishing the remaining mechanisms&quot;
+  ],
+  &quot;timeline&quot;: [
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E10&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E12&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:24:00Z&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E11&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:25:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E5&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:26:00Z&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E9&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:27:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E7&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;ref&quot;: &quot;E2&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:45:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;ref&quot;: &quot;E6&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:46:00Z&quot;,
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;ref&quot;: &quot;E8&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-20T23:48:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;ref&quot;: &quot;E3&quot;
+    }
+  ],
+  &quot;trace&quot;: [
+    {
+      &quot;tool&quot;: &quot;signal&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E1&quot;
+      ],
+      &quot;bytes_read&quot;: 165,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;metrics&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;night-Q4&quot;
+      },
+      &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+      &quot;refs&quot;: [
+        &quot;E2&quot;,
+        &quot;E3&quot;
+      ],
+      &quot;bytes_read&quot;: 439,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;edges&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+      &quot;refs&quot;: [
+        &quot;E4&quot;
+      ],
+      &quot;bytes_read&quot;: 85,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;runs&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;night-Q4&quot;
+      },
+      &quot;reason&quot;: &quot;Enumerate attempts in the observed partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E6&quot;,
+        &quot;E7&quot;
+      ],
+      &quot;bytes_read&quot;: 534,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;manifests&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;night-Q4&quot;
+      },
+      &quot;reason&quot;: &quot;Resolve producer identities across the partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E8&quot;
+      ],
+      &quot;bytes_read&quot;: 130,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;logs&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;dispatch.v7&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;try-A&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [],
+      &quot;bytes_read&quot;: 179,
+      &quot;status&quot;: &quot;empty&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore logs&quot;
+          ],
+          &quot;cost&quot;: 2
+        },
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;dispatch.v7&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;logs&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;try-A&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [],
+      &quot;bytes_read&quot;: 179,
+      &quot;status&quot;: &quot;empty&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore logs&quot;
+          ],
+          &quot;cost&quot;: 2
+        },
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;dispatch.v7&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;logs&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E9&quot;
+      ],
+      &quot;bytes_read&quot;: 179,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore logs&quot;
+          ],
+          &quot;cost&quot;: 2
+        },
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;dispatch.v7&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;changes&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E10&quot;
+      ],
+      &quot;bytes_read&quot;: 350,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;pairs&quot;: [
+            &quot;F6 holds vs fails&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;memory_limit&quot;
+          ],
+          &quot;cost&quot;: 1
+        },
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;dispatch.v7&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;profiles&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;dispatch.v7&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;try-A&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [],
+      &quot;bytes_read&quot;: 165,
+      &quot;status&quot;: &quot;empty&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;dispatch.v7&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;profiles&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;try-A&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E11&quot;
+      ],
+      &quot;bytes_read&quot;: 165,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;changes&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;try-A&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E12&quot;
+      ],
+      &quot;bytes_read&quot;: 350,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;pairs&quot;: [
+            &quot;F8 holds vs fails&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;allowed_nulls&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;try-A&quot;,
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1&quot;
+        },
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;profiles&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;belt:w&quot;,
+        &quot;partition&quot;: &quot;night-Q4&quot;,
+        &quot;run&quot;: &quot;late-retry&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [],
+      &quot;bytes_read&quot;: 165,
+      &quot;status&quot;: &quot;empty&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;belt:w&quot;,
+          &quot;run&quot;: &quot;late-retry&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;history&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;belt:w&quot;
+      },
+      &quot;reason&quot;: &quot;Seek comparable incidents as context only&quot;,
+      &quot;refs&quot;: [],
+      &quot;bytes_read&quot;: 2,
+      &quot;status&quot;: &quot;empty&quot;
+    }
+  ],
+  &quot;evidence&quot;: {
+    &quot;E1&quot;: {
+      &quot;source&quot;: &quot;signal&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;kind&quot;: &quot;unspecified&quot;,
+      &quot;alerts&quot;: [
+        &quot;late&quot;,
+        &quot;late&quot;,
+        &quot;count&quot;
+      ],
+      &quot;text&quot;: &quot;Free text withheld&quot;
+    },
+    &quot;E2&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:28:00Z&quot;,
+      &quot;actual&quot;: 391,
+      &quot;expected&quot;: 724,
+      &quot;sla_minutes&quot;: 5,
+      &quot;delay_minutes&quot;: 12,
+      &quot;critical&quot;: false
+    },
+    &quot;E3&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:48:00Z&quot;,
+      &quot;actual&quot;: 391,
+      &quot;expected&quot;: 724,
+      &quot;sla_minutes&quot;: 5,
+      &quot;delay_minutes&quot;: 12,
+      &quot;critical&quot;: true
+    },
+    &quot;E4&quot;: {
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;row&quot;: 1,
+      &quot;src&quot;: &quot;belt:w&quot;,
+      &quot;dst&quot;: &quot;dispatch.v7&quot;,
+      &quot;affected&quot;: true
+    },
+    &quot;E5&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:25:00Z&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;version&quot;: &quot;build-22&quot;
+    },
+    &quot;E6&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:45:00Z&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;version&quot;: &quot;build-22&quot;
+    },
+    &quot;E7&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 3,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:27:00Z&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;version&quot;: &quot;build-22&quot;
+    },
+    &quot;E8&quot;: {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:46:00Z&quot;,
+      &quot;run&quot;: &quot;try-A&quot;
+    },
+    &quot;E9&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:26:00Z&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;field&quot;: &quot;memory_peak&quot;,
+      &quot;value&quot;: 1025
+    },
+    &quot;E10&quot;: {
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;field&quot;: &quot;memory_limit&quot;,
+      &quot;value&quot;: 1024
+    },
+    &quot;E11&quot;: {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:24:00Z&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;field&quot;: &quot;nulls&quot;,
+      &quot;value&quot;: 6
+    },
+    &quot;E12&quot;: {
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;time&quot;: &quot;2026-12-20T23:04:00Z&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;field&quot;: &quot;allowed_nulls&quot;,
+      &quot;value&quot;: 5
+    }
+  },
+  &quot;updates&quot;: [
+    {
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;decision&quot;: &quot;Compare possible producers&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;manifests&quot;,
+          &quot;pairs&quot;: [
+            &quot;try-A vs [other]&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;producer&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;refs&quot;: [
+        &quot;E6&quot;,
+        &quot;E8&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;decision&quot;: &quot;Compare possible producers&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;manifests&quot;,
+          &quot;pairs&quot;: [
+            &quot;late-retry vs [other]&quot;,
+            &quot;late-retry vs try-A&quot;,
+            &quot;try-A vs [other]&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;producer&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E7&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;decision&quot;: &quot;Producer unknown or inconsistent&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E7&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;dispatch.v7&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;opened&quot;: [],
+      &quot;refs&quot;: [
+        &quot;E6&quot;,
+        &quot;E8&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;opened&quot;: [
+        &quot;F8&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;E5&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;partition&quot;: &quot;night-Q4&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;opened&quot;: [
+        &quot;F6&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;E7&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;decision&quot;: &quot;unresolved&quot;,
+      &quot;mechanism&quot;: &quot;Null count exceeded data contract&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E11&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E8&quot;,
+        &quot;E4&quot;,
+        &quot;E2&quot;,
+        &quot;E3&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;run&quot;: &quot;try-A&quot;,
+      &quot;decision&quot;: &quot;unresolved&quot;,
+      &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E11&quot;,
+        &quot;E12&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;decision&quot;: &quot;unresolved&quot;,
+      &quot;mechanism&quot;: &quot;Memory limit exceeded&quot;,
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E9&quot;,
+        &quot;E10&quot;,
+        &quot;E6&quot;,
+        &quot;E8&quot;,
+        &quot;E4&quot;,
+        &quot;E2&quot;,
+        &quot;E3&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;belt:w&quot;,
+      &quot;run&quot;: &quot;late-retry&quot;,
+      &quot;decision&quot;: &quot;unresolved&quot;,
+      &quot;mechanism&quot;: &quot;Unclassified failure&quot;,
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E9&quot;,
+        &quot;E10&quot;
+      ]
+    }
+  ],
+  &quot;mode&quot;: &quot;adaptive&quot;,
+  &quot;usage_policy&quot;: {
+    &quot;read_limit&quot;: 50,
+    &quot;costs&quot;: {
+      &quot;logs&quot;: 2,
+      &quot;profiles&quot;: 3,
+      &quot;changes&quot;: 1,
+      &quot;code&quot;: 2,
+      &quot;manifests&quot;: 1
+    }
+  },
+  &quot;usage&quot;: {
+    &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+    &quot;model_invocations&quot;: 1,
+    &quot;tokens&quot;: 0,
+    &quot;external_calls&quot;: 0,
+    &quot;tool_calls&quot;: 14,
+    &quot;bytes_read&quot;: 3087,
+    &quot;records_returned&quot;: 12,
+    &quot;elapsed_ms&quot;: 25.752,
+    &quot;cpu_ms&quot;: 31.25,
+    &quot;peak_python_bytes&quot;: 49738,
+    &quot;integrity_scans&quot;: 2,
+    &quot;integrity_bytes&quot;: 4102,
+    &quot;local_model_calls&quot;: 0
+  },
+  &quot;recommendation&quot;: {
+    &quot;disposition&quot;: &quot;Investigate further&quot;,
+    &quot;reason&quot;: &quot;Withhold changes until attribution is complete.&quot;,
+    &quot;missing&quot;: [
+      &quot;Need unambiguous producing run for belt:w&quot;,
+      &quot;Verify impact path from belt:w&quot;,
+      &quot;Need additional telemetry for failed attempt try-A&quot;,
+      &quot;Need additional telemetry for failed attempt late-retry&quot;,
+      &quot;Need measurements distinguishing the remaining mechanisms&quot;,
+      &quot;Trace the unresolved freshness breach through a measured effect and downstream transfer.&quot;,
+      &quot;Trace the unresolved volume breach through a measured effect and downstream transfer.&quot;
+    ],
+    &quot;plans&quot;: []
+  },
+  &quot;advisor&quot;: {
+    &quot;mode&quot;: &quot;symbolic&quot;,
+    &quot;context_leads&quot;: [],
+    &quot;suggestions&quot;: [],
+    &quot;calls&quot;: 0,
+    &quot;tokens&quot;: 0
+  },
+  &quot;schema_version&quot;: &quot;2.0&quot;,
+  &quot;snapshot_digest&quot;: &quot;5fa2dae81f23db3fde46f1beb32dbe054fa568247e7a63fb2e95fbdccf2d9bd0&quot;,
+  &quot;created&quot;: &quot;2026-12-28T16:04:55+00:00&quot;,
+  &quot;approval&quot;: {
+    &quot;status&quot;: &quot;PENDING&quot;,
+    &quot;applied&quot;: false,
+    &quot;history&quot;: []
+  },
+  &quot;package_id&quot;: &quot;eb28d1242e490ba554788b9523fc8fe4&quot;,
+  &quot;version&quot;: 1,
+  &quot;source_key&quot;: &quot;challenge/two-possible-producers&quot;
+}</pre></details></body></html>

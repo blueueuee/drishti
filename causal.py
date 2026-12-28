@@ -41,7 +41,7 @@ def explain(run,code,fields,effects,requested,chain,impact,observations,strict,p
     local=impact[run['asset']]
     common=set(requested)
     for asset in chain: common &= symptoms(impact[asset])
-    if run['status']!='failed':
+    if run['status']!='failed' and not strict:
         return [],'unresolved','Check whether the observed fault affected publication'
     if not strict:
         if code=='F9':

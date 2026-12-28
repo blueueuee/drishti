@@ -1,0 +1,264 @@
+{
+  "incident_id": "report/p1/2026-12-21T08:35:00Z",
+  "incident": false,
+  "requested_symptoms": [],
+  "unexplained_symptoms": [],
+  "failure_domains": [],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "report",
+    "partition": "p1",
+    "kind": "volume",
+    "alerts": [
+      "delivery"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 0,
+  "detection": [
+    {
+      "ref": "E4",
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-21T08:35:00Z",
+      "actual": 60,
+      "expected": 60,
+      "sla_minutes": 10,
+      "delay_minutes": 0,
+      "critical": true
+    }
+  ],
+  "status": "false alarm",
+  "summary": "Reported contract met at observation time",
+  "classification": "false alarm",
+  "classes": [],
+  "severity": "none",
+  "impact": [],
+  "impact_evidence": [],
+  "first_observed": null,
+  "dependencies": [
+    {
+      "ref": "E5",
+      "src": "ingest",
+      "dst": "transform",
+      "src_run": "i1",
+      "dst_run": "t1",
+      "consumed_at": "2026-12-21T08:10:00Z",
+      "input_rows": 60,
+      "expected_rows": 60,
+      "affected": false
+    },
+    {
+      "ref": "E6",
+      "src": "transform",
+      "dst": "report",
+      "src_run": "t1",
+      "dst_run": "r1",
+      "consumed_at": "2026-12-21T08:30:00Z",
+      "input_rows": 60,
+      "expected_rows": 60,
+      "affected": false
+    }
+  ],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [],
+  "confidence": "high",
+  "severity_factors": [],
+  "max_loss_percent": 0,
+  "rationale": "The measured alert contract was satisfied at the observation time.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-21T08:05:00Z",
+      "source": "metrics",
+      "asset": "ingest",
+      "ref": "E2"
+    },
+    {
+      "time": "2026-12-21T08:10:00Z",
+      "source": "edges",
+      "asset": "transform",
+      "ref": "E5"
+    },
+    {
+      "time": "2026-12-21T08:15:00Z",
+      "source": "metrics",
+      "asset": "transform",
+      "ref": "E3"
+    },
+    {
+      "time": "2026-12-21T08:30:00Z",
+      "source": "edges",
+      "asset": "report",
+      "ref": "E6"
+    },
+    {
+      "time": "2026-12-21T08:35:00Z",
+      "source": "metrics",
+      "asset": "report",
+      "ref": "E4"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 138,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "bytes_read": 629,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "bytes_read": 391,
+      "status": "retrieved"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "report",
+      "partition": "p1",
+      "kind": "volume",
+      "alerts": [
+        "delivery"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-21T08:05:00Z",
+      "actual": 60,
+      "expected": 60,
+      "sla_minutes": 10,
+      "delay_minutes": 0,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-21T08:15:00Z",
+      "actual": 60,
+      "expected": 60,
+      "sla_minutes": 10,
+      "delay_minutes": 0,
+      "critical": false
+    },
+    "E4": {
+      "source": "metrics",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-21T08:35:00Z",
+      "actual": 60,
+      "expected": 60,
+      "sla_minutes": 10,
+      "delay_minutes": 0,
+      "critical": true
+    },
+    "E5": {
+      "source": "edges",
+      "row": 1,
+      "src": "ingest",
+      "dst": "transform",
+      "src_run": "i1",
+      "dst_run": "t1",
+      "consumed_at": "2026-12-21T08:10:00Z",
+      "input_rows": 60,
+      "expected_rows": 60,
+      "affected": false
+    },
+    "E6": {
+      "source": "edges",
+      "row": 2,
+      "src": "transform",
+      "dst": "report",
+      "src_run": "t1",
+      "dst_run": "r1",
+      "consumed_at": "2026-12-21T08:30:00Z",
+      "input_rows": 60,
+      "expected_rows": 60,
+      "affected": false
+    }
+  },
+  "updates": [],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 1158,
+    "records_returned": 6,
+    "elapsed_ms": 9.192,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 17870,
+    "integrity_scans": 2,
+    "integrity_bytes": 8844,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "No change",
+    "reason": "The reported contract was met. Monitor the next delivery.",
+    "plans": []
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "dd769e2561bfd31de3434a9313ee8d11b46a94a3c91471602ef662818ba3c05b",
+  "created": "2026-12-28T16:04:57+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "b3704639b7e7a88b56a6108d826fe022",
+  "version": 1,
+  "source_key": "sqlite/healthy"
+}

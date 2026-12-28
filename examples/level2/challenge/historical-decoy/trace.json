@@ -1,0 +1,313 @@
+{
+  "package_id": "b8b7579c310ca329ef8ab95bad327b43",
+  "incident_id": "dispatch.v7/night-Q4/2026-12-20T23:48:00Z",
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 165,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 223,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E3"
+      ],
+      "bytes_read": 183,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E4"
+      ],
+      "bytes_read": 130,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E5"
+      ],
+      "bytes_read": 187,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Check changes for this attempt",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    },
+    {
+      "tool": "code",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Check revision context for an unfamiliar failure",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    },
+    {
+      "tool": "history",
+      "filters": {
+        "asset": "dispatch.v7"
+      },
+      "reason": "Seek comparable incidents as context only",
+      "refs": [
+        "E6"
+      ],
+      "bytes_read": 98,
+      "status": "retrieved"
+    }
+  ],
+  "updates": [
+    {
+      "asset": "dispatch.v7",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "try-A vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "opened": [],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "dispatch.v7",
+      "run": "try-A",
+      "decision": "unresolved",
+      "mechanism": "Unclassified failure",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "mechanism": "Unclassified failure",
+      "verdict": "unresolved",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "kind": "unspecified",
+      "alerts": [
+        "late",
+        "late",
+        "count"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    },
+    "E3": {
+      "source": "runs",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:45:00Z",
+      "run": "try-A",
+      "status": "failed",
+      "version": "build-22"
+    },
+    "E4": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:46:00Z",
+      "run": "try-A"
+    },
+    "E5": {
+      "source": "logs",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:43:00Z",
+      "run": "try-A",
+      "field": "unmapped",
+      "value": 3
+    },
+    "E6": {
+      "source": "history",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "time": "2026-12-20T23:01:00Z",
+      "code": "F5"
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 10,
+    "bytes_read": 994,
+    "records_returned": 6,
+    "elapsed_ms": 11.196,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 29208,
+    "integrity_scans": 2,
+    "integrity_bytes": 1988,
+    "local_model_calls": 0
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "package_id": "9fa89457b433b55738f3b3c1985b4b6d",
+  "incident_id": "dispatch.v7/night-Q4/unknown",
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 165,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 219,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E3"
+      ],
+      "bytes_read": 85,
+      "status": "retrieved"
+    }
+  ],
+  "updates": [],
+  "hypotheses": [],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "kind": "unspecified",
+      "alerts": [
+        "late",
+        "late",
+        "count"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:28:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": false
+    },
+    "E3": {
+      "source": "edges",
+      "row": 1,
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": true
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 469,
+    "records_returned": 3,
+    "elapsed_ms": 3.595,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 14762,
+    "integrity_scans": 2,
+    "integrity_bytes": 2838,
+    "local_model_calls": 0
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  }
+}

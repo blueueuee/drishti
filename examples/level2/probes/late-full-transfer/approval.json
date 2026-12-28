@@ -1,0 +1,728 @@
+{
+  "incident_id": "ledger/batch-603/2026-12-21T16:55:00Z",
+  "incident": true,
+  "requested_symptoms": [
+    "freshness"
+  ],
+  "unexplained_symptoms": [],
+  "failure_domains": [
+    "Orchestration"
+  ],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "ledger",
+    "partition": "batch-603",
+    "kind": "freshness",
+    "alerts": [
+      "volume-A"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 0,
+  "detection": [
+    {
+      "ref": "E3",
+      "asset": "ledger",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:55:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 19,
+      "critical": true
+    }
+  ],
+  "status": "diagnosed",
+  "summary": "Pipeline timed out at invoice_materialization / attempt-4",
+  "classification": "F1",
+  "classes": [
+    "F1"
+  ],
+  "severity": "high",
+  "impact": [
+    "invoice_materialization",
+    "ledger"
+  ],
+  "impact_evidence": [
+    {
+      "ref": "E2",
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:47:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 19,
+      "critical": true
+    },
+    {
+      "ref": "E3",
+      "asset": "ledger",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:55:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 19,
+      "critical": true
+    }
+  ],
+  "first_observed": "invoice_materialization",
+  "dependencies": [
+    {
+      "ref": "E4",
+      "src": "invoice_materialization",
+      "dst": "ledger",
+      "src_run": "attempt-4",
+      "dst_run": "final",
+      "consumed_at": "2026-12-21T16:49:00Z",
+      "input_rows": 72,
+      "expected_rows": 72,
+      "due_at": "2026-12-21T16:34:00Z",
+      "affected": true
+    }
+  ],
+  "downstream": [],
+  "causes": [
+    "Pipeline timed out at invoice_materialization / attempt-4"
+  ],
+  "hypotheses": [
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "code": "F1",
+      "rule": "F1",
+      "mechanism": "Pipeline timed out",
+      "explained": [
+        "freshness"
+      ],
+      "basis": "measured",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "invoice_materialization",
+        "ledger"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "freshness": [
+          "invoice_materialization",
+          "ledger"
+        ]
+      },
+      "refs": [
+        "E5",
+        "E7",
+        "E10",
+        "E11",
+        "E6",
+        "E8",
+        "E4",
+        "E2",
+        "E3",
+        "E12"
+      ]
+    }
+  ],
+  "confidence": "high",
+  "severity_factors": [
+    "critical deadline missed"
+  ],
+  "max_loss_percent": 0,
+  "rationale": "Run selection, measured consequences and consumption records support this assessment. High severity because of critical deadline missed.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-21T16:05:00Z",
+      "source": "changes",
+      "asset": "invoice_materialization",
+      "ref": "E11"
+    },
+    {
+      "time": "2026-12-21T16:40:00Z",
+      "source": "logs",
+      "asset": "invoice_materialization",
+      "ref": "E10"
+    },
+    {
+      "time": "2026-12-21T16:42:00Z",
+      "source": "effects",
+      "asset": "invoice_materialization",
+      "ref": "E9"
+    },
+    {
+      "time": "2026-12-21T16:42:00Z",
+      "source": "effects",
+      "asset": "invoice_materialization",
+      "ref": "E12"
+    },
+    {
+      "time": "2026-12-21T16:45:00Z",
+      "source": "runs",
+      "asset": "invoice_materialization",
+      "ref": "E5"
+    },
+    {
+      "time": "2026-12-21T16:46:00Z",
+      "source": "manifests",
+      "asset": "invoice_materialization",
+      "ref": "E7"
+    },
+    {
+      "time": "2026-12-21T16:47:00Z",
+      "source": "metrics",
+      "asset": "invoice_materialization",
+      "ref": "E2"
+    },
+    {
+      "time": "2026-12-21T16:49:00Z",
+      "source": "edges",
+      "asset": "ledger",
+      "ref": "E4"
+    },
+    {
+      "time": "2026-12-21T16:51:00Z",
+      "source": "runs",
+      "asset": "ledger",
+      "ref": "E6"
+    },
+    {
+      "time": "2026-12-21T16:52:00Z",
+      "source": "manifests",
+      "asset": "ledger",
+      "ref": "E8"
+    },
+    {
+      "time": "2026-12-21T16:55:00Z",
+      "source": "metrics",
+      "asset": "ledger",
+      "ref": "E3"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 115,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "bytes_read": 448,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E4"
+      ],
+      "bytes_read": 260,
+      "status": "retrieved"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "bytes_read": 361,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E7",
+        "E8"
+      ],
+      "bytes_read": 270,
+      "status": "retrieved"
+    },
+    {
+      "tool": "effects",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Find publication effects even on successful jobs",
+      "refs": [
+        "E9"
+      ],
+      "bytes_read": 243,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E10"
+      ],
+      "bytes_read": 193,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E11"
+      ],
+      "bytes_read": 191,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F1 holds vs fails"
+          ],
+          "checks": [
+            "timeout"
+          ],
+          "cost": 1
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "changes",
+          "separation": "1",
+          "coverage": "1"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "effects",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Check recorded consequence of the fault",
+      "refs": [
+        "E12"
+      ],
+      "bytes_read": 243,
+      "status": "retrieved"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "ledger",
+      "partition": "batch-603",
+      "kind": "freshness",
+      "alerts": [
+        "volume-A"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:47:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 19,
+      "critical": true
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "ledger",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:55:00Z",
+      "actual": 72,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 19,
+      "critical": true
+    },
+    "E4": {
+      "source": "edges",
+      "row": 1,
+      "src": "invoice_materialization",
+      "dst": "ledger",
+      "src_run": "attempt-4",
+      "dst_run": "final",
+      "consumed_at": "2026-12-21T16:49:00Z",
+      "input_rows": 72,
+      "expected_rows": 72,
+      "due_at": "2026-12-21T16:34:00Z",
+      "affected": true
+    },
+    "E5": {
+      "source": "runs",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:45:00Z",
+      "run": "attempt-4",
+      "status": "failed",
+      "version": "r32"
+    },
+    "E6": {
+      "source": "runs",
+      "row": 2,
+      "asset": "ledger",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:51:00Z",
+      "run": "final",
+      "status": "ok",
+      "version": "v1"
+    },
+    "E7": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:46:00Z",
+      "run": "attempt-4"
+    },
+    "E8": {
+      "source": "manifests",
+      "row": 2,
+      "asset": "ledger",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:52:00Z",
+      "run": "final"
+    },
+    "E9": {
+      "source": "effects",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "time": "2026-12-21T16:42:00Z",
+      "event": "delay",
+      "field": "duration",
+      "lost_rows": 0,
+      "delay_minutes": 15
+    },
+    "E10": {
+      "source": "logs",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:40:00Z",
+      "run": "attempt-4",
+      "field": "duration",
+      "value": 1200
+    },
+    "E11": {
+      "source": "changes",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:05:00Z",
+      "run": "attempt-4",
+      "field": "timeout",
+      "value": 600
+    },
+    "E12": {
+      "source": "effects",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "time": "2026-12-21T16:42:00Z",
+      "event": "delay",
+      "field": "duration",
+      "lost_rows": 0,
+      "delay_minutes": 15
+    }
+  },
+  "updates": [
+    {
+      "asset": "ledger",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "final vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E6",
+        "E8"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "attempt-4 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "asset": "ledger",
+      "partition": "batch-603",
+      "run": "final",
+      "decision": "Successful attempt checked for propagation only",
+      "refs": [
+        "E6",
+        "E8"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "opened": [
+        "F1"
+      ],
+      "refs": [
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "run": "attempt-4",
+      "decision": "supported",
+      "mechanism": "Pipeline timed out",
+      "refs": [
+        "E5",
+        "E7",
+        "E10",
+        "E11",
+        "E6",
+        "E8",
+        "E4",
+        "E2",
+        "E3",
+        "E12"
+      ]
+    }
+  ],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 10,
+    "bytes_read": 2326,
+    "records_returned": 12,
+    "elapsed_ms": 25.266,
+    "cpu_ms": 31.25,
+    "peak_python_bytes": 39887,
+    "integrity_scans": 2,
+    "integrity_bytes": 4174,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "Proposed change",
+    "reason": "Review prerequisites before any separate engineering action.",
+    "plans": [
+      {
+        "rule": "F1",
+        "asset": "invoice_materialization",
+        "run": "attempt-4",
+        "partition": "batch-603",
+        "revision": null,
+        "action": "Reduce work on the timed-out stage or partition its input.",
+        "why": "Pipeline timed out",
+        "basis": "measured",
+        "preconditions": "Obtain stage timing and a safe partition key.",
+        "risks": [
+          "Skew or duplicate processing"
+        ],
+        "impact": [
+          "invoice_materialization",
+          "ledger"
+        ],
+        "validation": [
+          "Duration within timeout and output reconciles",
+          "Reconcile ledger to 72 rows and delay at most 7 min. Compare keys and values before release."
+        ],
+        "rollback": "Restore the prior partition strategy and checkpoint.",
+        "refs": [
+          "E5",
+          "E7",
+          "E10",
+          "E11",
+          "E6",
+          "E8",
+          "E4",
+          "E2",
+          "E3",
+          "E12"
+        ],
+        "projection": {
+          "type": "Necessary bound only",
+          "observed": 1200,
+          "upper_bound": 600,
+          "required_reduction": 600,
+          "unit": "duration",
+          "assumption": "The measured contract is unchanged. Meeting it alone does not prove recovery."
+        },
+        "alternatives": [
+          {
+            "option": "Raise timeout without checking capacity",
+            "verdict": "Reject",
+            "reason": "Skew or duplicate processing. Does not establish contract recovery."
+          },
+          {
+            "option": "Defer and gather additional evidence",
+            "verdict": "Prefer if preconditions are unmet",
+            "reason": "Obtain stage timing and a safe partition key."
+          }
+        ],
+        "applied": false
+      }
+    ]
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "b1f10bb2739b5645da1996f1b721199653c973b1da94b99124c6cd6739839110",
+  "created": "2026-12-28T16:04:56+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "021271ed23ae8a6ef4d3dc32e59a8975",
+  "version": 1,
+  "source_key": "probes/late-full-transfer"
+}

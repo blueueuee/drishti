@@ -104,3 +104,10 @@ Separate the homepage from the case catalog. The illustrated parcel walkthrough 
 ## D009 | Single application, 24 December 2026
 
 The team requested removal of the original frontend after integration checks. Studio is the only application. Portable HTML exports now use a separate document template for offline review. The scroll prompt and chapter transitions use whitespace. Pointer focus brackets highlight controls.
+
+## D010 | Level 2, 27 December 2026
+The user requested implementation of the full seven-mission proposal, including local pipeline integration, hybrid reasoning, recommendation verification and a decision-only gate. See ROADMAP.md. Use optional loopback inference and analytical predictions to preserve offline fallback and avoid data egress or applying changes. No publishing authorized.
+
+## D011 | Reviewed Level 2 publication, 28 December 2026
+
+The team explicitly authorized committing and pushing the verified release. Publish level2/remediation-approval from 1f604f8, preserving main and frontend/investigation-studio. Include the reviewed sample packages and engineering report. Exclude private journals, telemetry databases, uploads and credentials. Keep the running website separate.

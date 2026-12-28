@@ -1,3 +1,4 @@
+import {request,intake,workbench} from './review.js'
 import {optic} from './optic.js'
 const $=id=>document.getElementById(id)
 const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -5,7 +6,7 @@ const pretty=v=>esc(v).replaceAll('_',' ').replaceAll('-',' ').replace(/^./,c=>c
 // Presentation labels for bundled demos only. Reports come from the investigation API.
 const topics=['A late delivery','A missing column','Unexpected extra rows','A service interruption','A blocked sign-in','A memory spike','Too many requests','Blank fields','An application crash','An alert on a healthy report','Two possible runs','A recorded run selection','Two failing paths','An unfamiliar error']
 const titles={'sqlite/fanout':'The empty parcel report','sqlite/dropped':'Missing records','sqlite/duplicate':'Repeated parcel IDs','sqlite/healthy':'An on-time delivery','sqlite/nulls':'Missing field values','sqlite/recovered':'A report returns to normal','sqlite/retry_failure':'A failed retry','sqlite/schema':'A change in column names',external:'Your connected snapshot'}
-const caseName=k=>esc(titles[k]||(/^\d+$/.test(k)&&topics[Number(k)-1])||k.split('/').pop().replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase()))
+const caseName=k=>k.startsWith('import/')?'Captured evidence':esc(titles[k]||(/^\d+$/.test(k)&&topics[Number(k)-1])||k.split('/').pop().replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase()))
 const category=k=>k.includes('/')?k.split('/')[0]:k==='external'?'external':'samples'
 const groups={intro:'Start here',sqlite:'Database runs',samples:'Everyday alerts',probes:'Evidence checks',challenge:'Complex cases',external:'Your data',all:'All'}
 const guides={intro:'Try these three examples first. Each one teaches a different part of an investigation.',sqlite:'Explore how real database queries work on simulated parcel records.',samples:'Compare typical pipeline problems, false alarms and uncertain findings.',probes:'See how the conclusion changes when a record is missing or the timing is wrong.',challenge:'Explore trickier situations with retries, competing explanations or misleading signals.',external:'Inspect the snapshot you supplied when starting Drishti.',all:'Browse every available snapshot or search by topic or ID.'}
@@ -116,7 +117,9 @@ function route(){
   const page=view(),home=['home','how','example'].includes(page)
   $('home').hidden=!home
   $('library').hidden=page!=='library'
-  $('review').hidden=home||page==='library'
+  $('intake').hidden=page!=='investigate'
+  if(page==='investigate')intake(accept)
+  $('review').hidden=home||page==='library'||page==='investigate'
   $('detail').close()
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+(home?'home':page))a.setAttribute('aria-current','page')
@@ -125,12 +128,24 @@ function route(){
   if(report&&!$('review').hidden){
     if(page==='timeline') timeline()
     else if(page==='evidence')evidence()
+    else if(page==='approval'||page==='remediation')workbench(report,page==='approval',refs,accept)
     else diagnosis()
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
       $('content').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280})
   }
   if(home&&page!=='home') $(page).scrollIntoView()
   else window.scrollTo({top:0,behavior:home?'smooth':'instant'})
+}
+function accept(d,page){
+  ++serial
+  key=d.source_key;limit=d.usage_policy.read_limit;report=d
+  $('error').hidden=true
+  $('budget').value=limit
+  $('switcher').innerHTML='← &nbsp; '+caseName(key)
+  $('save').disabled=false
+  status('Read only',true)
+  history.replaceState(null,'','?review='+d.package_id+'#'+page)
+  route()
 }
 async function load(k,budget=limit){
   const seq=++serial
@@ -145,12 +160,9 @@ async function load(k,budget=limit){
   const query=new URLSearchParams({case:k,budget})
   history.replaceState(null,'','?'+query+location.hash)
   try{
-    const data=await api('report?'+query)
+    const data=await request('open',{case:k,budget})
     if(seq!==serial)return
-    report=data
-    $('save').disabled=false
-    status('Read only',true)
-    route()
+    accept(data,view())
   }catch(e){
     if(seq!==serial)return
     status('Unavailable')
@@ -180,6 +192,7 @@ function diagnosis(){
     '<a class="under" href="#timeline">Open timeline →</a></section><section><h3>Hypotheses</h3>'+
     ([...support,...d.hypotheses.filter(h=>h.verdict!=='supported')].map(chain).join('')||empty('No candidate failures to review.'))+
     '<a class="under" href="#evidence">Inspect evidence →</a></section></div>'+
+    '<p><a class="under" href="#remediation">Review proposed response →</a></p>'+
     '<footer><button id="recovery">Run SQLite recovery demo ↗</button><small>Independent three-snapshot example</small></footer>'
   $('recovery').onclick=async()=>{
     show('Recovery demo',empty('Comparing snapshots…'))
@@ -241,13 +254,19 @@ $('rerun').onclick=()=>{if($('budget').reportValidity())load(key,Number($('budge
 $('save').onclick=()=>{
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
-  a.download='Drishti-'+key.replaceAll('/','-')+'.json';a.click()
+  a.download='Drishti-'+report.package_id+'.json';a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('popstate',()=>{
   const url=new URLSearchParams(location.search)
   const k=url.get('case'), b=Number(url.get('budget'))
+  const review=url.get('review')
+  if(review&&review!==report?.package_id){
+    const n=++serial
+    request('package?id='+encodeURIComponent(review)).then(d=>{if(n===serial)accept(d,view())}).catch(()=>status('Unavailable'))
+    return
+  }
   if(keys.includes(k)&&Number.isInteger(b)&&b>=3&&b<=100&&(k!==key||b!==limit))load(k,b)
 })
 optic($('model'))
@@ -258,7 +277,12 @@ async function start(){
     const b=Number(params.get('budget'))
     for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{pageIndex+=step;library();$('groups').scrollIntoView({block:'start'})}
     route()
-    await load(keys.includes(params.get('case'))?params.get('case'):data.initial,Number.isInteger(b)&&b>=3&&b<=100?b:50)
+    if(params.has('review')){
+      const prior=await request('package?id='+encodeURIComponent(params.get('review')))
+      library()
+      accept(prior,view())
+    }
+    else await load(keys.includes(params.get('case'))?params.get('case'):data.initial,Number.isInteger(b)&&b>=3&&b<=100?b:50)
   }catch{
     status('Offline')
     $('error').hidden=false

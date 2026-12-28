@@ -1,0 +1,548 @@
+{
+  "incident_id": "invoice_materialization/batch-603/2026-12-21T16:50:00Z",
+  "incident": true,
+  "requested_symptoms": [
+    "volume"
+  ],
+  "unexplained_symptoms": [],
+  "failure_domains": [
+    "Data quality"
+  ],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "invoice_materialization",
+    "partition": "batch-603",
+    "kind": "volume",
+    "alerts": [
+      "volume-A"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 0,
+  "detection": [
+    {
+      "ref": "E2",
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 0,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  ],
+  "status": "diagnosed",
+  "summary": "Null count exceeded data contract at invoice_materialization / attempt-4",
+  "classification": "F8",
+  "classes": [
+    "F8"
+  ],
+  "severity": "high",
+  "impact": [
+    "invoice_materialization"
+  ],
+  "impact_evidence": [
+    {
+      "ref": "E2",
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 0,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    }
+  ],
+  "first_observed": "invoice_materialization",
+  "dependencies": [],
+  "downstream": [],
+  "causes": [
+    "Null count exceeded data contract at invoice_materialization / attempt-4"
+  ],
+  "hypotheses": [
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "code": "F8",
+      "rule": "F8",
+      "mechanism": "Null count exceeded data contract",
+      "explained": [
+        "volume"
+      ],
+      "basis": "measured",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "invoice_materialization"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "volume": [
+          "invoice_materialization"
+        ]
+      },
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E2",
+        "E7"
+      ]
+    }
+  ],
+  "confidence": "high",
+  "severity_factors": [
+    "critical asset missing at least half its rows"
+  ],
+  "max_loss_percent": 100.0,
+  "rationale": "Run selection, measured consequences and consumption records support this assessment. High severity because of critical asset missing at least half its rows.",
+  "missing": [],
+  "timeline": [
+    {
+      "time": "2026-12-21T16:05:00Z",
+      "source": "changes",
+      "asset": "invoice_materialization",
+      "ref": "E6"
+    },
+    {
+      "time": "2026-12-21T16:41:00Z",
+      "source": "profiles",
+      "asset": "invoice_materialization",
+      "ref": "E5"
+    },
+    {
+      "time": "2026-12-21T16:42:00Z",
+      "source": "effects",
+      "asset": "invoice_materialization",
+      "ref": "E7"
+    },
+    {
+      "time": "2026-12-21T16:45:00Z",
+      "source": "runs",
+      "asset": "invoice_materialization",
+      "ref": "E3"
+    },
+    {
+      "time": "2026-12-21T16:46:00Z",
+      "source": "manifests",
+      "asset": "invoice_materialization",
+      "ref": "E4"
+    },
+    {
+      "time": "2026-12-21T16:50:00Z",
+      "source": "metrics",
+      "asset": "invoice_materialization",
+      "ref": "E2"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 129,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 232,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E3"
+      ],
+      "bytes_read": 195,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "batch-603"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E4"
+      ],
+      "bytes_read": 147,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 2,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E5"
+      ],
+      "bytes_read": 187,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E6"
+      ],
+      "bytes_read": 195,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F8 holds vs fails"
+          ],
+          "checks": [
+            "allowed_nulls"
+          ],
+          "cost": 1
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "invoice_materialization",
+          "run": "attempt-4",
+          "source": "changes",
+          "separation": "1",
+          "coverage": "1"
+        }
+      ]
+    },
+    {
+      "tool": "effects",
+      "filters": {
+        "asset": "invoice_materialization",
+        "partition": "batch-603",
+        "run": "attempt-4"
+      },
+      "reason": "Check recorded consequence of the fault",
+      "refs": [
+        "E7"
+      ],
+      "bytes_read": 245,
+      "status": "retrieved"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "kind": "volume",
+      "alerts": [
+        "volume-A"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:50:00Z",
+      "actual": 0,
+      "expected": 72,
+      "sla_minutes": 7,
+      "delay_minutes": 3,
+      "critical": true
+    },
+    "E3": {
+      "source": "runs",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:45:00Z",
+      "run": "attempt-4",
+      "status": "failed",
+      "version": "r32"
+    },
+    "E4": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:46:00Z",
+      "run": "attempt-4"
+    },
+    "E5": {
+      "source": "profiles",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:41:00Z",
+      "run": "attempt-4",
+      "field": "nulls",
+      "value": 3
+    },
+    "E6": {
+      "source": "changes",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "time": "2026-12-21T16:05:00Z",
+      "run": "attempt-4",
+      "field": "allowed_nulls",
+      "value": 1
+    },
+    "E7": {
+      "source": "effects",
+      "row": 1,
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "time": "2026-12-21T16:42:00Z",
+      "event": "quarantine",
+      "field": "nulls",
+      "lost_rows": 72,
+      "delay_minutes": 0
+    }
+  },
+  "updates": [
+    {
+      "asset": "invoice_materialization",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "attempt-4 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "partition": "batch-603",
+      "run": "attempt-4",
+      "opened": [
+        "F8"
+      ],
+      "refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "asset": "invoice_materialization",
+      "run": "attempt-4",
+      "decision": "supported",
+      "mechanism": "Null count exceeded data contract",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E2",
+        "E7"
+      ]
+    }
+  ],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 9,
+    "bytes_read": 1334,
+    "records_returned": 7,
+    "elapsed_ms": 17.962,
+    "cpu_ms": 15.625,
+    "peak_python_bytes": 30664,
+    "integrity_scans": 2,
+    "integrity_bytes": 2676,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "Proposed change",
+    "reason": "Review prerequisites before any separate engineering action.",
+    "plans": [
+      {
+        "rule": "F8",
+        "asset": "invoice_materialization",
+        "run": "attempt-4",
+        "partition": "batch-603",
+        "revision": null,
+        "action": "Correct the null-producing mapping or restore the verified source field.",
+        "why": "Null count exceeded data contract",
+        "basis": "measured",
+        "preconditions": "Inspect missing keys and required-field semantics.",
+        "risks": [
+          "Invented values could corrupt reporting"
+        ],
+        "impact": [
+          "invoice_materialization"
+        ],
+        "validation": [
+          "Null count within the agreed allowance and keys reconcile",
+          "Reconcile invoice_materialization to 72 rows and delay at most 7 min. Compare keys and values before release."
+        ],
+        "rollback": "Revert field mapping and retain suspect records separately.",
+        "refs": [
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E2",
+          "E7"
+        ],
+        "projection": {
+          "type": "Necessary bound only",
+          "observed": 3,
+          "upper_bound": 1,
+          "required_reduction": 2,
+          "unit": "nulls",
+          "assumption": "The measured contract is unchanged. Meeting it alone does not prove recovery."
+        },
+        "alternatives": [
+          {
+            "option": "Replace every null with zero",
+            "verdict": "Reject",
+            "reason": "Invented values could corrupt reporting. Does not establish contract recovery."
+          },
+          {
+            "option": "Defer and gather additional evidence",
+            "verdict": "Prefer if preconditions are unmet",
+            "reason": "Inspect missing keys and required-field semantics."
+          }
+        ],
+        "applied": false
+      }
+    ]
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "8c6211af02c7daa47a01db0ff0f6d5141c62615055d511c7650537b5c2df9850",
+  "created": "2026-12-28T16:04:56+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "c6ea546418d5a062f247be189c4f7b97",
+  "version": 1,
+  "source_key": "probes/observed-quarantine"
+}

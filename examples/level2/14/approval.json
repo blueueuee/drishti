@@ -1,0 +1,881 @@
+{
+  "incident_id": "report/p1/2026-12-18T09:35:00Z",
+  "incident": true,
+  "requested_symptoms": [
+    "volume"
+  ],
+  "unexplained_symptoms": [
+    "volume"
+  ],
+  "failure_domains": [
+    "Unknown"
+  ],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "report",
+    "partition": "p1",
+    "kind": "volume",
+    "alerts": [
+      "a",
+      "a"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 1,
+  "detection": [
+    {
+      "ref": "E4",
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": true
+    }
+  ],
+  "status": "inconclusive",
+  "summary": "Insufficient evidence to assign a cause",
+  "classification": "unclassified",
+  "classes": [],
+  "severity": "high",
+  "impact": [
+    "report",
+    "transform"
+  ],
+  "impact_evidence": [
+    {
+      "ref": "E3",
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:05:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": false
+    },
+    {
+      "ref": "E4",
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": true
+    }
+  ],
+  "first_observed": "transform",
+  "dependencies": [
+    {
+      "ref": "E5",
+      "src": "ingest",
+      "dst": "transform",
+      "affected": false
+    },
+    {
+      "ref": "E6",
+      "src": "transform",
+      "dst": "report",
+      "affected": true
+    }
+  ],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [
+    {
+      "asset": "transform",
+      "partition": "p1",
+      "run": "t1",
+      "mechanism": "Unclassified failure",
+      "verdict": "unresolved",
+      "refs": [
+        "E8",
+        "E11",
+        "E13",
+        "E14",
+        "E15"
+      ]
+    }
+  ],
+  "confidence": "low",
+  "severity_factors": [
+    "critical deadline missed",
+    "critical asset missing at least half its rows"
+  ],
+  "max_loss_percent": 100.0,
+  "rationale": "Unresolved checks or contradictory evidence limit the conclusion. High severity because of critical deadline missed, critical asset missing at least half its rows.",
+  "missing": [
+    "Unmapped observation on t1 needs review",
+    "Need a measured failure condition and applicable limit for transform / t1",
+    "Need additional telemetry for failed attempt t1",
+    "Need measurements distinguishing the remaining mechanisms"
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-17T07:00:00Z",
+      "source": "history",
+      "asset": "transform",
+      "ref": "E15"
+    },
+    {
+      "time": "2026-12-18T08:30:00Z",
+      "source": "runs",
+      "asset": "ingest",
+      "ref": "E7"
+    },
+    {
+      "time": "2026-12-18T08:34:00Z",
+      "source": "manifests",
+      "asset": "ingest",
+      "ref": "E10"
+    },
+    {
+      "time": "2026-12-18T08:34:00Z",
+      "source": "changes",
+      "asset": "transform",
+      "ref": "E14"
+    },
+    {
+      "time": "2026-12-18T08:35:00Z",
+      "source": "metrics",
+      "asset": "ingest",
+      "ref": "E2"
+    },
+    {
+      "time": "2026-12-18T08:59:00Z",
+      "source": "logs",
+      "asset": "transform",
+      "ref": "E13"
+    },
+    {
+      "time": "2026-12-18T09:00:00Z",
+      "source": "runs",
+      "asset": "transform",
+      "ref": "E8"
+    },
+    {
+      "time": "2026-12-18T09:04:00Z",
+      "source": "manifests",
+      "asset": "transform",
+      "ref": "E11"
+    },
+    {
+      "time": "2026-12-18T09:05:00Z",
+      "source": "metrics",
+      "asset": "transform",
+      "ref": "E3"
+    },
+    {
+      "time": "2026-12-18T09:30:00Z",
+      "source": "runs",
+      "asset": "report",
+      "ref": "E9"
+    },
+    {
+      "time": "2026-12-18T09:34:00Z",
+      "source": "manifests",
+      "asset": "report",
+      "ref": "E12"
+    },
+    {
+      "time": "2026-12-18T09:35:00Z",
+      "source": "metrics",
+      "asset": "report",
+      "ref": "E4"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 157,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "bytes_read": 635,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "bytes_read": 166,
+      "status": "retrieved"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "bytes_read": 480,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "p1"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "bytes_read": 347,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "transform",
+        "partition": "p1",
+        "run": "t1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E13"
+      ],
+      "bytes_read": 168,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "report",
+        "partition": "p1",
+        "run": "r1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 168,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "ingest",
+        "partition": "p1",
+        "run": "i1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 168,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "transform",
+        "partition": "p1",
+        "run": "t1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 4,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "transform",
+          "run": "t1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "report",
+        "partition": "p1",
+        "run": "r1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 4,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "report",
+          "run": "r1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "ingest",
+        "partition": "p1",
+        "run": "i1"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 4,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "ingest",
+          "run": "i1",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "transform",
+        "partition": "p1",
+        "run": "t1"
+      },
+      "reason": "Check changes for this attempt",
+      "refs": [
+        "E14"
+      ],
+      "bytes_read": 170,
+      "status": "retrieved"
+    },
+    {
+      "tool": "code",
+      "filters": {
+        "asset": "transform",
+        "partition": "p1",
+        "run": "t1"
+      },
+      "reason": "Check revision context for an unfamiliar failure",
+      "refs": [],
+      "status": "unavailable"
+    },
+    {
+      "tool": "history",
+      "filters": {
+        "asset": "transform"
+      },
+      "reason": "Seek comparable incidents as context only",
+      "refs": [
+        "E15"
+      ],
+      "bytes_read": 98,
+      "status": "retrieved"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "report",
+      "partition": "p1",
+      "kind": "volume",
+      "alerts": [
+        "a",
+        "a"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:35:00Z",
+      "actual": 100,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 2,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:05:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": false
+    },
+    "E4": {
+      "source": "metrics",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:35:00Z",
+      "actual": 0,
+      "expected": 100,
+      "sla_minutes": 10,
+      "delay_minutes": 20,
+      "critical": true
+    },
+    "E5": {
+      "source": "edges",
+      "row": 1,
+      "src": "ingest",
+      "dst": "transform",
+      "affected": false
+    },
+    "E6": {
+      "source": "edges",
+      "row": 2,
+      "src": "transform",
+      "dst": "report",
+      "affected": true
+    },
+    "E7": {
+      "source": "runs",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:30:00Z",
+      "run": "i1",
+      "status": "ok",
+      "version": "v1"
+    },
+    "E8": {
+      "source": "runs",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:00:00Z",
+      "run": "t1",
+      "status": "failed",
+      "version": "v1"
+    },
+    "E9": {
+      "source": "runs",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:30:00Z",
+      "run": "r1",
+      "status": "ok",
+      "version": "v1"
+    },
+    "E10": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "ingest",
+      "partition": "p1",
+      "time": "2026-12-18T08:34:00Z",
+      "run": "i1"
+    },
+    "E11": {
+      "source": "manifests",
+      "row": 2,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T09:04:00Z",
+      "run": "t1"
+    },
+    "E12": {
+      "source": "manifests",
+      "row": 3,
+      "asset": "report",
+      "partition": "p1",
+      "time": "2026-12-18T09:34:00Z",
+      "run": "r1"
+    },
+    "E13": {
+      "source": "logs",
+      "row": 1,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T08:59:00Z",
+      "run": "t1",
+      "field": "unmapped",
+      "value": 3
+    },
+    "E14": {
+      "source": "changes",
+      "row": 1,
+      "asset": "transform",
+      "partition": "p1",
+      "time": "2026-12-18T08:34:00Z",
+      "run": "t1",
+      "field": "unmapped",
+      "value": 15
+    },
+    "E15": {
+      "source": "history",
+      "row": 1,
+      "asset": "transform",
+      "time": "2026-12-17T07:00:00Z",
+      "code": "F6"
+    }
+  },
+  "updates": [
+    {
+      "asset": "report",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "r1 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E9",
+        "E12"
+      ]
+    },
+    {
+      "asset": "transform",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "t1 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E8",
+        "E11"
+      ]
+    },
+    {
+      "asset": "ingest",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "i1 vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E7",
+        "E10"
+      ]
+    },
+    {
+      "asset": "report",
+      "partition": "p1",
+      "run": "r1",
+      "opened": [],
+      "refs": [
+        "E9",
+        "E12"
+      ]
+    },
+    {
+      "asset": "transform",
+      "partition": "p1",
+      "run": "t1",
+      "opened": [],
+      "refs": [
+        "E8",
+        "E11"
+      ]
+    },
+    {
+      "asset": "ingest",
+      "partition": "p1",
+      "run": "i1",
+      "opened": [],
+      "refs": [
+        "E7",
+        "E10"
+      ]
+    },
+    {
+      "asset": "transform",
+      "run": "t1",
+      "decision": "unresolved",
+      "mechanism": "Unclassified failure",
+      "refs": [
+        "E8",
+        "E11",
+        "E13",
+        "E14",
+        "E15"
+      ]
+    }
+  ],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 14,
+    "bytes_read": 2569,
+    "records_returned": 15,
+    "elapsed_ms": 26.029,
+    "cpu_ms": 31.25,
+    "peak_python_bytes": 48155,
+    "integrity_scans": 2,
+    "integrity_bytes": 4450,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "Investigate further",
+    "reason": "Withhold changes until attribution is complete.",
+    "missing": [
+      "Unmapped observation on t1 needs review",
+      "Need a measured failure condition and applicable limit for transform / t1",
+      "Need additional telemetry for failed attempt t1",
+      "Need measurements distinguishing the remaining mechanisms",
+      "Trace the unresolved volume breach through a measured effect and downstream transfer."
+    ],
+    "plans": []
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "b627bab85ced447966bb6440d6b605ccb56812aace103790dbb54ac1607884f1",
+  "created": "2026-12-28T16:04:54+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "0dcfd6f9cb38b2231dd7a73fe5c57c39",
+  "version": 1,
+  "source_key": "14"
+}

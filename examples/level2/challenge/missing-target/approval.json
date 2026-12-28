@@ -1,0 +1,179 @@
+{
+  "incident_id": "dispatch.v7/night-Q4/unknown",
+  "incident": null,
+  "requested_symptoms": [],
+  "unexplained_symptoms": [],
+  "failure_domains": [],
+  "review_state": "PENDING",
+  "signal": {
+    "ref": "E1",
+    "asset": "dispatch.v7",
+    "partition": "night-Q4",
+    "kind": "unspecified",
+    "alerts": [
+      "late",
+      "late",
+      "count"
+    ],
+    "text": "Free text withheld"
+  },
+  "duplicate_alerts": 1,
+  "detection": [],
+  "status": "inconclusive",
+  "summary": "Unable to verify the reported alert",
+  "classification": "inconclusive",
+  "classes": [],
+  "severity": "unknown",
+  "impact": [],
+  "impact_evidence": [],
+  "first_observed": null,
+  "dependencies": [
+    {
+      "ref": "E3",
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": true
+    }
+  ],
+  "downstream": [],
+  "causes": [],
+  "hypotheses": [],
+  "confidence": "low",
+  "severity_factors": [],
+  "max_loss_percent": 0,
+  "rationale": "Unresolved checks or contradictory evidence limit the conclusion.",
+  "missing": [
+    "Need one unambiguous target metric",
+    "Specify the alert kind before dismissing a signal"
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-20T23:28:00Z",
+      "source": "metrics",
+      "asset": "belt:w",
+      "ref": "E2"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 165,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2"
+      ],
+      "bytes_read": 219,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E3"
+      ],
+      "bytes_read": 85,
+      "status": "retrieved"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "kind": "unspecified",
+      "alerts": [
+        "late",
+        "late",
+        "count"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:28:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": false
+    },
+    "E3": {
+      "source": "edges",
+      "row": 1,
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": true
+    }
+  },
+  "updates": [],
+  "mode": "adaptive",
+  "usage_policy": {
+    "read_limit": 50,
+    "costs": {
+      "logs": 2,
+      "profiles": 3,
+      "changes": 1,
+      "code": 2,
+      "manifests": 1
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 3,
+    "bytes_read": 469,
+    "records_returned": 3,
+    "elapsed_ms": 3.595,
+    "cpu_ms": 0.0,
+    "peak_python_bytes": 14762,
+    "integrity_scans": 2,
+    "integrity_bytes": 2838,
+    "local_model_calls": 0
+  },
+  "recommendation": {
+    "disposition": "Investigate further",
+    "reason": "Withhold changes until attribution is complete.",
+    "missing": [
+      "Need one unambiguous target metric",
+      "Specify the alert kind before dismissing a signal"
+    ],
+    "plans": []
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  },
+  "schema_version": "2.0",
+  "snapshot_digest": "611a4a0276c311b989d357efc40c7df42e87c3f71f48ed0fe6c1f080c3a986de",
+  "created": "2026-12-28T16:04:54+00:00",
+  "approval": {
+    "status": "PENDING",
+    "applied": false,
+    "history": []
+  },
+  "package_id": "9fa89457b433b55738f3b3c1985b4b6d",
+  "version": 1,
+  "source_key": "challenge/missing-target"
+}

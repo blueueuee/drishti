@@ -1,14 +1,12 @@
 # Drishti master tracker
 
-**Overall completion** 0/12 (0%)
+**Current release** Level 2. See [roadmap](../../ROADMAP.md) and [verification](../../VERIFICATION.md).
 
-**Active task** T01 — Requirements extraction
+**Core innovation** Evidence-bound remediation with a decision-only human gate.
 
-**Last updated** 2026-12-18
+**Architecture** RSEO 4, read-only adapters, optional local model and separate review journal.
 
-**Core innovation** Not selected
-
-**Architecture** Not finalized
+## Historical planning records
 
 ## Roadmap
 
@@ -121,3 +119,7 @@ Release checks on 24 December 2026 covered 63 HTTP investigations, offline repor
 Home page refinement | The closing human review illustration was checked at desktop and mobile widths. The API and hero model remain unchanged.
 
 Visual QA | Aligned the three homepage headings and removed duplicate step labels. Verified equal left margins at desktop and phone widths and checked all four investigation views at phone width.
+
+## Level 2 recheck | 28 December 2026
+
+Rechecked the approval boundary, evidence provenance and parsing. See D011 for branch publication scope. The [engineering report](../Drishti_Round2_Engineering_Report.pdf) covers the 19 policies and the [verification log](../../VERIFICATION.md) records test boundaries. Checked sample outputs live in examples/level2. Official venue integration, live presentation and submission remain external.

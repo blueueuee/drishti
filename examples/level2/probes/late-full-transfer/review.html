@@ -1,0 +1,1319 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Drishti | Engineering review</title><style>body{max-width:880px;margin:4% auto;padding:24px;font:17px/1.55 system-ui;color:#19283a}
+h1{font-size:34px;line-height:1.15}small{letter-spacing:.1em;color:#235679}summary{cursor:pointer;font-weight:bold}
+article,details{border-top:1px solid #ccd7df;padding:14px 0}pre,body{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap}
+a{color:#125990}h2{font-size:22px}@media print{article{break-inside:avoid}}</style><body><small>DRISHTI / ENGINEERING REVIEW</small><h1>Pipeline timed out at invoice_materialization / attempt-4</h1><p>ledger/batch-603/2026-12-21T16:55:00Z · high confidence · high severity</p><p>ledger delivered 72 of 72 rows. Delay 19 min against 7 min.</p><b>PENDING · No change applied</b><p>Run selection, measured consequences and consumption records support this assessment. High severity because of critical deadline missed.</p><h2>Proposed change</h2>Review prerequisites before any separate engineering action.<article><h2>Reduce work on the timed-out stage or partition its input.</h2><p><b>Asset</b> invoice_materialization</p><p><b>Run</b> attempt-4</p><p><b>Revision</b> Unknown</p><p><b>Preconditions</b> Obtain stage timing and a safe partition key.</p><p><b>Risks</b> Skew or duplicate processing</p><p><b>Impact</b> invoice_materialization · ledger</p><p><b>Validation</b> Duration within timeout and output reconciles · Reconcile ledger to 72 rows and delay at most 7 min. Compare keys and values before release.</p><p><b>Rollback</b> Restore the prior partition strategy and checkpoint.</p><a href="#E5">E5</a> <a href="#E7">E7</a> <a href="#E10">E10</a> <a href="#E11">E11</a> <a href="#E6">E6</a> <a href="#E8">E8</a> <a href="#E4">E4</a> <a href="#E2">E2</a> <a href="#E3">E3</a> <a href="#E12">E12</a><details><summary>Alternatives and predictions</summary><pre>{
+  &quot;rule&quot;: &quot;F1&quot;,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;run&quot;: &quot;attempt-4&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;revision&quot;: null,
+  &quot;action&quot;: &quot;Reduce work on the timed-out stage or partition its input.&quot;,
+  &quot;why&quot;: &quot;Pipeline timed out&quot;,
+  &quot;basis&quot;: &quot;measured&quot;,
+  &quot;preconditions&quot;: &quot;Obtain stage timing and a safe partition key.&quot;,
+  &quot;risks&quot;: [
+    &quot;Skew or duplicate processing&quot;
+  ],
+  &quot;impact&quot;: [
+    &quot;invoice_materialization&quot;,
+    &quot;ledger&quot;
+  ],
+  &quot;validation&quot;: [
+    &quot;Duration within timeout and output reconciles&quot;,
+    &quot;Reconcile ledger to 72 rows and delay at most 7 min. Compare keys and values before release.&quot;
+  ],
+  &quot;rollback&quot;: &quot;Restore the prior partition strategy and checkpoint.&quot;,
+  &quot;refs&quot;: [
+    &quot;E5&quot;,
+    &quot;E7&quot;,
+    &quot;E10&quot;,
+    &quot;E11&quot;,
+    &quot;E6&quot;,
+    &quot;E8&quot;,
+    &quot;E4&quot;,
+    &quot;E2&quot;,
+    &quot;E3&quot;,
+    &quot;E12&quot;
+  ],
+  &quot;projection&quot;: {
+    &quot;type&quot;: &quot;Necessary bound only&quot;,
+    &quot;observed&quot;: 1200,
+    &quot;upper_bound&quot;: 600,
+    &quot;required_reduction&quot;: 600,
+    &quot;unit&quot;: &quot;duration&quot;,
+    &quot;assumption&quot;: &quot;The measured contract is unchanged. Meeting it alone does not prove recovery.&quot;
+  },
+  &quot;alternatives&quot;: [
+    {
+      &quot;option&quot;: &quot;Raise timeout without checking capacity&quot;,
+      &quot;verdict&quot;: &quot;Reject&quot;,
+      &quot;reason&quot;: &quot;Skew or duplicate processing. Does not establish contract recovery.&quot;
+    },
+    {
+      &quot;option&quot;: &quot;Defer and gather additional evidence&quot;,
+      &quot;verdict&quot;: &quot;Prefer if preconditions are unmet&quot;,
+      &quot;reason&quot;: &quot;Obtain stage timing and a safe partition key.&quot;
+    }
+  ],
+  &quot;applied&quot;: false
+}</pre></details></article><details><summary>Approval</summary><pre>{
+  &quot;status&quot;: &quot;PENDING&quot;,
+  &quot;applied&quot;: false,
+  &quot;history&quot;: []
+}</pre></details><details><summary>Hypotheses</summary><pre>[
+  {
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;partition&quot;: &quot;batch-603&quot;,
+    &quot;run&quot;: &quot;attempt-4&quot;,
+    &quot;code&quot;: &quot;F1&quot;,
+    &quot;rule&quot;: &quot;F1&quot;,
+    &quot;mechanism&quot;: &quot;Pipeline timed out&quot;,
+    &quot;explained&quot;: [
+      &quot;freshness&quot;
+    ],
+    &quot;basis&quot;: &quot;measured&quot;,
+    &quot;occurrence&quot;: &quot;supported&quot;,
+    &quot;applicability&quot;: &quot;selected&quot;,
+    &quot;propagation&quot;: &quot;observed&quot;,
+    &quot;path&quot;: [
+      &quot;invoice_materialization&quot;,
+      &quot;ledger&quot;
+    ],
+    &quot;verdict&quot;: &quot;supported&quot;,
+    &quot;symptom_paths&quot;: {
+      &quot;freshness&quot;: [
+        &quot;invoice_materialization&quot;,
+        &quot;ledger&quot;
+      ]
+    },
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E7&quot;,
+      &quot;E10&quot;,
+      &quot;E11&quot;,
+      &quot;E6&quot;,
+      &quot;E8&quot;,
+      &quot;E4&quot;,
+      &quot;E2&quot;,
+      &quot;E3&quot;,
+      &quot;E12&quot;
+    ]
+  }
+]</pre></details><details><summary>Timeline</summary><pre>[
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:05:00Z&quot;,
+    &quot;source&quot;: &quot;changes&quot;,
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;ref&quot;: &quot;E11&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:40:00Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;ref&quot;: &quot;E10&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+    &quot;source&quot;: &quot;effects&quot;,
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;ref&quot;: &quot;E9&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+    &quot;source&quot;: &quot;effects&quot;,
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;ref&quot;: &quot;E12&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:45:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;ref&quot;: &quot;E5&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:46:00Z&quot;,
+    &quot;source&quot;: &quot;manifests&quot;,
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;ref&quot;: &quot;E7&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:47:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;ref&quot;: &quot;E2&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:49:00Z&quot;,
+    &quot;source&quot;: &quot;edges&quot;,
+    &quot;asset&quot;: &quot;ledger&quot;,
+    &quot;ref&quot;: &quot;E4&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:51:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;ledger&quot;,
+    &quot;ref&quot;: &quot;E6&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:52:00Z&quot;,
+    &quot;source&quot;: &quot;manifests&quot;,
+    &quot;asset&quot;: &quot;ledger&quot;,
+    &quot;ref&quot;: &quot;E8&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T16:55:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;ledger&quot;,
+    &quot;ref&quot;: &quot;E3&quot;
+  }
+]</pre></details><details><summary>Trace</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;signal&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E1&quot;
+    ],
+    &quot;bytes_read&quot;: 115,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;batch-603&quot;
+    },
+    &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+    &quot;refs&quot;: [
+      &quot;E2&quot;,
+      &quot;E3&quot;
+    ],
+    &quot;bytes_read&quot;: 448,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;edges&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+    &quot;refs&quot;: [
+      &quot;E4&quot;
+    ],
+    &quot;bytes_read&quot;: 260,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;runs&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;batch-603&quot;
+    },
+    &quot;reason&quot;: &quot;Enumerate attempts in the observed partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E6&quot;
+    ],
+    &quot;bytes_read&quot;: 361,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;manifests&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;batch-603&quot;
+    },
+    &quot;reason&quot;: &quot;Resolve producer identities across the partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E8&quot;
+    ],
+    &quot;bytes_read&quot;: 270,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;effects&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;batch-603&quot;
+    },
+    &quot;reason&quot;: &quot;Find publication effects even on successful jobs&quot;,
+    &quot;refs&quot;: [
+      &quot;E9&quot;
+    ],
+    &quot;bytes_read&quot;: 243,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;logs&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E10&quot;
+    ],
+    &quot;bytes_read&quot;: 193,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore logs&quot;
+        ],
+        &quot;cost&quot;: 2
+      },
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;changes&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E11&quot;
+    ],
+    &quot;bytes_read&quot;: 191,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;pairs&quot;: [
+          &quot;F1 holds vs fails&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;timeout&quot;
+        ],
+        &quot;cost&quot;: 1
+      },
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;,
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;separation&quot;: &quot;1&quot;,
+        &quot;coverage&quot;: &quot;1&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;profiles&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [],
+    &quot;bytes_read&quot;: 2,
+    &quot;status&quot;: &quot;empty&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;effects&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;
+    },
+    &quot;reason&quot;: &quot;Check recorded consequence of the fault&quot;,
+    &quot;refs&quot;: [
+      &quot;E12&quot;
+    ],
+    &quot;bytes_read&quot;: 243,
+    &quot;status&quot;: &quot;retrieved&quot;
+  }
+]</pre></details><details><summary>Updates</summary><pre>[
+  {
+    &quot;asset&quot;: &quot;ledger&quot;,
+    &quot;decision&quot;: &quot;Compare possible producers&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;manifests&quot;,
+        &quot;pairs&quot;: [
+          &quot;final vs [other]&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;producer&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;refs&quot;: [
+      &quot;E6&quot;,
+      &quot;E8&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;decision&quot;: &quot;Compare possible producers&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;manifests&quot;,
+        &quot;pairs&quot;: [
+          &quot;attempt-4 vs [other]&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;producer&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E7&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;ledger&quot;,
+    &quot;partition&quot;: &quot;batch-603&quot;,
+    &quot;run&quot;: &quot;final&quot;,
+    &quot;decision&quot;: &quot;Successful attempt checked for propagation only&quot;,
+    &quot;refs&quot;: [
+      &quot;E6&quot;,
+      &quot;E8&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;partition&quot;: &quot;batch-603&quot;,
+    &quot;run&quot;: &quot;attempt-4&quot;,
+    &quot;opened&quot;: [
+      &quot;F1&quot;
+    ],
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E7&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;invoice_materialization&quot;,
+    &quot;run&quot;: &quot;attempt-4&quot;,
+    &quot;decision&quot;: &quot;supported&quot;,
+    &quot;mechanism&quot;: &quot;Pipeline timed out&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E7&quot;,
+      &quot;E10&quot;,
+      &quot;E11&quot;,
+      &quot;E6&quot;,
+      &quot;E8&quot;,
+      &quot;E4&quot;,
+      &quot;E2&quot;,
+      &quot;E3&quot;,
+      &quot;E12&quot;
+    ]
+  }
+]</pre></details><details><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+  &quot;model_invocations&quot;: 1,
+  &quot;tokens&quot;: 0,
+  &quot;external_calls&quot;: 0,
+  &quot;tool_calls&quot;: 10,
+  &quot;bytes_read&quot;: 2326,
+  &quot;records_returned&quot;: 12,
+  &quot;elapsed_ms&quot;: 25.266,
+  &quot;cpu_ms&quot;: 31.25,
+  &quot;peak_python_bytes&quot;: 39887,
+  &quot;integrity_scans&quot;: 2,
+  &quot;integrity_bytes&quot;: 4174,
+  &quot;local_model_calls&quot;: 0
+}</pre></details><details><summary>Advisor</summary><pre>{
+  &quot;mode&quot;: &quot;symbolic&quot;,
+  &quot;context_leads&quot;: [],
+  &quot;suggestions&quot;: [],
+  &quot;calls&quot;: 0,
+  &quot;tokens&quot;: 0
+}</pre></details><h2>Source records</h2><div id="E1"><details><summary>E1 / signal</summary><pre>{
+  &quot;source&quot;: &quot;signal&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ledger&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;kind&quot;: &quot;freshness&quot;,
+  &quot;alerts&quot;: [
+    &quot;volume-A&quot;
+  ],
+  &quot;text&quot;: &quot;Free text withheld&quot;
+}</pre></details></div><div id="E2"><details><summary>E2 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:47:00Z&quot;,
+  &quot;actual&quot;: 72,
+  &quot;expected&quot;: 72,
+  &quot;sla_minutes&quot;: 7,
+  &quot;delay_minutes&quot;: 19,
+  &quot;critical&quot;: true
+}</pre></details></div><div id="E3"><details><summary>E3 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;ledger&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:55:00Z&quot;,
+  &quot;actual&quot;: 72,
+  &quot;expected&quot;: 72,
+  &quot;sla_minutes&quot;: 7,
+  &quot;delay_minutes&quot;: 19,
+  &quot;critical&quot;: true
+}</pre></details></div><div id="E4"><details><summary>E4 / edges</summary><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 1,
+  &quot;src&quot;: &quot;invoice_materialization&quot;,
+  &quot;dst&quot;: &quot;ledger&quot;,
+  &quot;src_run&quot;: &quot;attempt-4&quot;,
+  &quot;dst_run&quot;: &quot;final&quot;,
+  &quot;consumed_at&quot;: &quot;2026-12-21T16:49:00Z&quot;,
+  &quot;input_rows&quot;: 72,
+  &quot;expected_rows&quot;: 72,
+  &quot;due_at&quot;: &quot;2026-12-21T16:34:00Z&quot;,
+  &quot;affected&quot;: true
+}</pre></details></div><div id="E5"><details><summary>E5 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:45:00Z&quot;,
+  &quot;run&quot;: &quot;attempt-4&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;version&quot;: &quot;r32&quot;
+}</pre></details></div><div id="E6"><details><summary>E6 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;ledger&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:51:00Z&quot;,
+  &quot;run&quot;: &quot;final&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;version&quot;: &quot;v1&quot;
+}</pre></details></div><div id="E7"><details><summary>E7 / manifests</summary><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:46:00Z&quot;,
+  &quot;run&quot;: &quot;attempt-4&quot;
+}</pre></details></div><div id="E8"><details><summary>E8 / manifests</summary><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;ledger&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:52:00Z&quot;,
+  &quot;run&quot;: &quot;final&quot;
+}</pre></details></div><div id="E9"><details><summary>E9 / effects</summary><pre>{
+  &quot;source&quot;: &quot;effects&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;run&quot;: &quot;attempt-4&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+  &quot;event&quot;: &quot;delay&quot;,
+  &quot;field&quot;: &quot;duration&quot;,
+  &quot;lost_rows&quot;: 0,
+  &quot;delay_minutes&quot;: 15
+}</pre></details></div><div id="E10"><details><summary>E10 / logs</summary><pre>{
+  &quot;source&quot;: &quot;logs&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:40:00Z&quot;,
+  &quot;run&quot;: &quot;attempt-4&quot;,
+  &quot;field&quot;: &quot;duration&quot;,
+  &quot;value&quot;: 1200
+}</pre></details></div><div id="E11"><details><summary>E11 / changes</summary><pre>{
+  &quot;source&quot;: &quot;changes&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:05:00Z&quot;,
+  &quot;run&quot;: &quot;attempt-4&quot;,
+  &quot;field&quot;: &quot;timeout&quot;,
+  &quot;value&quot;: 600
+}</pre></details></div><div id="E12"><details><summary>E12 / effects</summary><pre>{
+  &quot;source&quot;: &quot;effects&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;invoice_materialization&quot;,
+  &quot;partition&quot;: &quot;batch-603&quot;,
+  &quot;run&quot;: &quot;attempt-4&quot;,
+  &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+  &quot;event&quot;: &quot;delay&quot;,
+  &quot;field&quot;: &quot;duration&quot;,
+  &quot;lost_rows&quot;: 0,
+  &quot;delay_minutes&quot;: 15
+}</pre></details></div><details><summary>Complete JSON package</summary><pre>{
+  &quot;incident_id&quot;: &quot;ledger/batch-603/2026-12-21T16:55:00Z&quot;,
+  &quot;incident&quot;: true,
+  &quot;requested_symptoms&quot;: [
+    &quot;freshness&quot;
+  ],
+  &quot;unexplained_symptoms&quot;: [],
+  &quot;failure_domains&quot;: [
+    &quot;Orchestration&quot;
+  ],
+  &quot;review_state&quot;: &quot;PENDING&quot;,
+  &quot;signal&quot;: {
+    &quot;ref&quot;: &quot;E1&quot;,
+    &quot;asset&quot;: &quot;ledger&quot;,
+    &quot;partition&quot;: &quot;batch-603&quot;,
+    &quot;kind&quot;: &quot;freshness&quot;,
+    &quot;alerts&quot;: [
+      &quot;volume-A&quot;
+    ],
+    &quot;text&quot;: &quot;Free text withheld&quot;
+  },
+  &quot;duplicate_alerts&quot;: 0,
+  &quot;detection&quot;: [
+    {
+      &quot;ref&quot;: &quot;E3&quot;,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:55:00Z&quot;,
+      &quot;actual&quot;: 72,
+      &quot;expected&quot;: 72,
+      &quot;sla_minutes&quot;: 7,
+      &quot;delay_minutes&quot;: 19,
+      &quot;critical&quot;: true
+    }
+  ],
+  &quot;status&quot;: &quot;diagnosed&quot;,
+  &quot;summary&quot;: &quot;Pipeline timed out at invoice_materialization / attempt-4&quot;,
+  &quot;classification&quot;: &quot;F1&quot;,
+  &quot;classes&quot;: [
+    &quot;F1&quot;
+  ],
+  &quot;severity&quot;: &quot;high&quot;,
+  &quot;impact&quot;: [
+    &quot;invoice_materialization&quot;,
+    &quot;ledger&quot;
+  ],
+  &quot;impact_evidence&quot;: [
+    {
+      &quot;ref&quot;: &quot;E2&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:47:00Z&quot;,
+      &quot;actual&quot;: 72,
+      &quot;expected&quot;: 72,
+      &quot;sla_minutes&quot;: 7,
+      &quot;delay_minutes&quot;: 19,
+      &quot;critical&quot;: true
+    },
+    {
+      &quot;ref&quot;: &quot;E3&quot;,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:55:00Z&quot;,
+      &quot;actual&quot;: 72,
+      &quot;expected&quot;: 72,
+      &quot;sla_minutes&quot;: 7,
+      &quot;delay_minutes&quot;: 19,
+      &quot;critical&quot;: true
+    }
+  ],
+  &quot;first_observed&quot;: &quot;invoice_materialization&quot;,
+  &quot;dependencies&quot;: [
+    {
+      &quot;ref&quot;: &quot;E4&quot;,
+      &quot;src&quot;: &quot;invoice_materialization&quot;,
+      &quot;dst&quot;: &quot;ledger&quot;,
+      &quot;src_run&quot;: &quot;attempt-4&quot;,
+      &quot;dst_run&quot;: &quot;final&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T16:49:00Z&quot;,
+      &quot;input_rows&quot;: 72,
+      &quot;expected_rows&quot;: 72,
+      &quot;due_at&quot;: &quot;2026-12-21T16:34:00Z&quot;,
+      &quot;affected&quot;: true
+    }
+  ],
+  &quot;downstream&quot;: [],
+  &quot;causes&quot;: [
+    &quot;Pipeline timed out at invoice_materialization / attempt-4&quot;
+  ],
+  &quot;hypotheses&quot;: [
+    {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;code&quot;: &quot;F1&quot;,
+      &quot;rule&quot;: &quot;F1&quot;,
+      &quot;mechanism&quot;: &quot;Pipeline timed out&quot;,
+      &quot;explained&quot;: [
+        &quot;freshness&quot;
+      ],
+      &quot;basis&quot;: &quot;measured&quot;,
+      &quot;occurrence&quot;: &quot;supported&quot;,
+      &quot;applicability&quot;: &quot;selected&quot;,
+      &quot;propagation&quot;: &quot;observed&quot;,
+      &quot;path&quot;: [
+        &quot;invoice_materialization&quot;,
+        &quot;ledger&quot;
+      ],
+      &quot;verdict&quot;: &quot;supported&quot;,
+      &quot;symptom_paths&quot;: {
+        &quot;freshness&quot;: [
+          &quot;invoice_materialization&quot;,
+          &quot;ledger&quot;
+        ]
+      },
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E7&quot;,
+        &quot;E10&quot;,
+        &quot;E11&quot;,
+        &quot;E6&quot;,
+        &quot;E8&quot;,
+        &quot;E4&quot;,
+        &quot;E2&quot;,
+        &quot;E3&quot;,
+        &quot;E12&quot;
+      ]
+    }
+  ],
+  &quot;confidence&quot;: &quot;high&quot;,
+  &quot;severity_factors&quot;: [
+    &quot;critical deadline missed&quot;
+  ],
+  &quot;max_loss_percent&quot;: 0,
+  &quot;rationale&quot;: &quot;Run selection, measured consequences and consumption records support this assessment. High severity because of critical deadline missed.&quot;,
+  &quot;missing&quot;: [],
+  &quot;timeline&quot;: [
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:05:00Z&quot;,
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;ref&quot;: &quot;E11&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:40:00Z&quot;,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;ref&quot;: &quot;E10&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;ref&quot;: &quot;E9&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;ref&quot;: &quot;E12&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:45:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;ref&quot;: &quot;E5&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:46:00Z&quot;,
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;ref&quot;: &quot;E7&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:47:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;ref&quot;: &quot;E2&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:49:00Z&quot;,
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;ref&quot;: &quot;E4&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:51:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;ref&quot;: &quot;E6&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:52:00Z&quot;,
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;ref&quot;: &quot;E8&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T16:55:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;ref&quot;: &quot;E3&quot;
+    }
+  ],
+  &quot;trace&quot;: [
+    {
+      &quot;tool&quot;: &quot;signal&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E1&quot;
+      ],
+      &quot;bytes_read&quot;: 115,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;metrics&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;batch-603&quot;
+      },
+      &quot;reason&quot;: &quot;Check exported volume and freshness contracts&quot;,
+      &quot;refs&quot;: [
+        &quot;E2&quot;,
+        &quot;E3&quot;
+      ],
+      &quot;bytes_read&quot;: 448,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;edges&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+      &quot;refs&quot;: [
+        &quot;E4&quot;
+      ],
+      &quot;bytes_read&quot;: 260,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;runs&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;batch-603&quot;
+      },
+      &quot;reason&quot;: &quot;Enumerate attempts in the observed partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E6&quot;
+      ],
+      &quot;bytes_read&quot;: 361,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;manifests&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;batch-603&quot;
+      },
+      &quot;reason&quot;: &quot;Resolve producer identities across the partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E8&quot;
+      ],
+      &quot;bytes_read&quot;: 270,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;effects&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;batch-603&quot;
+      },
+      &quot;reason&quot;: &quot;Find publication effects even on successful jobs&quot;,
+      &quot;refs&quot;: [
+        &quot;E9&quot;
+      ],
+      &quot;bytes_read&quot;: 243,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;logs&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;partition&quot;: &quot;batch-603&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E10&quot;
+      ],
+      &quot;bytes_read&quot;: 193,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore logs&quot;
+          ],
+          &quot;cost&quot;: 2
+        },
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;invoice_materialization&quot;,
+          &quot;run&quot;: &quot;attempt-4&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;changes&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;partition&quot;: &quot;batch-603&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E11&quot;
+      ],
+      &quot;bytes_read&quot;: 191,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;pairs&quot;: [
+            &quot;F1 holds vs fails&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;timeout&quot;
+          ],
+          &quot;cost&quot;: 1
+        },
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;invoice_materialization&quot;,
+          &quot;run&quot;: &quot;attempt-4&quot;,
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;separation&quot;: &quot;1&quot;,
+          &quot;coverage&quot;: &quot;1&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;profiles&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;partition&quot;: &quot;batch-603&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [],
+      &quot;bytes_read&quot;: 2,
+      &quot;status&quot;: &quot;empty&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;invoice_materialization&quot;,
+          &quot;run&quot;: &quot;attempt-4&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;effects&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;partition&quot;: &quot;batch-603&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;
+      },
+      &quot;reason&quot;: &quot;Check recorded consequence of the fault&quot;,
+      &quot;refs&quot;: [
+        &quot;E12&quot;
+      ],
+      &quot;bytes_read&quot;: 243,
+      &quot;status&quot;: &quot;retrieved&quot;
+    }
+  ],
+  &quot;evidence&quot;: {
+    &quot;E1&quot;: {
+      &quot;source&quot;: &quot;signal&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;kind&quot;: &quot;freshness&quot;,
+      &quot;alerts&quot;: [
+        &quot;volume-A&quot;
+      ],
+      &quot;text&quot;: &quot;Free text withheld&quot;
+    },
+    &quot;E2&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:47:00Z&quot;,
+      &quot;actual&quot;: 72,
+      &quot;expected&quot;: 72,
+      &quot;sla_minutes&quot;: 7,
+      &quot;delay_minutes&quot;: 19,
+      &quot;critical&quot;: true
+    },
+    &quot;E3&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:55:00Z&quot;,
+      &quot;actual&quot;: 72,
+      &quot;expected&quot;: 72,
+      &quot;sla_minutes&quot;: 7,
+      &quot;delay_minutes&quot;: 19,
+      &quot;critical&quot;: true
+    },
+    &quot;E4&quot;: {
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;row&quot;: 1,
+      &quot;src&quot;: &quot;invoice_materialization&quot;,
+      &quot;dst&quot;: &quot;ledger&quot;,
+      &quot;src_run&quot;: &quot;attempt-4&quot;,
+      &quot;dst_run&quot;: &quot;final&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T16:49:00Z&quot;,
+      &quot;input_rows&quot;: 72,
+      &quot;expected_rows&quot;: 72,
+      &quot;due_at&quot;: &quot;2026-12-21T16:34:00Z&quot;,
+      &quot;affected&quot;: true
+    },
+    &quot;E5&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:45:00Z&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;version&quot;: &quot;r32&quot;
+    },
+    &quot;E6&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:51:00Z&quot;,
+      &quot;run&quot;: &quot;final&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;version&quot;: &quot;v1&quot;
+    },
+    &quot;E7&quot;: {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:46:00Z&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;
+    },
+    &quot;E8&quot;: {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:52:00Z&quot;,
+      &quot;run&quot;: &quot;final&quot;
+    },
+    &quot;E9&quot;: {
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+      &quot;event&quot;: &quot;delay&quot;,
+      &quot;field&quot;: &quot;duration&quot;,
+      &quot;lost_rows&quot;: 0,
+      &quot;delay_minutes&quot;: 15
+    },
+    &quot;E10&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:40:00Z&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;field&quot;: &quot;duration&quot;,
+      &quot;value&quot;: 1200
+    },
+    &quot;E11&quot;: {
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:05:00Z&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;field&quot;: &quot;timeout&quot;,
+      &quot;value&quot;: 600
+    },
+    &quot;E12&quot;: {
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;time&quot;: &quot;2026-12-21T16:42:00Z&quot;,
+      &quot;event&quot;: &quot;delay&quot;,
+      &quot;field&quot;: &quot;duration&quot;,
+      &quot;lost_rows&quot;: 0,
+      &quot;delay_minutes&quot;: 15
+    }
+  },
+  &quot;updates&quot;: [
+    {
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;decision&quot;: &quot;Compare possible producers&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;manifests&quot;,
+          &quot;pairs&quot;: [
+            &quot;final vs [other]&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;producer&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;refs&quot;: [
+        &quot;E6&quot;,
+        &quot;E8&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;decision&quot;: &quot;Compare possible producers&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;manifests&quot;,
+          &quot;pairs&quot;: [
+            &quot;attempt-4 vs [other]&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;producer&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E7&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;ledger&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;final&quot;,
+      &quot;decision&quot;: &quot;Successful attempt checked for propagation only&quot;,
+      &quot;refs&quot;: [
+        &quot;E6&quot;,
+        &quot;E8&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;partition&quot;: &quot;batch-603&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;opened&quot;: [
+        &quot;F1&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E7&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;invoice_materialization&quot;,
+      &quot;run&quot;: &quot;attempt-4&quot;,
+      &quot;decision&quot;: &quot;supported&quot;,
+      &quot;mechanism&quot;: &quot;Pipeline timed out&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E7&quot;,
+        &quot;E10&quot;,
+        &quot;E11&quot;,
+        &quot;E6&quot;,
+        &quot;E8&quot;,
+        &quot;E4&quot;,
+        &quot;E2&quot;,
+        &quot;E3&quot;,
+        &quot;E12&quot;
+      ]
+    }
+  ],
+  &quot;mode&quot;: &quot;adaptive&quot;,
+  &quot;usage_policy&quot;: {
+    &quot;read_limit&quot;: 50,
+    &quot;costs&quot;: {
+      &quot;logs&quot;: 2,
+      &quot;profiles&quot;: 3,
+      &quot;changes&quot;: 1,
+      &quot;code&quot;: 2,
+      &quot;manifests&quot;: 1
+    }
+  },
+  &quot;usage&quot;: {
+    &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+    &quot;model_invocations&quot;: 1,
+    &quot;tokens&quot;: 0,
+    &quot;external_calls&quot;: 0,
+    &quot;tool_calls&quot;: 10,
+    &quot;bytes_read&quot;: 2326,
+    &quot;records_returned&quot;: 12,
+    &quot;elapsed_ms&quot;: 25.266,
+    &quot;cpu_ms&quot;: 31.25,
+    &quot;peak_python_bytes&quot;: 39887,
+    &quot;integrity_scans&quot;: 2,
+    &quot;integrity_bytes&quot;: 4174,
+    &quot;local_model_calls&quot;: 0
+  },
+  &quot;recommendation&quot;: {
+    &quot;disposition&quot;: &quot;Proposed change&quot;,
+    &quot;reason&quot;: &quot;Review prerequisites before any separate engineering action.&quot;,
+    &quot;plans&quot;: [
+      {
+        &quot;rule&quot;: &quot;F1&quot;,
+        &quot;asset&quot;: &quot;invoice_materialization&quot;,
+        &quot;run&quot;: &quot;attempt-4&quot;,
+        &quot;partition&quot;: &quot;batch-603&quot;,
+        &quot;revision&quot;: null,
+        &quot;action&quot;: &quot;Reduce work on the timed-out stage or partition its input.&quot;,
+        &quot;why&quot;: &quot;Pipeline timed out&quot;,
+        &quot;basis&quot;: &quot;measured&quot;,
+        &quot;preconditions&quot;: &quot;Obtain stage timing and a safe partition key.&quot;,
+        &quot;risks&quot;: [
+          &quot;Skew or duplicate processing&quot;
+        ],
+        &quot;impact&quot;: [
+          &quot;invoice_materialization&quot;,
+          &quot;ledger&quot;
+        ],
+        &quot;validation&quot;: [
+          &quot;Duration within timeout and output reconciles&quot;,
+          &quot;Reconcile ledger to 72 rows and delay at most 7 min. Compare keys and values before release.&quot;
+        ],
+        &quot;rollback&quot;: &quot;Restore the prior partition strategy and checkpoint.&quot;,
+        &quot;refs&quot;: [
+          &quot;E5&quot;,
+          &quot;E7&quot;,
+          &quot;E10&quot;,
+          &quot;E11&quot;,
+          &quot;E6&quot;,
+          &quot;E8&quot;,
+          &quot;E4&quot;,
+          &quot;E2&quot;,
+          &quot;E3&quot;,
+          &quot;E12&quot;
+        ],
+        &quot;projection&quot;: {
+          &quot;type&quot;: &quot;Necessary bound only&quot;,
+          &quot;observed&quot;: 1200,
+          &quot;upper_bound&quot;: 600,
+          &quot;required_reduction&quot;: 600,
+          &quot;unit&quot;: &quot;duration&quot;,
+          &quot;assumption&quot;: &quot;The measured contract is unchanged. Meeting it alone does not prove recovery.&quot;
+        },
+        &quot;alternatives&quot;: [
+          {
+            &quot;option&quot;: &quot;Raise timeout without checking capacity&quot;,
+            &quot;verdict&quot;: &quot;Reject&quot;,
+            &quot;reason&quot;: &quot;Skew or duplicate processing. Does not establish contract recovery.&quot;
+          },
+          {
+            &quot;option&quot;: &quot;Defer and gather additional evidence&quot;,
+            &quot;verdict&quot;: &quot;Prefer if preconditions are unmet&quot;,
+            &quot;reason&quot;: &quot;Obtain stage timing and a safe partition key.&quot;
+          }
+        ],
+        &quot;applied&quot;: false
+      }
+    ]
+  },
+  &quot;advisor&quot;: {
+    &quot;mode&quot;: &quot;symbolic&quot;,
+    &quot;context_leads&quot;: [],
+    &quot;suggestions&quot;: [],
+    &quot;calls&quot;: 0,
+    &quot;tokens&quot;: 0
+  },
+  &quot;schema_version&quot;: &quot;2.0&quot;,
+  &quot;snapshot_digest&quot;: &quot;b1f10bb2739b5645da1996f1b721199653c973b1da94b99124c6cd6739839110&quot;,
+  &quot;created&quot;: &quot;2026-12-28T16:04:56+00:00&quot;,
+  &quot;approval&quot;: {
+    &quot;status&quot;: &quot;PENDING&quot;,
+    &quot;applied&quot;: false,
+    &quot;history&quot;: []
+  },
+  &quot;package_id&quot;: &quot;021271ed23ae8a6ef4d3dc32e59a8975&quot;,
+  &quot;version&quot;: 1,
+  &quot;source_key&quot;: &quot;probes/late-full-transfer&quot;
+}</pre></details></body></html>

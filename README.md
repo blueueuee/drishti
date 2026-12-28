@@ -1,65 +1,76 @@
-# Drishti | SHAASTRA 2027 • Level 1
+# Drishti | IITM FedEx SMART Center · Level 2
 
-A late parcel report has two upstream failures. Which attempt explains the missing rows? Drishti checks the delivery contract, follows dependencies, and tests each candidate against the selected execution and observed impact. A missing manifest can leave a real incident unresolved.
+Team JUPYTER · Shanmukh Bollam, Pratham R, Kesav Morathoti
 
-## Run in one command
+Drishti investigates a single delivery alert, checks competing explanations against retrieved evidence and hands an engineer a proposed response. It cannot execute a repair. The approval package records the decision and ends the workflow.
 
-Extract the entire archive. With Python 3.10+ installed, double-click **Start_Drishti.cmd** on Windows or run `python server.py --open`. Open [Drishti](http://127.0.0.1:8770/) and leave the terminal running. Ctrl+C stops the app. Use `--port 8771` if the default port is busy.
+## Get the Level 2 release
 
-The browser and read-only API share one local server. No build, keys or cloud services are required. The default case uses a local SQLite example. To inspect your own compatible snapshot, run `python server.py --snapshot "path/to/snapshot" --open`.
+    git clone --branch level2/remediation-approval --single-branch https://github.com/blueueuee/drishti.git
+    cd drishti
 
-1. On Home, drag the lens or try **Explode view**. Scroll to the three investigation steps, then switch between Input, Merge and Report in the parcel example. Select **Investigate this report** for its evidence.
-2. Choose **Cases** for three guided examples. Search across the catalog or use the filters and page arrows. In Diagnosis, open a numbered citation to see the retrieved record. Compare Timeline with Evidence, then export the report as JSON.
-3. Compare samples 11 and 12. Try a read budget of 3 and select **Run again** to see how limited evidence affects attribution.
+Read the [four-page design](Drishti_Design.pdf) for submission or the [engineering report](docs/Drishti_Round2_Engineering_Report.pdf) for the full change review. The [demo guide](DEMO.md) distinguishes the live 92-row batch from the 60-row [bundled example](examples/level2/sqlite/fanout/review.html). Open the downloaded HTML in a browser. On Windows, Start_Live_Demo.cmd creates a new synthetic batch and opens Studio. Choose Investigate and Capture latest batch.
 
-The web client lives in studio/. The original Blender scene and authoring scripts are in art/. WebGL 2 renders the exported mesh and a still image is available for unsupported browsers. Anton is bundled under the SIL Open Font License in studio/OFL.txt. Blender is optional for editing the model.
+## Run the complete application
 
-## Export a standalone report
+Extract the project to a writable folder. Use Python 3.10+ with SQLite JSON support (tested on Windows with Python 3.12.10). Double-click Start_Drishti.cmd or run this from the project root.
 
-Extract the archive, open a terminal in the Drishti directory beside this file and run
+    python server.py --open
 
-    python drishti.py
+The server listens on http://127.0.0.1:8770/ only. Keep the terminal open. Use --port 8771 if busy. No account, installation, model or network is required. The old Netlify demo serves Level 1. This release runs locally with a persistent review journal.
 
-Use python3 on Unix or py -3 on Windows if needed. Python 3.10+ with its standard library is sufficient. No installation, environment variables, cloud accounts, credentials, downloads, model weights or network are needed. Use a writable working directory and a modern browser to open results/index.html. The same report is in results/diagnosis.json. Reusing an output directory replaces those reports. Invalid inputs or unsafe paths produce a nonzero exit. Inconclusive investigations still produce valid reports.
+1. Open Cases → The empty parcel report. Check the selected transform, count discrepancy, uniqueness rule, quarantine and consumed output. Click evidence labels to see the source and row. The default 50-read limit is a ceiling.
+2. Open Remediation. Compare the minimum proposal with an unsafe shortcut, deferral and a conditional numerical projection. Expand the checks for risks, validation and rollback. The prediction assumes one valid match per key and never runs SQL.
+3. Open Approval. Approve records a decision only. Reject closes the current package. Request reinvestigation records a return and creates the next version. Expand Reinvestigation settings for an alternate budget or a complete revised JSON/ZIP for the same alert. Changing the observation requires a fresh investigation.
+4. Set the toolbar budget to 3 and Run again. Approval is withheld. Request reinvestigation with 50 reads. Previous versions remain available in Investigate → Recent reviews. Run again starts an independent package. Export JSON, Offline HTML and Trace for judging.
 
-## Executable validation
+## Investigate a fresh incident
 
-    python demo.py --sqlite --console
-    python demo.py --sqlite
-    python audit_eval.py --json
-    python alerts.py sample_extensions/sqlite/fanout sample_extensions/sqlite/fanout sample_extensions/sqlite/recovered
+In Investigate, download the example JSON. Import that file, a ZIP of the snapshot folder, or named tables together. Use valid UTF-8 and the contract below. Only normalized evidence and bounded context leads persist. For CLI snapshots use:
 
-SQLite runs actual joins, profile queries, quarantine and publication against synthetic parcel data. Times use a repeatable logical clock. Only telemetry goes into the investigation directory. The scenario selector and expected mechanism stay in the harness. The demo creates temporary files. Without --console the dashboard opens locally for each execution.
+    python server.py --snapshot path/to/snapshot --open
+    python release.py --snapshot path/to/snapshot --out new-review
 
-The audit compares the same snapshots at equal read limits. Exact matches require the correct status and set of rule, asset and run triples. Unsupported claims also include missing evidence references. Inspect the two metrics together. The frozen benchmark retains an untyped healthy alert which formerly counted as a false alarm. The stricter clearance policy abstains on that input. The regression test separately exercises a typed copy.
+Use a fresh output path outside evidence. To create all bundled approvals and traces run the following once, or choose another new folder with --out.
 
-Batch correlation requires stable identifiers within one environment. It groups identical supported cause sets, records duplicate notifications and distinguishes later recovery from an originally healthy observation. The recovery interval is a gap between observations. Use --recovery-minutes to set the transient window.
+    python release.py
 
-## Development checks
+See [examples/level2](examples/level2) for the 63 verified packages. The generator defaults to a new round2-reports folder. For another run use --out new-reports. Each output folder contains approval.json, review.html and trace.json. Totals live in usage.json. The legacy python drishti.py CLI and GET /api/report return diagnosis only.
 
-Run python demo.py for a temporary four-step interactive session. Use python demo.py --console to skip browser launch. Only a disposable copy of the simulated manifest changes. The input interpreter has no write tools. Use python benchmark.py to compare adaptive scheduling, fixed source order, latest completion, lone-attempt trust and eager collection. The challenge generator is separate from the simulator and locked by a content digest. It is a synthetic regression suite after first use. It cannot estimate production accuracy.
+### Input boundaries
 
-For provider exports run python adapters.py inbox snapshot and inspect the sidecar provenance.json. The module docstring and test_adapters.py show the required bindings for Airflow task instances, dbt run results and Google Cloud log records. These are offline subsets with trusted asset mappings, transfer impact and policy inputs.
+- Combined JSON uses source names without extensions. Named CSV files use table names, headers below, JSON numbers and true/false flags. Named NDJSON or JSONL tables use one object per line. signal.json is a single object. Use edges.json containing [] for a verified isolated asset.
+- Only complete key=value records in service.log qualify as telemetry. One line might contain asset=api partition=p1 run=r1 time=2026-12-21T08:11:00Z http_status=429. Supply each table only once. Complete structured records can populate profiles, changes or logs. Other log, SQL, ticket text and configuration patterns only create leads. No user query is executed. Provider exports still need explicit bindings per adapters.py. Names in contextual files must be pseudonymous.
+- A new quality dimension can use profiles.quality_value, changes.quality_limit and an effect with field quality_value for the same run. Supply one dimension per run. Paired unfamiliar fields such as skew_actual and skew_limit produce leads only. Add a verified mechanism by extending FIELDS and RULES, mapping its domain and adding a PLAYBOOK entry plus positive, contradictory, missing and renamed tests.
+- Up to 32 selected files, 2 MB per expanded file, 6 MB total, 48 entries per ZIP and 5,000 records per table. Avoid duplicate keys, links, nested archives and extra metadata. Supply short pseudonyms. Free-text fields are discarded. Identifier filters reject common token and contact patterns but cannot recognize arbitrary real names. Do not import unredacted personal or confidential material.
+- The default journal reviews.sqlite stores normalized snapshots, package evidence and reviewer decisions locally across restarts. Use --journal path/to/private.sqlite to isolate a session. Keep journals outside evidence, restrict local access and remove the private journal after the session when records are no longer needed. Never distribute a journal. Reviewer A/B/C are demo aliases, without authenticated identities. The app is for one trusted local operator. Do not expose the port publicly.
 
-## Live demonstration
+### Live read-only SQLite source
 
-    python drishti.py samples/11 --out demo11
-    python drishti.py samples/12 --out demo12
-    python drishti.py samples/13 --out demo13
-    python drishti.py samples/12 --budget 3 --out limited
+Run a separate producer in a second terminal in this folder. It creates synthetic data, executes actual SQLite operations and appends telemetry to demo.sqlite. Run once per scenario or use --every 30 for repeated batches.
+
+    python producer.py fanout --rows 92
+    python producer.py healthy --rows 92
+
+Use Investigate → Capture latest batch after each command. It reads the latest committed batch on demand, without modifying the database. Each batch has its own IDs. Times use a simulated timeline relative to capture. To connect a compatible existing SQLite telemetry database, start the server with --telemetry path/to/source.sqlite. The required table is telemetry(id INTEGER PRIMARY KEY, payload TEXT), one combined JSON snapshot per row. No arbitrary database discovery, public upload service or automatic cloud connection is assumed.
+
+### Model and limits
+
+RSEO 4.0 ranks reads and verifies numeric predicates, producer selection, observed symptoms and timing. The default is deterministic. Optionally pass --model INSTALLED_TAG with a running loopback Ollama server. It receives only field names, rule labels, symptom classes and category indexes. It selects possible explanations for comparison after retrieval. It has no authority to introduce a cause, approve or act. Without the optional model, symbolic checks continue. See USAGE.md for measurement boundaries.
+
+The system addresses row volume and freshness alerts. A process reporting success can be the origin when measured effects and lineage support it. A wrong value with a normal row count and no typed quality signal may remain undetected. A duplicate mapping or a particular source edit cannot be inferred solely from output counts. The engine has no general cloud, Git or vendor access. Official venue formats were unavailable.
+
+## Verification
+
     python -m unittest -v
-    python evaluate.py
+    python audit_eval.py
+    python benchmark.py
 
-1. Open demo11/index.html. The report missed a 10-minute limit by 10 minutes and delivered zero of 100 rows. Two failed transform attempts are plausible. Expand Hypotheses and follow the evidence links. Neither attempt can be attributed without a selection record.
-2. Compare samples/11 and samples/12. Only manifests.json changes. The selection points to t1. Its join produced 135 rows from 100 under a uniqueness requirement. The later null breach belongs to t2. Inspect Updates for the exclusion and Trace for the reads.
-3. Case 13 preserves two causes on separate paths. The three-read run confirms the symptom but lacks enough evidence for attribution. Case 10 is a false alarm. Case 14 contains an unfamiliar failure. Cases 01–09 each exercise one mechanism in the design document.
-4. For a fresh challenge, copy case 12 to a new folder and change the transform manifest run from t1 to t2. Leave the observations untouched. Re-run with that folder. The selected cause becomes the null-count breach. This modification is a test on a copy only.
+Optional UI regression with Node, Playwright and installed Chrome on Windows uses node qa_studio.cjs. It launches a disposable server and browser profile. See VERIFICATION.md, ROADMAP.md, DEMO.md and Drishti_Design.pdf. Original Level 1 reports and instructions are historical.
 
-Run python refresh.py from the project root to rebuild the synthetic inputs, reports, budget comparisons and test transcripts. This overwrites bundled examples. Keep external data outside the fixture folders. Running evaluate.py creates 14 report pairs and measurements.json on demand. simulate.py separately recreates the sample files and overwrites those examples. Neither simulator nor expected.json is used by the agent.
 
-## Input contract
 
-    python drishti.py path/to/snapshot --out new-report --budget 50
+## Snapshot contract
 
 One folder represents a single investigation. The read budget is 3–100. Use UTF-8 JSON and UTC timestamps in YYYY-MM-DDTHH:MM:SSZ. Supply short pseudonymous identifiers made of letters, digits, dots, underscores, colons, plus signs or hyphens. One asset and partition should have one authoritative metric at the observation cutoff. Supply complete run history. Each source except signal is an array of objects. See samples/12 for a complete example.
 
@@ -75,20 +86,5 @@ One folder represents a single investigation. The read budget is 3–100. Use UT
 | code.json | Optional asset, partition, run, time, version and revision from a source export |
 | history.json | Optional asset, time and code. Historical similarity never establishes a cause. |
 
-Use empty arrays for sources with no records. Missing queried core files reduce confidence. Preprocess raw tickets and provider logs into this schema. Remove sensitive identifiers before import. Use read-only mounted inputs and a separate trusted output directory. The CLI has no operational write tool. The simulator and evaluation harness are for trusted local development only.
 
-Use signal.require_effects=true to require observed consequences even when a source file is missing. Measured edges and the presence of effects.json also enable this check. This mode investigates failed executions as origin candidates and uses successful runs for propagation only. Silent defects in successful runs can remain unresolved. Legacy snapshots without effects can support a conditional volume explanation from a failed run and matching deficits. They cannot establish timing attribution from proximity alone. Alert types outside the supported set are unresolved. Untyped snapshots may still reveal a contract breach, but healthy metrics cannot dismiss the alert.
-
-## Output and interpretation
-
-incident_id combines target, partition and observation time. incident is true, false or null when detection is uncertain. signal and detection show the trigger and measured contract. status is diagnosed, partial, inconclusive or false alarm. classification and classes describe supported mechanisms. severity, impact, first_observed, impact_evidence, downstream and dependencies separate measured breaches from reachable assets. first_observed is the earliest recorded breach, which may differ from the origin.
-
-causes and summary condense hypotheses. Each hypothesis includes its verdict and refs. Follow each E-number to evidence, then the named JSON source and one-based row. updates records candidate opening and attempt exclusion. trace lists read reasons, filters, results and returned references. timeline orders timed records. confidence, rationale and missing qualify the conclusion. usage measures the investigation. No repair, approval or execution occurs in Level 1.
-
-## Scope and evaluation
-
-The symbolic agent supports 18 mechanisms across nine families. It requires an unambiguous manifest for each contributing execution. It searches the graph after excluding inconsistent, unobserved and time-incompatible transfers, and retains one verified witness path per contributing asset. Legacy links provide only an upper bound on consumption. Measured links carry the actual input observation. Free text is excluded from operational decisions.
-
-The planner checks identity first. Each scoped observation competes on distinguishable binary verdict pairs per configured cost, then missing checks per cost. Unknown bindings receive no separation credit. Stable ties prefer verified attempts and failures. Trace entries expose candidate scores. Costs are heuristic units, not measured latency. Read counts cover uncached requests. Optional revision checks and unresolved history reads follow evidence collection. Search stops at 12 assets, 12 attempts per asset, the configured read budget or a 60-second check before new reads. The policy does not claim exhaustive causal inference or optimality.
-
-The 63 example investigations under generated/ include 14 original cases, eight SQLite runs, 20 strict probes and 21 frozen challenges. The adapters expect normalized snapshots and explicit provider bindings. A human reviews the evidence. Level 2 recommendations and approval decisions are outside this Level 1 build.
+See docs/drishti/LEVEL1_README.md for archived commands.

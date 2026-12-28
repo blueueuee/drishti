@@ -1,0 +1,847 @@
+{
+  "package_id": "84d1637e32ce62eddbaddba04fefddda",
+  "incident_id": "dispatch.v7/night-Q4/2026-12-20T23:48:00Z",
+  "trace": [
+    {
+      "tool": "signal",
+      "filters": {},
+      "reason": "Identify reported asset and partition",
+      "refs": [
+        "E1"
+      ],
+      "bytes_read": 165,
+      "status": "retrieved"
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Check exported volume and freshness contracts",
+      "refs": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "bytes_read": 659,
+      "status": "retrieved"
+    },
+    {
+      "tool": "edges",
+      "filters": {},
+      "reason": "Map upstream causes and downstream exposure",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "bytes_read": 171,
+      "status": "retrieved"
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Enumerate attempts in the observed partition",
+      "refs": [
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "bytes_read": 533,
+      "status": "retrieved"
+    },
+    {
+      "tool": "manifests",
+      "filters": {
+        "partition": "night-Q4"
+      },
+      "reason": "Resolve producer identities across the partition",
+      "refs": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "bytes_read": 378,
+      "status": "retrieved"
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "belt:w",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 177,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "belt:w",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "reserve-03",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "reserve-03",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E13"
+      ],
+      "bytes_read": 177,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "belt:w",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "reserve-03",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "reserve-03",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E14"
+      ],
+      "bytes_read": 350,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F7 holds vs fails"
+          ],
+          "checks": [
+            "retries_left"
+          ],
+          "cost": 1
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "belt:w",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "reserve-03",
+          "run": "try-A",
+          "source": "changes",
+          "separation": "1",
+          "coverage": "1"
+        }
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 177,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "logs",
+          "pairs": [],
+          "checks": [
+            "explore logs"
+          ],
+          "cost": 2
+        },
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "logs",
+          "separation": "0",
+          "coverage": "1/2"
+        },
+        {
+          "asset": "belt:w",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "reserve-03",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "belt:w",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E15"
+      ],
+      "bytes_read": 176,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "belt:w",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "reserve-03",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "asset": "belt:w",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [
+        "E16"
+      ],
+      "bytes_read": 350,
+      "status": "retrieved",
+      "ranking": [
+        {
+          "source": "changes",
+          "pairs": [
+            "F2 holds vs fails"
+          ],
+          "checks": [
+            "required_columns"
+          ],
+          "cost": 1
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "belt:w",
+          "run": "try-A",
+          "source": "changes",
+          "separation": "1",
+          "coverage": "1"
+        },
+        {
+          "asset": "reserve-03",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "reserve-03",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 176,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        },
+        {
+          "asset": "reserve-03",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    },
+    {
+      "tool": "profiles",
+      "filters": {
+        "asset": "dispatch.v7",
+        "partition": "night-Q4",
+        "run": "try-A"
+      },
+      "reason": "Test outstanding conditions for this attempt",
+      "refs": [],
+      "bytes_read": 176,
+      "status": "empty",
+      "ranking": [
+        {
+          "source": "profiles",
+          "pairs": [],
+          "checks": [
+            "explore profiles"
+          ],
+          "cost": 3
+        }
+      ],
+      "policy": "adaptive",
+      "alternatives": [
+        {
+          "asset": "dispatch.v7",
+          "run": "try-A",
+          "source": "profiles",
+          "separation": "0",
+          "coverage": "1/3"
+        }
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "asset": "dispatch.v7",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "try-A vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E9",
+        "E12"
+      ]
+    },
+    {
+      "asset": "belt:w",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "try-A vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E7",
+        "E10"
+      ]
+    },
+    {
+      "asset": "reserve-03",
+      "decision": "Compare possible producers",
+      "ranking": [
+        {
+          "source": "manifests",
+          "pairs": [
+            "try-A vs [other]"
+          ],
+          "checks": [
+            "producer"
+          ],
+          "cost": 1
+        }
+      ],
+      "refs": [
+        "E8",
+        "E11"
+      ]
+    },
+    {
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "opened": [],
+      "refs": [
+        "E9",
+        "E12"
+      ]
+    },
+    {
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "opened": [
+        "F2"
+      ],
+      "refs": [
+        "E7",
+        "E10"
+      ]
+    },
+    {
+      "asset": "reserve-03",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "opened": [
+        "F7"
+      ],
+      "refs": [
+        "E8",
+        "E11"
+      ]
+    },
+    {
+      "asset": "belt:w",
+      "run": "try-A",
+      "decision": "supported",
+      "mechanism": "Required columns missing",
+      "refs": [
+        "E7",
+        "E10",
+        "E16",
+        "E15",
+        "E9",
+        "E12",
+        "E6",
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "asset": "reserve-03",
+      "run": "try-A",
+      "decision": "supported",
+      "mechanism": "API rate limit with retries exhausted",
+      "refs": [
+        "E8",
+        "E11",
+        "E13",
+        "E14",
+        "E9",
+        "E12",
+        "E5",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "code": "F2",
+      "rule": "F2",
+      "mechanism": "Required columns missing",
+      "explained": [
+        "volume"
+      ],
+      "basis": "conditional",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "belt:w",
+        "dispatch.v7"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "volume": [
+          "belt:w",
+          "dispatch.v7"
+        ]
+      },
+      "refs": [
+        "E7",
+        "E10",
+        "E16",
+        "E15",
+        "E9",
+        "E12",
+        "E6",
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "asset": "reserve-03",
+      "partition": "night-Q4",
+      "run": "try-A",
+      "code": "F7",
+      "rule": "F7",
+      "mechanism": "API rate limit with retries exhausted",
+      "explained": [
+        "volume"
+      ],
+      "basis": "conditional",
+      "occurrence": "supported",
+      "applicability": "selected",
+      "propagation": "observed",
+      "path": [
+        "reserve-03",
+        "dispatch.v7"
+      ],
+      "verdict": "supported",
+      "symptom_paths": {
+        "volume": [
+          "reserve-03",
+          "dispatch.v7"
+        ]
+      },
+      "refs": [
+        "E8",
+        "E11",
+        "E13",
+        "E14",
+        "E9",
+        "E12",
+        "E5",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "source": "signal",
+      "row": 1,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "kind": "unspecified",
+      "alerts": [
+        "late",
+        "late",
+        "count"
+      ],
+      "text": "Free text withheld"
+    },
+    "E2": {
+      "source": "metrics",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:28:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": false
+    },
+    "E3": {
+      "source": "metrics",
+      "row": 2,
+      "asset": "reserve-03",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:29:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": false
+    },
+    "E4": {
+      "source": "metrics",
+      "row": 3,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:48:00Z",
+      "actual": 391,
+      "expected": 724,
+      "sla_minutes": 5,
+      "delay_minutes": 12,
+      "critical": true
+    },
+    "E5": {
+      "source": "edges",
+      "row": 1,
+      "src": "reserve-03",
+      "dst": "dispatch.v7",
+      "affected": true
+    },
+    "E6": {
+      "source": "edges",
+      "row": 2,
+      "src": "belt:w",
+      "dst": "dispatch.v7",
+      "affected": true
+    },
+    "E7": {
+      "source": "runs",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:25:00Z",
+      "run": "try-A",
+      "status": "failed",
+      "version": "build-22"
+    },
+    "E8": {
+      "source": "runs",
+      "row": 2,
+      "asset": "reserve-03",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:26:00Z",
+      "run": "try-A",
+      "status": "failed",
+      "version": "build-22"
+    },
+    "E9": {
+      "source": "runs",
+      "row": 3,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:45:00Z",
+      "run": "try-A",
+      "status": "ok",
+      "version": "build-22"
+    },
+    "E10": {
+      "source": "manifests",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:26:00Z",
+      "run": "try-A"
+    },
+    "E11": {
+      "source": "manifests",
+      "row": 2,
+      "asset": "reserve-03",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:27:00Z",
+      "run": "try-A"
+    },
+    "E12": {
+      "source": "manifests",
+      "row": 3,
+      "asset": "dispatch.v7",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:46:00Z",
+      "run": "try-A"
+    },
+    "E13": {
+      "source": "logs",
+      "row": 1,
+      "asset": "reserve-03",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:25:00Z",
+      "run": "try-A",
+      "field": "http_status",
+      "value": 429
+    },
+    "E14": {
+      "source": "changes",
+      "row": 1,
+      "asset": "reserve-03",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:03:00Z",
+      "run": "try-A",
+      "field": "retries_left",
+      "value": 0
+    },
+    "E15": {
+      "source": "profiles",
+      "row": 1,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:23:00Z",
+      "run": "try-A",
+      "field": "matched_columns",
+      "value": 14
+    },
+    "E16": {
+      "source": "changes",
+      "row": 2,
+      "asset": "belt:w",
+      "partition": "night-Q4",
+      "time": "2026-12-20T23:02:00Z",
+      "run": "try-A",
+      "field": "required_columns",
+      "value": 16
+    }
+  },
+  "usage": {
+    "model": "RSEO symbolic 4.0",
+    "model_invocations": 1,
+    "tokens": 0,
+    "external_calls": 0,
+    "tool_calls": 13,
+    "bytes_read": 3665,
+    "records_returned": 16,
+    "elapsed_ms": 24.373,
+    "cpu_ms": 31.25,
+    "peak_python_bytes": 52733,
+    "integrity_scans": 2,
+    "integrity_bytes": 5226,
+    "local_model_calls": 0
+  },
+  "advisor": {
+    "mode": "symbolic",
+    "context_leads": [],
+    "suggestions": [],
+    "calls": 0,
+    "tokens": 0
+  }
+}

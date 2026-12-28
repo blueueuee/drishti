@@ -7,10 +7,14 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 from alerts import investigate_batch
-from drishti import investigate
+from drishti import investigate,SCHEMA
+from reviewer import Journal,offline
+from routes import Workflow
 
 ROOT = Path(__file__).resolve().parent
 STATIC = {
+    '/workbench.css': ('workbench.css','text/css; charset=utf-8'),
+    '/review.js': ('review.js','text/javascript; charset=utf-8'),
     '/': ('index.html', 'text/html; charset=utf-8'),
     '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
     '/optic.js': ('optic.js', 'text/javascript; charset=utf-8'),
@@ -36,7 +40,7 @@ def catalog(snapshot=None):
     return cases
 
 
-class Review(BaseHTTPRequestHandler):
+class Review(Workflow,BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
@@ -58,6 +62,16 @@ class Review(BaseHTTPRequestHandler):
         try:
             url = urlsplit(self.path)
             query = parse_qs(url.query, max_num_fields=4)
+            if url.path=='/api/recent':
+                return self.send(self.server.journal.recent())
+            if url.path in ('/api/package','/api/html'):
+                d=self.server.journal.get(query['id'][0])
+                if url.path=='/api/html':
+                    return self.send(offline(d).encode(),mime='text/html; charset=utf-8')
+                return self.send(d)
+            if url.path=='/example.json':
+                root=ROOT/'sample_extensions/sqlite/fanout'
+                return self.send({k:json.loads((root/(k+'.json')).read_bytes()) for k in SCHEMA if (root/(k+'.json')).exists()})
             budget = int(query.get('budget',['50'])[0])
             key = query.get('case',[self.server.initial])[0]
             cases = self.server.cases
@@ -88,9 +102,19 @@ class Review(BaseHTTPRequestHandler):
             self.send({'error':'Check the snapshot, case and read budget (3 to 100).'},400)
 
 
-def create_server(port=8770,snapshot=None):
+def create_server(port=8770,snapshot=None,telemetry=None,journal=None,model=None):
     server = ThreadingHTTPServer(('127.0.0.1',port),Review)
     server.cases = catalog(snapshot)
+    server.telemetry=telemetry or ROOT/'demo.sqlite'
+    db=Path(journal or ROOT/'reviews.sqlite')
+    if db.is_symlink() or db.exists() and db.stat().st_nlink!=1:
+        server.server_close()
+        raise ValueError('Use a private journal')
+    db=db.resolve()
+    if any(folder.resolve() in db.parents for folder in server.cases.values()) or db==Path(server.telemetry).resolve():
+        server.server_close()
+        raise ValueError('Keep review storage separate from evidence')
+    server.journal=Journal(db,server.cases,model)
     server.engine_lock = Lock()
     server.initial = 'external' if snapshot else 'sqlite/fanout'
     return server
@@ -101,8 +125,11 @@ if __name__ == '__main__':
     parser.add_argument('--snapshot',type=Path)
     parser.add_argument('--port',type=int,default=8770)
     parser.add_argument('--open',action='store_true')
+    parser.add_argument('--telemetry',type=Path)
+    parser.add_argument('--journal',type=Path)
+    parser.add_argument('--model',help='Optional installed Ollama model tag on loopback')
     args = parser.parse_args()
-    with create_server(args.port,args.snapshot) as http:
+    with create_server(args.port,args.snapshot,args.telemetry,args.journal,args.model) as http:
         address = f'http://127.0.0.1:{http.server_port}/'
         print(f'Drishti   {address}   Ctrl+C to stop',flush=True)
         if args.open:
