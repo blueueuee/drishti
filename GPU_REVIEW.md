@@ -10,7 +10,7 @@ Use Python 3.12, a running local Ollama with qwen3:4b installed, and synthetic d
     python gpu_eval.py --model qwen3:4b --budget 8
     python server.py --model qwen3:4b --open
 
-For the live demo, run `python producer.py fanout --rows 92` separately, choose Investigate and Capture latest batch, then follow HARDENING.md. In Approval expand Model and hypothesis checks. Look for selected rounds, read_number, default_source and refs. A successful diagnosis alone cannot establish model involvement. A fallback or zero-call run must be identified as such. Restart without --model for offline symbolic operation.
+For the live demo, run `python producer.py fanout --rows 92` separately, choose Investigate and Capture latest batch, then follow HARDENING.md. In Approval expand How Drishti checked this. Check the accepted choices and source. Use Download reports and Trace for read_number, default_source and refs. A successful diagnosis alone cannot establish model involvement. A fallback or zero-call run must be identified as such. Restart without --model for offline symbolic operation.
 
 For automated Chrome checks install Playwright 1.62.1 for Node and use Chrome on Windows. Set QA_PYTHON to the desired interpreter and NODE_PATH to the directory containing playwright if installed separately. Run `node qa_studio.cjs` without QA_MODEL, then repeat with `$env:QA_MODEL='qwen3:4b'` in PowerShell. The test uses a disposable journal and separate synthetic database. It requires at least one model-selected read in the assisted approval trace.
 

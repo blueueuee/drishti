@@ -18,8 +18,8 @@ The server listens on http://127.0.0.1:8770/ only. Keep the terminal open. Use -
 
 1. Open Cases → The empty parcel report. Check the selected transform, count discrepancy, uniqueness rule, quarantine and consumed output. Click evidence labels to see the source and row. The default 50-read limit is a ceiling.
 2. Open Remediation. Compare the minimum proposal with an unsafe shortcut, deferral and a conditional numerical projection. Expand the checks for risks, validation and rollback. The prediction assumes one valid match per key and never runs SQL.
-3. Open Approval. Approve records a decision only. Reject closes the current package. Request reinvestigation records a return and creates the next version. Expand Reinvestigation settings for an alternate budget or a complete revised JSON/ZIP for the same alert. Changing the observation requires a fresh investigation.
-4. Set the toolbar budget to 3 and Run again. Approval is withheld. Request reinvestigation with 50 reads. Previous versions remain available in Investigate → Recent reviews. Run again starts an independent package. Export JSON, Offline HTML and Trace for judging.
+3. Open Approval. Approve records a decision only. Reject closes the current package. Request reinvestigation records a return and creates the next version. Expand Options for another investigation for an alternate budget or a complete revised JSON/ZIP for the same alert. Changing the observation requires a fresh investigation.
+4. Set Max checks to 3 and Run again. Approval is withheld. Request reinvestigation with 50 reads. Previous versions remain available in Investigate → Recent reviews. Run again starts an independent package. Use Export JSON and expand Download reports for Offline HTML and Trace.
 
 ## Investigate a fresh incident
 
@@ -89,3 +89,7 @@ See docs/drishti/LEVEL1_README.md for archived commands.
 ## 29 December 2026 | GPU planning trial
 
 For the optional local Qwen3 4B planner, see [Windows setup, benchmark results and demo checks](GPU_REVIEW.md). Symbolic planning remains the default.
+
+## Windows rehearsal candidate
+
+Start with [REHEARSAL.md](REHEARSAL.md). Double-click Start_Qwen_Demo.cmd to generate a separate demo batch and launch the website on port 8771 with a one-call cap. See [measured tradeoffs](TRIAL.md). The original launchers remain symbolic. The current design and slides are Round2_Design.pdf and Round2_Presentation.pdf.

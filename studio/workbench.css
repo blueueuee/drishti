@@ -34,3 +34,57 @@ nav{gap:clamp(12px,1.65vw,32px);flex-wrap:wrap}
 #content .workbench .measure{color:#d7e9ff;font-weight:500}
 #content .workbench .stamp{font:var(--mono);color:var(--dim)}
 @media(max-width:780px){.workbench h2{font-size:clamp(30px,9vw,46px)}#review:has(.workbench) .toolbar{margin-bottom:10px}}
+
+/* Review pages share the original palette, type and spacing scale. */
+#review .toolbar{margin-bottom:18px}
+#content .guide{align-items:start;gap:clamp(24px,5vw,88px);grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);padding-top:4px}
+#content .guide>section{min-width:0;overflow-wrap:anywhere}
+#content .guide h3{margin:0 0 12px;font-size:clamp(21px,1.8vw,30px)}
+#content .guide p{font-size:16px;line-height:1.5;margin:8px 0 14px}
+#content .guide .plan{padding:10px 0 0}
+#content .guide .plan h3{margin-top:8px;font-size:clamp(19px,1.5vw,25px)}
+#content .next{padding:clamp(16px,2vw,30px);border-radius:15px;background:#ffffff05;border:1px solid #ffffff18}
+#content .next .solid{margin:4px 0}
+#content details.fold{border-top:1px solid #ffffff1c;padding:0}
+#content .fold>summary{padding:14px 2px;font-weight:500;line-height:1.35;font-size:16px;list-style:none;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#content .fold>summary::after{content:'+';color:var(--ice);font-size:21px;line-height:1}
+#content .fold[open]>summary::after{content:'−'}
+#content summary:hover,#content .fold[open]>summary{color:var(--ice)}
+#content .downloads{margin-top:16px}
+#content .diagnostic h2{margin:12px 0 16px;max-width:32ch;font-size:clamp(36px,4vw,70px)}
+.diagnostic>dl{margin:16px 0 28px}
+#content .reason{padding:6px 0 12px}
+#content .reason h4{margin:6px 0;font-size:21px}
+#content .reason small{color:var(--ice)}
+#content .ref{font:500 14px/1.4 'Segoe UI',sans-serif;padding:8px 11px;border-radius:9px;max-width:100%;overflow-wrap:anywhere;margin:3px 5px 3px 0}
+#content .proof details{padding:10px 0}
+.proof summary{color:var(--ice);font-size:15px;margin-bottom:5px}
+#content .plan+.plan{border-top:1px solid var(--line);margin-top:20px}
+#content .record{grid-template-columns:1fr 1fr 2fr 5em}
+#content .row{overflow-wrap:anywhere}
+#record .origin{margin:8px 0 16px;color:var(--ice)}
+dl.readable{display:block;margin:8px 0 16px}
+dl.readable>div{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.55fr);gap:12px;padding:11px 0;width:100%;border-top:1px solid #ffffff19;overflow-wrap:anywhere}
+dl.readable dt,dl.readable dd{font:inherit;font-size:15px;line-height:1.45;margin:0}
+dl.readable dl>div{display:block}
+#ledger details,#record{overflow-wrap:anywhere}
+#content .guide .under{display:inline-block;margin-top:12px}
+@media(max-width:780px){
+ #content .guide{grid-template-columns:100%;gap:20px}
+ #content .record{grid-template-columns:1fr 1fr 4em}
+ #detail{padding:18px}
+ #content .guide .choices label{font-size:15px}
+ #content .guide .next{padding:15px}
+ .diagnostic dd{font-size:17px}
+ .diagnostic>dl{gap:12px}
+}
+
+.jump{display:none}
+.next{scroll-margin-top:20px}
+#intake #capture{margin-bottom:24px}
+#intake #feedback:not(:empty){position:sticky;bottom:12px;background:var(--bg);padding:12px;border:1px solid var(--line)}
+#content .guide .plan .proof{padding-bottom:6px}
+@media(max-width:780px){
+ .workbench .jump{display:block;font-size:15px;margin:10px 0}
+ #content .guide .next{scroll-margin-top:12px}
+}

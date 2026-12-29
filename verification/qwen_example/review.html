@@ -1,0 +1,2481 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Drishti | Engineering review</title><style>body{max-width:880px;margin:4% auto;padding:24px;font:17px/1.55 system-ui;color:#19283a}
+h1{font-size:34px;line-height:1.15}small{letter-spacing:.1em;color:#235679}summary{cursor:pointer;font-weight:bold}
+article,details{border-top:1px solid #ccd7df;padding:14px 0}pre,body{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap}
+a{color:#125990}h2{font-size:22px}@media print{article{break-inside:avoid}}</style><body><small>DRISHTI / ENGINEERING REVIEW</small><h1>Join multiplied rows under a uniqueness contract at transform / t1</h1><p>report/p1/2026-12-21T08:35:00Z · high confidence · high severity</p><p>report delivered 0 of 60 rows. Delay 0 min against 10 min.</p><b>PENDING · No change applied</b><p>Run selection, measured consequences and consumption records support this assessment. High severity because of critical asset missing at least half its rows.</p><h2>Proposed change</h2>Review prerequisites before any separate engineering action.<article><h2>Restore one matching lookup record per key before the join.</h2><p><b>Asset</b> transform</p><p><b>Run</b> t1</p><p><b>Revision</b> build1</p><p><b>Preconditions</b> Confirm the join key, expected multiplicity and authoritative tie-break rule. Inspect the SQL and check for missing matches before editing.</p><p><b>Risks</b> Discarding legitimate matches can undercount shipments</p><p><b>Impact</b> report · transform</p><p><b>Validation</b> Exactly one valid match per input row, including repeated lookup keys. Compare key multiplicities and values, then confirm quarantine clears · Reconcile report to 60 rows and delay at most 10 min. Compare keys and values before release.</p><p><b>Rollback</b> Restore the verified transformation revision and retain the quarantined input.</p><a href="#E8">E8</a> <a href="#E11">E11</a> <a href="#E20">E20</a> <a href="#E14">E14</a> <a href="#E15">E15</a> <a href="#E18">E18</a> <a href="#E9">E9</a> <a href="#E12">E12</a> <a href="#E6">E6</a> <a href="#E3">E3</a> <a href="#E4">E4</a> <a href="#E21">E21</a><p>Address join multiplied rows under a uniqueness contract at transform / t1 in partition p1. Limit the review to this producer and validate its consumers.</p><ol><li><b>Restore one matching lookup record per key before the join.</b> Address join multiplied rows under a uniqueness contract at transform / t1 in partition p1. Limit the review to this producer and validate its consumers. Confirm the join key, expected multiplicity and authoritative tie-break rule. Inspect the SQL and check for missing matches before editing. (eligible for review)</li><li><b>Consider isolating the affected partition from further publication.</b> Limits the spread of suspect results while the correction is reviewed. Consumers may receive stale data. Only when a safe hold is available, dependencies are known and the owner accepts the delay. (eligible for review)</li><li><b>Ask the owner to verify the affected run and its consumers before widening the change.</b> High severity, a critical target or additional reachable consumers can make waiting risky. Supply the recorded measurements and confirm publication, consumption and ownership. (eligible for review)</li><li><b>Keep the current state and request a fresh measurement at the next observation.</b> A further observation can distinguish recovery from a persistent breach. Waiting risks another missed delivery. Only if the owner confirms spare time before the next deadline and no unsafe publication. (withheld)</li><li><b>Apply DISTINCT or disable uniqueness checks</b> Discarding legitimate matches can undercount shipments. This shortcut cannot establish contract recovery. Excluded from the proposal. (withheld)</li></ol><details><summary>Impact, assumptions and projections</summary><pre>{
+  &quot;rule&quot;: &quot;F3&quot;,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;revision&quot;: &quot;build1&quot;,
+  &quot;source_locations&quot;: [],
+  &quot;action&quot;: &quot;Restore one matching lookup record per key before the join.&quot;,
+  &quot;why&quot;: &quot;Join multiplied rows under a uniqueness contract&quot;,
+  &quot;basis&quot;: &quot;measured&quot;,
+  &quot;preconditions&quot;: &quot;Confirm the join key, expected multiplicity and authoritative tie-break rule. Inspect the SQL and check for missing matches before editing.&quot;,
+  &quot;risks&quot;: [
+    &quot;Discarding legitimate matches can undercount shipments&quot;
+  ],
+  &quot;impact&quot;: [
+    &quot;report&quot;,
+    &quot;transform&quot;
+  ],
+  &quot;blast_radius&quot;: {
+    &quot;verified_path&quot;: [
+      &quot;report&quot;,
+      &quot;transform&quot;
+    ],
+    &quot;potential&quot;: [],
+    &quot;path_count&quot;: 2,
+    &quot;potential_count&quot;: 0,
+    &quot;refs&quot;: [
+      &quot;E8&quot;,
+      &quot;E11&quot;,
+      &quot;E20&quot;,
+      &quot;E14&quot;,
+      &quot;E15&quot;,
+      &quot;E18&quot;,
+      &quot;E9&quot;,
+      &quot;E12&quot;,
+      &quot;E6&quot;,
+      &quot;E3&quot;,
+      &quot;E4&quot;,
+      &quot;E21&quot;
+    ],
+    &quot;limitation&quot;: &quot;Path includes the origin. Other reachable assets are possible exposure only. The estimate is limited to exported dependencies and the stated attribution basis.&quot;
+  },
+  &quot;strategies&quot;: [
+    {
+      &quot;kind&quot;: &quot;correct&quot;,
+      &quot;action&quot;: &quot;Restore one matching lookup record per key before the join.&quot;,
+      &quot;reason&quot;: &quot;Address join multiplied rows under a uniqueness contract at transform / t1 in partition p1. Limit the review to this producer and validate its consumers.&quot;,
+      &quot;condition&quot;: &quot;Confirm the join key, expected multiplicity and authoritative tie-break rule. Inspect the SQL and check for missing matches before editing.&quot;,
+      &quot;eligible&quot;: true,
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E18&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;,
+        &quot;E21&quot;
+      ],
+      &quot;applied&quot;: false,
+      &quot;rank&quot;: 1
+    },
+    {
+      &quot;kind&quot;: &quot;contain&quot;,
+      &quot;action&quot;: &quot;Consider isolating the affected partition from further publication.&quot;,
+      &quot;reason&quot;: &quot;Limits the spread of suspect results while the correction is reviewed. Consumers may receive stale data.&quot;,
+      &quot;condition&quot;: &quot;Only when a safe hold is available, dependencies are known and the owner accepts the delay.&quot;,
+      &quot;eligible&quot;: true,
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E18&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;,
+        &quot;E21&quot;
+      ],
+      &quot;applied&quot;: false,
+      &quot;rank&quot;: 2
+    },
+    {
+      &quot;kind&quot;: &quot;escalate&quot;,
+      &quot;action&quot;: &quot;Ask the owner to verify the affected run and its consumers before widening the change.&quot;,
+      &quot;reason&quot;: &quot;High severity, a critical target or additional reachable consumers can make waiting risky.&quot;,
+      &quot;condition&quot;: &quot;Supply the recorded measurements and confirm publication, consumption and ownership.&quot;,
+      &quot;eligible&quot;: true,
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E18&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;,
+        &quot;E21&quot;
+      ],
+      &quot;applied&quot;: false,
+      &quot;rank&quot;: 3
+    },
+    {
+      &quot;kind&quot;: &quot;wait&quot;,
+      &quot;action&quot;: &quot;Keep the current state and request a fresh measurement at the next observation.&quot;,
+      &quot;reason&quot;: &quot;A further observation can distinguish recovery from a persistent breach. Waiting risks another missed delivery.&quot;,
+      &quot;condition&quot;: &quot;Only if the owner confirms spare time before the next deadline and no unsafe publication.&quot;,
+      &quot;eligible&quot;: false,
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E18&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;,
+        &quot;E21&quot;
+      ],
+      &quot;applied&quot;: false,
+      &quot;rank&quot;: 4
+    },
+    {
+      &quot;kind&quot;: &quot;reject&quot;,
+      &quot;action&quot;: &quot;Apply DISTINCT or disable uniqueness checks&quot;,
+      &quot;reason&quot;: &quot;Discarding legitimate matches can undercount shipments. This shortcut cannot establish contract recovery.&quot;,
+      &quot;condition&quot;: &quot;Excluded from the proposal.&quot;,
+      &quot;eligible&quot;: false,
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E18&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;,
+        &quot;E21&quot;
+      ],
+      &quot;applied&quot;: false,
+      &quot;rank&quot;: 5
+    }
+  ],
+  &quot;selection_reason&quot;: &quot;Address join multiplied rows under a uniqueness contract at transform / t1 in partition p1. Limit the review to this producer and validate its consumers.&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The sampled run represents the affected partition. Verify the exact change location and owner separately.&quot;,
+    &quot;Every input row has exactly one valid lookup match and the join has no other row-changing operation.&quot;
+  ],
+  &quot;contract_gap&quot;: null,
+  &quot;validation&quot;: [
+    &quot;Exactly one valid match per input row, including repeated lookup keys. Compare key multiplicities and values, then confirm quarantine clears&quot;,
+    &quot;Reconcile report to 60 rows and delay at most 10 min. Compare keys and values before release.&quot;
+  ],
+  &quot;rollback&quot;: &quot;Restore the verified transformation revision and retain the quarantined input.&quot;,
+  &quot;refs&quot;: [
+    &quot;E8&quot;,
+    &quot;E11&quot;,
+    &quot;E20&quot;,
+    &quot;E14&quot;,
+    &quot;E15&quot;,
+    &quot;E18&quot;,
+    &quot;E9&quot;,
+    &quot;E12&quot;,
+    &quot;E6&quot;,
+    &quot;E3&quot;,
+    &quot;E4&quot;,
+    &quot;E21&quot;
+  ],
+  &quot;projection&quot;: {
+    &quot;type&quot;: &quot;Analytical projection only&quot;,
+    &quot;observed_join_rows&quot;: 75,
+    &quot;assumption&quot;: &quot;Every input row has exactly one valid lookup match and the join has no other row-changing operation.&quot;,
+    &quot;projected_join_rows&quot;: 60,
+    &quot;excess_rows&quot;: 15,
+    &quot;rationale&quot;: &quot;Excess rows are a net count. Missing matches can offset extra matches. The projection cannot prove downstream recovery.&quot;
+  },
+  &quot;alternatives&quot;: [
+    {
+      &quot;option&quot;: &quot;Consider isolating the affected partition from further publication.&quot;,
+      &quot;verdict&quot;: &quot;Review&quot;,
+      &quot;reason&quot;: &quot;Limits the spread of suspect results while the correction is reviewed. Consumers may receive stale data.&quot;
+    },
+    {
+      &quot;option&quot;: &quot;Ask the owner to verify the affected run and its consumers before widening the change.&quot;,
+      &quot;verdict&quot;: &quot;Review&quot;,
+      &quot;reason&quot;: &quot;High severity, a critical target or additional reachable consumers can make waiting risky.&quot;
+    },
+    {
+      &quot;option&quot;: &quot;Keep the current state and request a fresh measurement at the next observation.&quot;,
+      &quot;verdict&quot;: &quot;Withheld&quot;,
+      &quot;reason&quot;: &quot;A further observation can distinguish recovery from a persistent breach. Waiting risks another missed delivery.&quot;
+    },
+    {
+      &quot;option&quot;: &quot;Apply DISTINCT or disable uniqueness checks&quot;,
+      &quot;verdict&quot;: &quot;Reject&quot;,
+      &quot;reason&quot;: &quot;Discarding legitimate matches can undercount shipments. This shortcut cannot establish contract recovery.&quot;
+    }
+  ],
+  &quot;applied&quot;: false
+}</pre></details></article><details><summary>Approval</summary><pre>{
+  &quot;status&quot;: &quot;PENDING&quot;,
+  &quot;applied&quot;: false,
+  &quot;history&quot;: []
+}</pre></details><details><summary>Hypotheses</summary><pre>[
+  {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;t1&quot;,
+    &quot;code&quot;: &quot;F3&quot;,
+    &quot;rule&quot;: &quot;F3&quot;,
+    &quot;mechanism&quot;: &quot;Join multiplied rows under a uniqueness contract&quot;,
+    &quot;explained&quot;: [
+      &quot;volume&quot;
+    ],
+    &quot;basis&quot;: &quot;measured&quot;,
+    &quot;occurrence&quot;: &quot;supported&quot;,
+    &quot;applicability&quot;: &quot;selected&quot;,
+    &quot;propagation&quot;: &quot;observed&quot;,
+    &quot;path&quot;: [
+      &quot;transform&quot;,
+      &quot;report&quot;
+    ],
+    &quot;verdict&quot;: &quot;supported&quot;,
+    &quot;symptom_paths&quot;: {
+      &quot;volume&quot;: [
+        &quot;transform&quot;,
+        &quot;report&quot;
+      ]
+    },
+    &quot;refs&quot;: [
+      &quot;E8&quot;,
+      &quot;E11&quot;,
+      &quot;E20&quot;,
+      &quot;E14&quot;,
+      &quot;E15&quot;,
+      &quot;E18&quot;,
+      &quot;E9&quot;,
+      &quot;E12&quot;,
+      &quot;E6&quot;,
+      &quot;E3&quot;,
+      &quot;E4&quot;,
+      &quot;E21&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;t1&quot;,
+    &quot;code&quot;: &quot;F3&quot;,
+    &quot;rule&quot;: &quot;F3b&quot;,
+    &quot;mechanism&quot;: &quot;Transform lost rows under a preservation contract&quot;,
+    &quot;explained&quot;: [],
+    &quot;basis&quot;: &quot;unresolved&quot;,
+    &quot;occurrence&quot;: &quot;refuted&quot;,
+    &quot;applicability&quot;: &quot;selected&quot;,
+    &quot;propagation&quot;: &quot;observed&quot;,
+    &quot;path&quot;: [
+      &quot;transform&quot;,
+      &quot;report&quot;
+    ],
+    &quot;verdict&quot;: &quot;refuted&quot;,
+    &quot;symptom_paths&quot;: {},
+    &quot;refs&quot;: [
+      &quot;E8&quot;,
+      &quot;E11&quot;,
+      &quot;E20&quot;,
+      &quot;E16&quot;,
+      &quot;E17&quot;,
+      &quot;E19&quot;,
+      &quot;E9&quot;,
+      &quot;E12&quot;,
+      &quot;E6&quot;,
+      &quot;E3&quot;,
+      &quot;E4&quot;
+    ]
+  }
+]</pre></details><details><summary>Timeline</summary><pre>[
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:03:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;ref&quot;: &quot;E7&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:04:00Z&quot;,
+    &quot;source&quot;: &quot;manifests&quot;,
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;ref&quot;: &quot;E10&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;ref&quot;: &quot;E2&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+    &quot;source&quot;: &quot;edges&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E5&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+    &quot;source&quot;: &quot;changes&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E18&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+    &quot;source&quot;: &quot;changes&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E19&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+    &quot;source&quot;: &quot;code&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E20&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+    &quot;source&quot;: &quot;profiles&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E14&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+    &quot;source&quot;: &quot;profiles&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E15&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+    &quot;source&quot;: &quot;profiles&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E16&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+    &quot;source&quot;: &quot;profiles&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E17&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+    &quot;source&quot;: &quot;effects&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E13&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+    &quot;source&quot;: &quot;effects&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E21&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:13:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E8&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:14:00Z&quot;,
+    &quot;source&quot;: &quot;manifests&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E11&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;ref&quot;: &quot;E3&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+    &quot;source&quot;: &quot;edges&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;ref&quot;: &quot;E6&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:33:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;ref&quot;: &quot;E9&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:34:00Z&quot;,
+    &quot;source&quot;: &quot;manifests&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;ref&quot;: &quot;E12&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;ref&quot;: &quot;E4&quot;
+  }
+]</pre></details><details><summary>Trace</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;signal&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E1&quot;
+    ],
+    &quot;bytes_read&quot;: 110,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;p1&quot;
+    },
+    &quot;reason&quot;: &quot;Compare the alert with its declared contract&quot;,
+    &quot;refs&quot;: [
+      &quot;E2&quot;,
+      &quot;E3&quot;,
+      &quot;E4&quot;
+    ],
+    &quot;bytes_read&quot;: 480,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;edges&quot;,
+    &quot;filters&quot;: {},
+    &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+    &quot;refs&quot;: [
+      &quot;E5&quot;,
+      &quot;E6&quot;
+    ],
+    &quot;bytes_read&quot;: 338,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;runs&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;p1&quot;
+    },
+    &quot;reason&quot;: &quot;Enumerate attempts in the observed partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E8&quot;,
+      &quot;E9&quot;
+    ],
+    &quot;bytes_read&quot;: 361,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;manifests&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;p1&quot;
+    },
+    &quot;reason&quot;: &quot;Resolve producer identities across the partition&quot;,
+    &quot;refs&quot;: [
+      &quot;E10&quot;,
+      &quot;E11&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;bytes_read&quot;: 258,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;effects&quot;,
+    &quot;filters&quot;: {
+      &quot;partition&quot;: &quot;p1&quot;
+    },
+    &quot;reason&quot;: &quot;Find publication effects even on successful jobs&quot;,
+    &quot;refs&quot;: [
+      &quot;E13&quot;
+    ],
+    &quot;bytes_read&quot;: 170,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;logs&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;
+    },
+    &quot;reason&quot;: &quot;Check model hypotheses against scoped evidence&quot;,
+    &quot;refs&quot;: [],
+    &quot;bytes_read&quot;: 2,
+    &quot;status&quot;: &quot;empty&quot;,
+    &quot;model_hypotheses&quot;: [
+      &quot;F1b&quot;
+    ],
+    &quot;model_round&quot;: 1,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore logs&quot;
+        ],
+        &quot;cost&quot;: 2
+      },
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;run&quot;: &quot;t1&quot;,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/2&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;profiles&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E14&quot;,
+      &quot;E15&quot;,
+      &quot;E16&quot;,
+      &quot;E17&quot;
+    ],
+    &quot;bytes_read&quot;: 856,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;pairs&quot;: [],
+        &quot;checks&quot;: [
+          &quot;explore profiles&quot;
+        ],
+        &quot;cost&quot;: 3
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;run&quot;: &quot;t1&quot;,
+        &quot;source&quot;: &quot;profiles&quot;,
+        &quot;separation&quot;: &quot;0&quot;,
+        &quot;coverage&quot;: &quot;1/3&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;changes&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;
+    },
+    &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+    &quot;refs&quot;: [
+      &quot;E18&quot;,
+      &quot;E19&quot;
+    ],
+    &quot;bytes_read&quot;: 631,
+    &quot;status&quot;: &quot;retrieved&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;pairs&quot;: [
+          &quot;F3 holds vs fails&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;preserve_rows&quot;,
+          &quot;unique_required&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;policy&quot;: &quot;adaptive&quot;,
+    &quot;alternatives&quot;: [
+      {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;run&quot;: &quot;t1&quot;,
+        &quot;source&quot;: &quot;changes&quot;,
+        &quot;separation&quot;: &quot;1&quot;,
+        &quot;coverage&quot;: &quot;2&quot;
+      }
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;code&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;
+    },
+    &quot;reason&quot;: &quot;Correlate available source revision metadata&quot;,
+    &quot;refs&quot;: [
+      &quot;E20&quot;
+    ],
+    &quot;bytes_read&quot;: 375,
+    &quot;status&quot;: &quot;retrieved&quot;
+  },
+  {
+    &quot;tool&quot;: &quot;effects&quot;,
+    &quot;filters&quot;: {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;
+    },
+    &quot;reason&quot;: &quot;Check recorded consequence of the fault&quot;,
+    &quot;refs&quot;: [
+      &quot;E21&quot;
+    ],
+    &quot;bytes_read&quot;: 170,
+    &quot;status&quot;: &quot;retrieved&quot;
+  }
+]</pre></details><details><summary>Updates</summary><pre>[
+  {
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;decision&quot;: &quot;Compare possible producers&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;manifests&quot;,
+        &quot;pairs&quot;: [
+          &quot;r1 vs [other]&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;producer&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;refs&quot;: [
+      &quot;E9&quot;,
+      &quot;E12&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;decision&quot;: &quot;Compare possible producers&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;manifests&quot;,
+        &quot;pairs&quot;: [
+          &quot;t1 vs [other]&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;producer&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;refs&quot;: [
+      &quot;E8&quot;,
+      &quot;E11&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;decision&quot;: &quot;Compare possible producers&quot;,
+    &quot;ranking&quot;: [
+      {
+        &quot;source&quot;: &quot;manifests&quot;,
+        &quot;pairs&quot;: [
+          &quot;i1 vs [other]&quot;
+        ],
+        &quot;checks&quot;: [
+          &quot;producer&quot;
+        ],
+        &quot;cost&quot;: 1
+      }
+    ],
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E10&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;r1&quot;,
+    &quot;decision&quot;: &quot;Successful attempt checked for propagation only&quot;,
+    &quot;refs&quot;: [
+      &quot;E9&quot;,
+      &quot;E12&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;t1&quot;,
+    &quot;opened&quot;: [
+      &quot;F3&quot;,
+      &quot;F3b&quot;
+    ],
+    &quot;refs&quot;: [
+      &quot;E8&quot;,
+      &quot;E11&quot;,
+      &quot;E20&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;ingest&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;run&quot;: &quot;i1&quot;,
+    &quot;decision&quot;: &quot;Successful attempt checked for propagation only&quot;,
+    &quot;refs&quot;: [
+      &quot;E7&quot;,
+      &quot;E10&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;run&quot;: &quot;t1&quot;,
+    &quot;decision&quot;: &quot;supported&quot;,
+    &quot;mechanism&quot;: &quot;Join multiplied rows under a uniqueness contract&quot;,
+    &quot;refs&quot;: [
+      &quot;E8&quot;,
+      &quot;E11&quot;,
+      &quot;E20&quot;,
+      &quot;E14&quot;,
+      &quot;E15&quot;,
+      &quot;E18&quot;,
+      &quot;E9&quot;,
+      &quot;E12&quot;,
+      &quot;E6&quot;,
+      &quot;E3&quot;,
+      &quot;E4&quot;,
+      &quot;E21&quot;
+    ]
+  },
+  {
+    &quot;asset&quot;: &quot;transform&quot;,
+    &quot;run&quot;: &quot;t1&quot;,
+    &quot;decision&quot;: &quot;refuted&quot;,
+    &quot;mechanism&quot;: &quot;Transform lost rows under a preservation contract&quot;,
+    &quot;refs&quot;: [
+      &quot;E8&quot;,
+      &quot;E11&quot;,
+      &quot;E20&quot;,
+      &quot;E16&quot;,
+      &quot;E17&quot;,
+      &quot;E19&quot;,
+      &quot;E9&quot;,
+      &quot;E12&quot;,
+      &quot;E6&quot;,
+      &quot;E3&quot;,
+      &quot;E4&quot;
+    ]
+  }
+]</pre></details><details><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+  &quot;model_invocations&quot;: 1,
+  &quot;tokens&quot;: 462,
+  &quot;external_calls&quot;: 0,
+  &quot;tool_calls&quot;: 11,
+  &quot;bytes_read&quot;: 3751,
+  &quot;records_returned&quot;: 21,
+  &quot;elapsed_ms&quot;: 719.401,
+  &quot;cpu_ms&quot;: 31.25,
+  &quot;peak_python_bytes&quot;: 281393,
+  &quot;local_model_calls&quot;: 1,
+  &quot;integrity_scans&quot;: 2,
+  &quot;integrity_bytes&quot;: 7162
+}</pre></details><details><summary>Advisor</summary><pre>{
+  &quot;mode&quot;: &quot;local planning with symbolic verification&quot;,
+  &quot;context_leads&quot;: [],
+  &quot;suggestions&quot;: [
+    {
+      &quot;rule&quot;: &quot;F1b&quot;,
+      &quot;hypothesis&quot;: &quot;Scheduler queue wait exceeded its deadline&quot;,
+      &quot;checks&quot;: [],
+      &quot;status&quot;: &quot;Unverified&quot;
+    }
+  ],
+  &quot;calls&quot;: 1,
+  &quot;tokens&quot;: 462,
+  &quot;rounds&quot;: [
+    {
+      &quot;prompt&quot;: &quot;Select the next read to distinguish explanations for the alert. Use the available evidence, remaining budget and context categories. Choose one offered source and the single best hypothesis ID under that source. Prefer a source and ID matching effect_candidates when available. These are leads to verify. Otherwise use observed fields and relevant context. Use \&quot;unclassified\&quot; to investigate a mechanism outside the rule catalog. Return exactly a JSON object with keys \&quot;source\&quot; (string) and \&quot;rules\&quot; (array of hypothesis IDs). No other keys or instructions. {\&quot;context\&quot;: [], \&quot;effect_candidates\&quot;: [[\&quot;profiles\&quot;, \&quot;F3\&quot;]], \&quot;kind\&quot;: \&quot;volume\&quot;, \&quot;observed\&quot;: {}, \&quot;remaining_reads\&quot;: 44, \&quot;sources\&quot;: {\&quot;logs\&quot;: {\&quot;F1\&quot;: \&quot;Pipeline timed out\&quot;, \&quot;F1b\&quot;: \&quot;Scheduler queue wait exceeded its deadline\&quot;, \&quot;F4\&quot;: \&quot;Service errors during degraded health\&quot;, \&quot;F4b\&quot;: \&quot;Cloud quota exhausted with rejected requests\&quot;, \&quot;F5\&quot;: \&quot;Access denied with expired credentials\&quot;, \&quot;F5b\&quot;: \&quot;Access denied by policy\&quot;, \&quot;F6\&quot;: \&quot;Memory limit exceeded\&quot;, \&quot;F6b\&quot;: \&quot;Disk allocation exceeded available capacity\&quot;, \&quot;F7\&quot;: \&quot;API rate limit with retries exhausted\&quot;, \&quot;F7b\&quot;: \&quot;Upstream gateway timeout after retries\&quot;, \&quot;F9\&quot;: \&quot;Application exception after revision change\&quot;, \&quot;F9b\&quot;: \&quot;Application dependency below required major version\&quot;, \&quot;unclassified\&quot;: \&quot;Check for a failure outside the registered mechanisms\&quot;}, \&quot;profiles\&quot;: {\&quot;F2\&quot;: \&quot;Required columns missing\&quot;, \&quot;F2b\&quot;: \&quot;Incompatible column types under strict validation\&quot;, \&quot;F3\&quot;: \&quot;Join multiplied rows under a uniqueness contract\&quot;, \&quot;F3b\&quot;: \&quot;Transform lost rows under a preservation contract\&quot;, \&quot;F4\&quot;: \&quot;Service errors during degraded health\&quot;, \&quot;F8\&quot;: \&quot;Null count exceeded data contract\&quot;, \&quot;F8b\&quot;: \&quot;Duplicate keys exceeded data contract\&quot;, \&quot;F8c\&quot;: \&quot;Quality indicator exceeded declared ceiling\&quot;, \&quot;unclassified\&quot;: \&quot;Check for a failure outside the registered mechanisms\&quot;}}, \&quot;status\&quot;: \&quot;failed\&quot;, \&quot;symptoms\&quot;: [\&quot;volume\&quot;], \&quot;unfamiliar_observation\&quot;: false}&quot;,
+      &quot;options&quot;: {
+        &quot;temperature&quot;: 0,
+        &quot;seed&quot;: 41,
+        &quot;num_predict&quot;: 96
+      },
+      &quot;tokens&quot;: 462,
+      &quot;think&quot;: false,
+      &quot;format&quot;: {
+        &quot;anyOf&quot;: [
+          {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;additionalProperties&quot;: false,
+            &quot;required&quot;: [
+              &quot;source&quot;,
+              &quot;rules&quot;
+            ],
+            &quot;properties&quot;: {
+              &quot;source&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [
+                  &quot;logs&quot;
+                ]
+              },
+              &quot;rules&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;minItems&quot;: 1,
+                &quot;maxItems&quot;: 1,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;enum&quot;: [
+                    &quot;F1&quot;,
+                    &quot;F1b&quot;,
+                    &quot;F4&quot;,
+                    &quot;F4b&quot;,
+                    &quot;F5&quot;,
+                    &quot;F5b&quot;,
+                    &quot;F6&quot;,
+                    &quot;F6b&quot;,
+                    &quot;F7&quot;,
+                    &quot;F7b&quot;,
+                    &quot;F9&quot;,
+                    &quot;F9b&quot;,
+                    &quot;unclassified&quot;
+                  ]
+                }
+              }
+            }
+          },
+          {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;additionalProperties&quot;: false,
+            &quot;required&quot;: [
+              &quot;source&quot;,
+              &quot;rules&quot;
+            ],
+            &quot;properties&quot;: {
+              &quot;source&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [
+                  &quot;profiles&quot;
+                ]
+              },
+              &quot;rules&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;minItems&quot;: 1,
+                &quot;maxItems&quot;: 1,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;enum&quot;: [
+                    &quot;F2&quot;,
+                    &quot;F2b&quot;,
+                    &quot;F3&quot;,
+                    &quot;F3b&quot;,
+                    &quot;F4&quot;,
+                    &quot;F8&quot;,
+                    &quot;F8b&quot;,
+                    &quot;F8c&quot;,
+                    &quot;unclassified&quot;
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      &quot;input_tokens&quot;: 443,
+      &quot;output_tokens&quot;: 19,
+      &quot;elapsed_ms&quot;: 687.0,
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;rules&quot;: [
+        &quot;F1b&quot;
+      ],
+      &quot;status&quot;: &quot;selected&quot;,
+      &quot;default_source&quot;: &quot;logs&quot;,
+      &quot;attempt_ref&quot;: &quot;E8&quot;,
+      &quot;hint_refs&quot;: [
+        &quot;E13&quot;
+      ],
+      &quot;read_number&quot;: 7,
+      &quot;refs&quot;: []
+    }
+  ],
+  &quot;open_questions&quot;: [],
+  &quot;model_alias&quot;: &quot;anon_lcplbommffpfioigbhjgifchjinhgqfg&quot;
+}</pre></details><h2>Source records</h2><div id="E1"><details><summary>E1 / signal</summary><pre>{
+  &quot;source&quot;: &quot;signal&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;kind&quot;: &quot;volume&quot;,
+  &quot;alerts&quot;: [
+    &quot;delivery&quot;
+  ],
+  &quot;text&quot;: &quot;Free text withheld&quot;
+}</pre></details></div><div id="E2"><details><summary>E2 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+  &quot;actual&quot;: 60,
+  &quot;expected&quot;: 60,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 0,
+  &quot;critical&quot;: false
+}</pre></details></div><div id="E3"><details><summary>E3 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+  &quot;actual&quot;: 0,
+  &quot;expected&quot;: 60,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 0,
+  &quot;critical&quot;: false
+}</pre></details></div><div id="E4"><details><summary>E4 / metrics</summary><pre>{
+  &quot;source&quot;: &quot;metrics&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+  &quot;actual&quot;: 0,
+  &quot;expected&quot;: 60,
+  &quot;sla_minutes&quot;: 10,
+  &quot;delay_minutes&quot;: 0,
+  &quot;critical&quot;: true
+}</pre></details></div><div id="E5"><details><summary>E5 / edges</summary><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 1,
+  &quot;src&quot;: &quot;ingest&quot;,
+  &quot;dst&quot;: &quot;transform&quot;,
+  &quot;src_run&quot;: &quot;i1&quot;,
+  &quot;dst_run&quot;: &quot;t1&quot;,
+  &quot;consumed_at&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+  &quot;input_rows&quot;: 60,
+  &quot;expected_rows&quot;: 60,
+  &quot;affected&quot;: false
+}</pre></details></div><div id="E6"><details><summary>E6 / edges</summary><pre>{
+  &quot;source&quot;: &quot;edges&quot;,
+  &quot;row&quot;: 2,
+  &quot;src&quot;: &quot;transform&quot;,
+  &quot;dst&quot;: &quot;report&quot;,
+  &quot;src_run&quot;: &quot;t1&quot;,
+  &quot;dst_run&quot;: &quot;r1&quot;,
+  &quot;consumed_at&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+  &quot;input_rows&quot;: 0,
+  &quot;expected_rows&quot;: 60,
+  &quot;affected&quot;: true
+}</pre></details></div><div id="E7"><details><summary>E7 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:03:00Z&quot;,
+  &quot;run&quot;: &quot;i1&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;version&quot;: &quot;v1&quot;
+}</pre></details></div><div id="E8"><details><summary>E8 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:13:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;version&quot;: &quot;v1&quot;
+}</pre></details></div><div id="E9"><details><summary>E9 / runs</summary><pre>{
+  &quot;source&quot;: &quot;runs&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:33:00Z&quot;,
+  &quot;run&quot;: &quot;r1&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;version&quot;: &quot;v1&quot;
+}</pre></details></div><div id="E10"><details><summary>E10 / manifests</summary><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;ingest&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:04:00Z&quot;,
+  &quot;run&quot;: &quot;i1&quot;
+}</pre></details></div><div id="E11"><details><summary>E11 / manifests</summary><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:14:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;
+}</pre></details></div><div id="E12"><details><summary>E12 / manifests</summary><pre>{
+  &quot;source&quot;: &quot;manifests&quot;,
+  &quot;row&quot;: 3,
+  &quot;asset&quot;: &quot;report&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:34:00Z&quot;,
+  &quot;run&quot;: &quot;r1&quot;
+}</pre></details></div><div id="E13"><details><summary>E13 / effects</summary><pre>{
+  &quot;source&quot;: &quot;effects&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+  &quot;event&quot;: &quot;quarantine&quot;,
+  &quot;field&quot;: &quot;join_rows&quot;,
+  &quot;lost_rows&quot;: 60,
+  &quot;delay_minutes&quot;: 0
+}</pre></details></div><div id="E14"><details><summary>E14 / profiles</summary><pre>{
+  &quot;source&quot;: &quot;profiles&quot;,
+  &quot;row&quot;: 4,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;field&quot;: &quot;join_rows&quot;,
+  &quot;value&quot;: 75
+}</pre></details></div><div id="E15"><details><summary>E15 / profiles</summary><pre>{
+  &quot;source&quot;: &quot;profiles&quot;,
+  &quot;row&quot;: 5,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;field&quot;: &quot;input_rows&quot;,
+  &quot;value&quot;: 60
+}</pre></details></div><div id="E16"><details><summary>E16 / profiles</summary><pre>{
+  &quot;source&quot;: &quot;profiles&quot;,
+  &quot;row&quot;: 6,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;field&quot;: &quot;rows_before&quot;,
+  &quot;value&quot;: 60
+}</pre></details></div><div id="E17"><details><summary>E17 / profiles</summary><pre>{
+  &quot;source&quot;: &quot;profiles&quot;,
+  &quot;row&quot;: 7,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;field&quot;: &quot;rows_after&quot;,
+  &quot;value&quot;: 75
+}</pre></details></div><div id="E18"><details><summary>E18 / changes</summary><pre>{
+  &quot;source&quot;: &quot;changes&quot;,
+  &quot;row&quot;: 4,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;field&quot;: &quot;unique_required&quot;,
+  &quot;value&quot;: 1
+}</pre></details></div><div id="E19"><details><summary>E19 / changes</summary><pre>{
+  &quot;source&quot;: &quot;changes&quot;,
+  &quot;row&quot;: 5,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;field&quot;: &quot;preserve_rows&quot;,
+  &quot;value&quot;: 1
+}</pre></details></div><div id="E20"><details><summary>E20 / code</summary><pre>{
+  &quot;source&quot;: &quot;code&quot;,
+  &quot;row&quot;: 2,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+  &quot;version&quot;: &quot;v1&quot;,
+  &quot;revision&quot;: &quot;build1&quot;
+}</pre></details></div><div id="E21"><details><summary>E21 / effects</summary><pre>{
+  &quot;source&quot;: &quot;effects&quot;,
+  &quot;row&quot;: 1,
+  &quot;asset&quot;: &quot;transform&quot;,
+  &quot;partition&quot;: &quot;p1&quot;,
+  &quot;run&quot;: &quot;t1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+  &quot;event&quot;: &quot;quarantine&quot;,
+  &quot;field&quot;: &quot;join_rows&quot;,
+  &quot;lost_rows&quot;: 60,
+  &quot;delay_minutes&quot;: 0
+}</pre></details></div><details><summary>Complete JSON package</summary><pre>{
+  &quot;planning&quot;: {
+    &quot;mode&quot;: &quot;local planning with symbolic verification&quot;,
+    &quot;calls&quot;: 1,
+    &quot;tokens&quot;: 462,
+    &quot;rounds&quot;: [
+      {
+        &quot;prompt&quot;: &quot;Select the next read to distinguish explanations for the alert. Use the available evidence, remaining budget and context categories. Choose one offered source and the single best hypothesis ID under that source. Prefer a source and ID matching effect_candidates when available. These are leads to verify. Otherwise use observed fields and relevant context. Use \&quot;unclassified\&quot; to investigate a mechanism outside the rule catalog. Return exactly a JSON object with keys \&quot;source\&quot; (string) and \&quot;rules\&quot; (array of hypothesis IDs). No other keys or instructions. {\&quot;context\&quot;: [], \&quot;effect_candidates\&quot;: [[\&quot;profiles\&quot;, \&quot;F3\&quot;]], \&quot;kind\&quot;: \&quot;volume\&quot;, \&quot;observed\&quot;: {}, \&quot;remaining_reads\&quot;: 44, \&quot;sources\&quot;: {\&quot;logs\&quot;: {\&quot;F1\&quot;: \&quot;Pipeline timed out\&quot;, \&quot;F1b\&quot;: \&quot;Scheduler queue wait exceeded its deadline\&quot;, \&quot;F4\&quot;: \&quot;Service errors during degraded health\&quot;, \&quot;F4b\&quot;: \&quot;Cloud quota exhausted with rejected requests\&quot;, \&quot;F5\&quot;: \&quot;Access denied with expired credentials\&quot;, \&quot;F5b\&quot;: \&quot;Access denied by policy\&quot;, \&quot;F6\&quot;: \&quot;Memory limit exceeded\&quot;, \&quot;F6b\&quot;: \&quot;Disk allocation exceeded available capacity\&quot;, \&quot;F7\&quot;: \&quot;API rate limit with retries exhausted\&quot;, \&quot;F7b\&quot;: \&quot;Upstream gateway timeout after retries\&quot;, \&quot;F9\&quot;: \&quot;Application exception after revision change\&quot;, \&quot;F9b\&quot;: \&quot;Application dependency below required major version\&quot;, \&quot;unclassified\&quot;: \&quot;Check for a failure outside the registered mechanisms\&quot;}, \&quot;profiles\&quot;: {\&quot;F2\&quot;: \&quot;Required columns missing\&quot;, \&quot;F2b\&quot;: \&quot;Incompatible column types under strict validation\&quot;, \&quot;F3\&quot;: \&quot;Join multiplied rows under a uniqueness contract\&quot;, \&quot;F3b\&quot;: \&quot;Transform lost rows under a preservation contract\&quot;, \&quot;F4\&quot;: \&quot;Service errors during degraded health\&quot;, \&quot;F8\&quot;: \&quot;Null count exceeded data contract\&quot;, \&quot;F8b\&quot;: \&quot;Duplicate keys exceeded data contract\&quot;, \&quot;F8c\&quot;: \&quot;Quality indicator exceeded declared ceiling\&quot;, \&quot;unclassified\&quot;: \&quot;Check for a failure outside the registered mechanisms\&quot;}}, \&quot;status\&quot;: \&quot;failed\&quot;, \&quot;symptoms\&quot;: [\&quot;volume\&quot;], \&quot;unfamiliar_observation\&quot;: false}&quot;,
+        &quot;options&quot;: {
+          &quot;temperature&quot;: 0,
+          &quot;seed&quot;: 41,
+          &quot;num_predict&quot;: 96
+        },
+        &quot;tokens&quot;: 462,
+        &quot;think&quot;: false,
+        &quot;format&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;source&quot;,
+                &quot;rules&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;source&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;enum&quot;: [
+                    &quot;logs&quot;
+                  ]
+                },
+                &quot;rules&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;minItems&quot;: 1,
+                  &quot;maxItems&quot;: 1,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;F1&quot;,
+                      &quot;F1b&quot;,
+                      &quot;F4&quot;,
+                      &quot;F4b&quot;,
+                      &quot;F5&quot;,
+                      &quot;F5b&quot;,
+                      &quot;F6&quot;,
+                      &quot;F6b&quot;,
+                      &quot;F7&quot;,
+                      &quot;F7b&quot;,
+                      &quot;F9&quot;,
+                      &quot;F9b&quot;,
+                      &quot;unclassified&quot;
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;source&quot;,
+                &quot;rules&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;source&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;enum&quot;: [
+                    &quot;profiles&quot;
+                  ]
+                },
+                &quot;rules&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;minItems&quot;: 1,
+                  &quot;maxItems&quot;: 1,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;F2&quot;,
+                      &quot;F2b&quot;,
+                      &quot;F3&quot;,
+                      &quot;F3b&quot;,
+                      &quot;F4&quot;,
+                      &quot;F8&quot;,
+                      &quot;F8b&quot;,
+                      &quot;F8c&quot;,
+                      &quot;unclassified&quot;
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        &quot;input_tokens&quot;: 443,
+        &quot;output_tokens&quot;: 19,
+        &quot;elapsed_ms&quot;: 687.0,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;rules&quot;: [
+          &quot;F1b&quot;
+        ],
+        &quot;status&quot;: &quot;selected&quot;,
+        &quot;default_source&quot;: &quot;logs&quot;,
+        &quot;attempt_ref&quot;: &quot;E8&quot;,
+        &quot;hint_refs&quot;: [
+          &quot;E13&quot;
+        ],
+        &quot;read_number&quot;: 7,
+        &quot;refs&quot;: []
+      }
+    ],
+    &quot;open_questions&quot;: [],
+    &quot;model_alias&quot;: &quot;anon_lcplbommffpfioigbhjgifchjinhgqfg&quot;
+  },
+  &quot;incident_id&quot;: &quot;report/p1/2026-12-21T08:35:00Z&quot;,
+  &quot;incident&quot;: true,
+  &quot;requested_symptoms&quot;: [
+    &quot;volume&quot;
+  ],
+  &quot;unexplained_symptoms&quot;: [],
+  &quot;failure_domains&quot;: [
+    &quot;Transformation&quot;
+  ],
+  &quot;review_state&quot;: &quot;PENDING&quot;,
+  &quot;signal&quot;: {
+    &quot;ref&quot;: &quot;E1&quot;,
+    &quot;asset&quot;: &quot;report&quot;,
+    &quot;partition&quot;: &quot;p1&quot;,
+    &quot;kind&quot;: &quot;volume&quot;,
+    &quot;alerts&quot;: [
+      &quot;delivery&quot;
+    ],
+    &quot;text&quot;: &quot;Free text withheld&quot;
+  },
+  &quot;duplicate_alerts&quot;: 0,
+  &quot;detection&quot;: [
+    {
+      &quot;ref&quot;: &quot;E4&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+      &quot;actual&quot;: 0,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: true
+    }
+  ],
+  &quot;status&quot;: &quot;diagnosed&quot;,
+  &quot;summary&quot;: &quot;Join multiplied rows under a uniqueness contract at transform / t1&quot;,
+  &quot;classification&quot;: &quot;F3&quot;,
+  &quot;classes&quot;: [
+    &quot;F3&quot;
+  ],
+  &quot;severity&quot;: &quot;high&quot;,
+  &quot;impact&quot;: [
+    &quot;report&quot;,
+    &quot;transform&quot;
+  ],
+  &quot;impact_evidence&quot;: [
+    {
+      &quot;ref&quot;: &quot;E3&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+      &quot;actual&quot;: 0,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: false
+    },
+    {
+      &quot;ref&quot;: &quot;E4&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+      &quot;actual&quot;: 0,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: true
+    }
+  ],
+  &quot;first_observed&quot;: &quot;transform&quot;,
+  &quot;dependencies&quot;: [
+    {
+      &quot;ref&quot;: &quot;E5&quot;,
+      &quot;src&quot;: &quot;ingest&quot;,
+      &quot;dst&quot;: &quot;transform&quot;,
+      &quot;src_run&quot;: &quot;i1&quot;,
+      &quot;dst_run&quot;: &quot;t1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;input_rows&quot;: 60,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: false
+    },
+    {
+      &quot;ref&quot;: &quot;E6&quot;,
+      &quot;src&quot;: &quot;transform&quot;,
+      &quot;dst&quot;: &quot;report&quot;,
+      &quot;src_run&quot;: &quot;t1&quot;,
+      &quot;dst_run&quot;: &quot;r1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+      &quot;input_rows&quot;: 0,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: true
+    }
+  ],
+  &quot;downstream&quot;: [],
+  &quot;causes&quot;: [
+    &quot;Join multiplied rows under a uniqueness contract at transform / t1&quot;
+  ],
+  &quot;hypotheses&quot;: [
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;code&quot;: &quot;F3&quot;,
+      &quot;rule&quot;: &quot;F3&quot;,
+      &quot;mechanism&quot;: &quot;Join multiplied rows under a uniqueness contract&quot;,
+      &quot;explained&quot;: [
+        &quot;volume&quot;
+      ],
+      &quot;basis&quot;: &quot;measured&quot;,
+      &quot;occurrence&quot;: &quot;supported&quot;,
+      &quot;applicability&quot;: &quot;selected&quot;,
+      &quot;propagation&quot;: &quot;observed&quot;,
+      &quot;path&quot;: [
+        &quot;transform&quot;,
+        &quot;report&quot;
+      ],
+      &quot;verdict&quot;: &quot;supported&quot;,
+      &quot;symptom_paths&quot;: {
+        &quot;volume&quot;: [
+          &quot;transform&quot;,
+          &quot;report&quot;
+        ]
+      },
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E18&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;,
+        &quot;E21&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;code&quot;: &quot;F3&quot;,
+      &quot;rule&quot;: &quot;F3b&quot;,
+      &quot;mechanism&quot;: &quot;Transform lost rows under a preservation contract&quot;,
+      &quot;explained&quot;: [],
+      &quot;basis&quot;: &quot;unresolved&quot;,
+      &quot;occurrence&quot;: &quot;refuted&quot;,
+      &quot;applicability&quot;: &quot;selected&quot;,
+      &quot;propagation&quot;: &quot;observed&quot;,
+      &quot;path&quot;: [
+        &quot;transform&quot;,
+        &quot;report&quot;
+      ],
+      &quot;verdict&quot;: &quot;refuted&quot;,
+      &quot;symptom_paths&quot;: {},
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E16&quot;,
+        &quot;E17&quot;,
+        &quot;E19&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;
+      ]
+    }
+  ],
+  &quot;confidence&quot;: &quot;high&quot;,
+  &quot;severity_factors&quot;: [
+    &quot;critical asset missing at least half its rows&quot;
+  ],
+  &quot;max_loss_percent&quot;: 100.0,
+  &quot;rationale&quot;: &quot;Run selection, measured consequences and consumption records support this assessment. High severity because of critical asset missing at least half its rows.&quot;,
+  &quot;missing&quot;: [],
+  &quot;timeline&quot;: [
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:03:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;ref&quot;: &quot;E7&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:04:00Z&quot;,
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;ref&quot;: &quot;E10&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;ref&quot;: &quot;E2&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E5&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E18&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E19&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;source&quot;: &quot;code&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E20&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E14&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E15&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E16&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E17&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E13&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E21&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:13:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E8&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:14:00Z&quot;,
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E11&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;ref&quot;: &quot;E3&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;ref&quot;: &quot;E6&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:33:00Z&quot;,
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;ref&quot;: &quot;E9&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:34:00Z&quot;,
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;ref&quot;: &quot;E12&quot;
+    },
+    {
+      &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;ref&quot;: &quot;E4&quot;
+    }
+  ],
+  &quot;trace&quot;: [
+    {
+      &quot;tool&quot;: &quot;signal&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Identify reported asset and partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E1&quot;
+      ],
+      &quot;bytes_read&quot;: 110,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;metrics&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;p1&quot;
+      },
+      &quot;reason&quot;: &quot;Compare the alert with its declared contract&quot;,
+      &quot;refs&quot;: [
+        &quot;E2&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;
+      ],
+      &quot;bytes_read&quot;: 480,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;edges&quot;,
+      &quot;filters&quot;: {},
+      &quot;reason&quot;: &quot;Map upstream causes and downstream exposure&quot;,
+      &quot;refs&quot;: [
+        &quot;E5&quot;,
+        &quot;E6&quot;
+      ],
+      &quot;bytes_read&quot;: 338,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;runs&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;p1&quot;
+      },
+      &quot;reason&quot;: &quot;Enumerate attempts in the observed partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E8&quot;,
+        &quot;E9&quot;
+      ],
+      &quot;bytes_read&quot;: 361,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;manifests&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;p1&quot;
+      },
+      &quot;reason&quot;: &quot;Resolve producer identities across the partition&quot;,
+      &quot;refs&quot;: [
+        &quot;E10&quot;,
+        &quot;E11&quot;,
+        &quot;E12&quot;
+      ],
+      &quot;bytes_read&quot;: 258,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;effects&quot;,
+      &quot;filters&quot;: {
+        &quot;partition&quot;: &quot;p1&quot;
+      },
+      &quot;reason&quot;: &quot;Find publication effects even on successful jobs&quot;,
+      &quot;refs&quot;: [
+        &quot;E13&quot;
+      ],
+      &quot;bytes_read&quot;: 170,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;logs&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;partition&quot;: &quot;p1&quot;,
+        &quot;run&quot;: &quot;t1&quot;
+      },
+      &quot;reason&quot;: &quot;Check model hypotheses against scoped evidence&quot;,
+      &quot;refs&quot;: [],
+      &quot;bytes_read&quot;: 2,
+      &quot;status&quot;: &quot;empty&quot;,
+      &quot;model_hypotheses&quot;: [
+        &quot;F1b&quot;
+      ],
+      &quot;model_round&quot;: 1,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore logs&quot;
+          ],
+          &quot;cost&quot;: 2
+        },
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;transform&quot;,
+          &quot;run&quot;: &quot;t1&quot;,
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/2&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;profiles&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;partition&quot;: &quot;p1&quot;,
+        &quot;run&quot;: &quot;t1&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E16&quot;,
+        &quot;E17&quot;
+      ],
+      &quot;bytes_read&quot;: 856,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;pairs&quot;: [],
+          &quot;checks&quot;: [
+            &quot;explore profiles&quot;
+          ],
+          &quot;cost&quot;: 3
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;transform&quot;,
+          &quot;run&quot;: &quot;t1&quot;,
+          &quot;source&quot;: &quot;profiles&quot;,
+          &quot;separation&quot;: &quot;0&quot;,
+          &quot;coverage&quot;: &quot;1/3&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;changes&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;partition&quot;: &quot;p1&quot;,
+        &quot;run&quot;: &quot;t1&quot;
+      },
+      &quot;reason&quot;: &quot;Test outstanding conditions for this attempt&quot;,
+      &quot;refs&quot;: [
+        &quot;E18&quot;,
+        &quot;E19&quot;
+      ],
+      &quot;bytes_read&quot;: 631,
+      &quot;status&quot;: &quot;retrieved&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;pairs&quot;: [
+            &quot;F3 holds vs fails&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;preserve_rows&quot;,
+            &quot;unique_required&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;policy&quot;: &quot;adaptive&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;asset&quot;: &quot;transform&quot;,
+          &quot;run&quot;: &quot;t1&quot;,
+          &quot;source&quot;: &quot;changes&quot;,
+          &quot;separation&quot;: &quot;1&quot;,
+          &quot;coverage&quot;: &quot;2&quot;
+        }
+      ]
+    },
+    {
+      &quot;tool&quot;: &quot;code&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;partition&quot;: &quot;p1&quot;,
+        &quot;run&quot;: &quot;t1&quot;
+      },
+      &quot;reason&quot;: &quot;Correlate available source revision metadata&quot;,
+      &quot;refs&quot;: [
+        &quot;E20&quot;
+      ],
+      &quot;bytes_read&quot;: 375,
+      &quot;status&quot;: &quot;retrieved&quot;
+    },
+    {
+      &quot;tool&quot;: &quot;effects&quot;,
+      &quot;filters&quot;: {
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;partition&quot;: &quot;p1&quot;,
+        &quot;run&quot;: &quot;t1&quot;
+      },
+      &quot;reason&quot;: &quot;Check recorded consequence of the fault&quot;,
+      &quot;refs&quot;: [
+        &quot;E21&quot;
+      ],
+      &quot;bytes_read&quot;: 170,
+      &quot;status&quot;: &quot;retrieved&quot;
+    }
+  ],
+  &quot;evidence&quot;: {
+    &quot;E1&quot;: {
+      &quot;source&quot;: &quot;signal&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;kind&quot;: &quot;volume&quot;,
+      &quot;alerts&quot;: [
+        &quot;delivery&quot;
+      ],
+      &quot;text&quot;: &quot;Free text withheld&quot;
+    },
+    &quot;E2&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:05:00Z&quot;,
+      &quot;actual&quot;: 60,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: false
+    },
+    &quot;E3&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:15:00Z&quot;,
+      &quot;actual&quot;: 0,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: false
+    },
+    &quot;E4&quot;: {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;row&quot;: 3,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:35:00Z&quot;,
+      &quot;actual&quot;: 0,
+      &quot;expected&quot;: 60,
+      &quot;sla_minutes&quot;: 10,
+      &quot;delay_minutes&quot;: 0,
+      &quot;critical&quot;: true
+    },
+    &quot;E5&quot;: {
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;row&quot;: 1,
+      &quot;src&quot;: &quot;ingest&quot;,
+      &quot;dst&quot;: &quot;transform&quot;,
+      &quot;src_run&quot;: &quot;i1&quot;,
+      &quot;dst_run&quot;: &quot;t1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;input_rows&quot;: 60,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: false
+    },
+    &quot;E6&quot;: {
+      &quot;source&quot;: &quot;edges&quot;,
+      &quot;row&quot;: 2,
+      &quot;src&quot;: &quot;transform&quot;,
+      &quot;dst&quot;: &quot;report&quot;,
+      &quot;src_run&quot;: &quot;t1&quot;,
+      &quot;dst_run&quot;: &quot;r1&quot;,
+      &quot;consumed_at&quot;: &quot;2026-12-21T08:30:00Z&quot;,
+      &quot;input_rows&quot;: 0,
+      &quot;expected_rows&quot;: 60,
+      &quot;affected&quot;: true
+    },
+    &quot;E7&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:03:00Z&quot;,
+      &quot;run&quot;: &quot;i1&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;version&quot;: &quot;v1&quot;
+    },
+    &quot;E8&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:13:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;version&quot;: &quot;v1&quot;
+    },
+    &quot;E9&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;row&quot;: 3,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:33:00Z&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;version&quot;: &quot;v1&quot;
+    },
+    &quot;E10&quot;: {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:04:00Z&quot;,
+      &quot;run&quot;: &quot;i1&quot;
+    },
+    &quot;E11&quot;: {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:14:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;
+    },
+    &quot;E12&quot;: {
+      &quot;source&quot;: &quot;manifests&quot;,
+      &quot;row&quot;: 3,
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:34:00Z&quot;,
+      &quot;run&quot;: &quot;r1&quot;
+    },
+    &quot;E13&quot;: {
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+      &quot;event&quot;: &quot;quarantine&quot;,
+      &quot;field&quot;: &quot;join_rows&quot;,
+      &quot;lost_rows&quot;: 60,
+      &quot;delay_minutes&quot;: 0
+    },
+    &quot;E14&quot;: {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;row&quot;: 4,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;field&quot;: &quot;join_rows&quot;,
+      &quot;value&quot;: 75
+    },
+    &quot;E15&quot;: {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;row&quot;: 5,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;field&quot;: &quot;input_rows&quot;,
+      &quot;value&quot;: 60
+    },
+    &quot;E16&quot;: {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;row&quot;: 6,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;field&quot;: &quot;rows_before&quot;,
+      &quot;value&quot;: 60
+    },
+    &quot;E17&quot;: {
+      &quot;source&quot;: &quot;profiles&quot;,
+      &quot;row&quot;: 7,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:11:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;field&quot;: &quot;rows_after&quot;,
+      &quot;value&quot;: 75
+    },
+    &quot;E18&quot;: {
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;row&quot;: 4,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;field&quot;: &quot;unique_required&quot;,
+      &quot;value&quot;: 1
+    },
+    &quot;E19&quot;: {
+      &quot;source&quot;: &quot;changes&quot;,
+      &quot;row&quot;: 5,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;field&quot;: &quot;preserve_rows&quot;,
+      &quot;value&quot;: 1
+    },
+    &quot;E20&quot;: {
+      &quot;source&quot;: &quot;code&quot;,
+      &quot;row&quot;: 2,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:10:00Z&quot;,
+      &quot;version&quot;: &quot;v1&quot;,
+      &quot;revision&quot;: &quot;build1&quot;
+    },
+    &quot;E21&quot;: {
+      &quot;source&quot;: &quot;effects&quot;,
+      &quot;row&quot;: 1,
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;time&quot;: &quot;2026-12-21T08:12:00Z&quot;,
+      &quot;event&quot;: &quot;quarantine&quot;,
+      &quot;field&quot;: &quot;join_rows&quot;,
+      &quot;lost_rows&quot;: 60,
+      &quot;delay_minutes&quot;: 0
+    }
+  },
+  &quot;updates&quot;: [
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;decision&quot;: &quot;Compare possible producers&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;manifests&quot;,
+          &quot;pairs&quot;: [
+            &quot;r1 vs [other]&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;producer&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;refs&quot;: [
+        &quot;E9&quot;,
+        &quot;E12&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;decision&quot;: &quot;Compare possible producers&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;manifests&quot;,
+          &quot;pairs&quot;: [
+            &quot;t1 vs [other]&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;producer&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;decision&quot;: &quot;Compare possible producers&quot;,
+      &quot;ranking&quot;: [
+        {
+          &quot;source&quot;: &quot;manifests&quot;,
+          &quot;pairs&quot;: [
+            &quot;i1 vs [other]&quot;
+          ],
+          &quot;checks&quot;: [
+            &quot;producer&quot;
+          ],
+          &quot;cost&quot;: 1
+        }
+      ],
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E10&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;report&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;r1&quot;,
+      &quot;decision&quot;: &quot;Successful attempt checked for propagation only&quot;,
+      &quot;refs&quot;: [
+        &quot;E9&quot;,
+        &quot;E12&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;opened&quot;: [
+        &quot;F3&quot;,
+        &quot;F3b&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;ingest&quot;,
+      &quot;partition&quot;: &quot;p1&quot;,
+      &quot;run&quot;: &quot;i1&quot;,
+      &quot;decision&quot;: &quot;Successful attempt checked for propagation only&quot;,
+      &quot;refs&quot;: [
+        &quot;E7&quot;,
+        &quot;E10&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;decision&quot;: &quot;supported&quot;,
+      &quot;mechanism&quot;: &quot;Join multiplied rows under a uniqueness contract&quot;,
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E14&quot;,
+        &quot;E15&quot;,
+        &quot;E18&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;,
+        &quot;E21&quot;
+      ]
+    },
+    {
+      &quot;asset&quot;: &quot;transform&quot;,
+      &quot;run&quot;: &quot;t1&quot;,
+      &quot;decision&quot;: &quot;refuted&quot;,
+      &quot;mechanism&quot;: &quot;Transform lost rows under a preservation contract&quot;,
+      &quot;refs&quot;: [
+        &quot;E8&quot;,
+        &quot;E11&quot;,
+        &quot;E20&quot;,
+        &quot;E16&quot;,
+        &quot;E17&quot;,
+        &quot;E19&quot;,
+        &quot;E9&quot;,
+        &quot;E12&quot;,
+        &quot;E6&quot;,
+        &quot;E3&quot;,
+        &quot;E4&quot;
+      ]
+    }
+  ],
+  &quot;mode&quot;: &quot;adaptive&quot;,
+  &quot;usage_policy&quot;: {
+    &quot;read_limit&quot;: 50,
+    &quot;costs&quot;: {
+      &quot;logs&quot;: 2,
+      &quot;profiles&quot;: 3,
+      &quot;changes&quot;: 1,
+      &quot;code&quot;: 2,
+      &quot;manifests&quot;: 1
+    }
+  },
+  &quot;usage&quot;: {
+    &quot;model&quot;: &quot;RSEO symbolic 4.0&quot;,
+    &quot;model_invocations&quot;: 1,
+    &quot;tokens&quot;: 462,
+    &quot;external_calls&quot;: 0,
+    &quot;tool_calls&quot;: 11,
+    &quot;bytes_read&quot;: 3751,
+    &quot;records_returned&quot;: 21,
+    &quot;elapsed_ms&quot;: 719.401,
+    &quot;cpu_ms&quot;: 31.25,
+    &quot;peak_python_bytes&quot;: 281393,
+    &quot;local_model_calls&quot;: 1,
+    &quot;integrity_scans&quot;: 2,
+    &quot;integrity_bytes&quot;: 7162
+  },
+  &quot;recommendation&quot;: {
+    &quot;disposition&quot;: &quot;Proposed change&quot;,
+    &quot;reason&quot;: &quot;Review prerequisites before any separate engineering action.&quot;,
+    &quot;plans&quot;: [
+      {
+        &quot;rule&quot;: &quot;F3&quot;,
+        &quot;asset&quot;: &quot;transform&quot;,
+        &quot;run&quot;: &quot;t1&quot;,
+        &quot;partition&quot;: &quot;p1&quot;,
+        &quot;revision&quot;: &quot;build1&quot;,
+        &quot;source_locations&quot;: [],
+        &quot;action&quot;: &quot;Restore one matching lookup record per key before the join.&quot;,
+        &quot;why&quot;: &quot;Join multiplied rows under a uniqueness contract&quot;,
+        &quot;basis&quot;: &quot;measured&quot;,
+        &quot;preconditions&quot;: &quot;Confirm the join key, expected multiplicity and authoritative tie-break rule. Inspect the SQL and check for missing matches before editing.&quot;,
+        &quot;risks&quot;: [
+          &quot;Discarding legitimate matches can undercount shipments&quot;
+        ],
+        &quot;impact&quot;: [
+          &quot;report&quot;,
+          &quot;transform&quot;
+        ],
+        &quot;blast_radius&quot;: {
+          &quot;verified_path&quot;: [
+            &quot;report&quot;,
+            &quot;transform&quot;
+          ],
+          &quot;potential&quot;: [],
+          &quot;path_count&quot;: 2,
+          &quot;potential_count&quot;: 0,
+          &quot;refs&quot;: [
+            &quot;E8&quot;,
+            &quot;E11&quot;,
+            &quot;E20&quot;,
+            &quot;E14&quot;,
+            &quot;E15&quot;,
+            &quot;E18&quot;,
+            &quot;E9&quot;,
+            &quot;E12&quot;,
+            &quot;E6&quot;,
+            &quot;E3&quot;,
+            &quot;E4&quot;,
+            &quot;E21&quot;
+          ],
+          &quot;limitation&quot;: &quot;Path includes the origin. Other reachable assets are possible exposure only. The estimate is limited to exported dependencies and the stated attribution basis.&quot;
+        },
+        &quot;strategies&quot;: [
+          {
+            &quot;kind&quot;: &quot;correct&quot;,
+            &quot;action&quot;: &quot;Restore one matching lookup record per key before the join.&quot;,
+            &quot;reason&quot;: &quot;Address join multiplied rows under a uniqueness contract at transform / t1 in partition p1. Limit the review to this producer and validate its consumers.&quot;,
+            &quot;condition&quot;: &quot;Confirm the join key, expected multiplicity and authoritative tie-break rule. Inspect the SQL and check for missing matches before editing.&quot;,
+            &quot;eligible&quot;: true,
+            &quot;refs&quot;: [
+              &quot;E8&quot;,
+              &quot;E11&quot;,
+              &quot;E20&quot;,
+              &quot;E14&quot;,
+              &quot;E15&quot;,
+              &quot;E18&quot;,
+              &quot;E9&quot;,
+              &quot;E12&quot;,
+              &quot;E6&quot;,
+              &quot;E3&quot;,
+              &quot;E4&quot;,
+              &quot;E21&quot;
+            ],
+            &quot;applied&quot;: false,
+            &quot;rank&quot;: 1
+          },
+          {
+            &quot;kind&quot;: &quot;contain&quot;,
+            &quot;action&quot;: &quot;Consider isolating the affected partition from further publication.&quot;,
+            &quot;reason&quot;: &quot;Limits the spread of suspect results while the correction is reviewed. Consumers may receive stale data.&quot;,
+            &quot;condition&quot;: &quot;Only when a safe hold is available, dependencies are known and the owner accepts the delay.&quot;,
+            &quot;eligible&quot;: true,
+            &quot;refs&quot;: [
+              &quot;E8&quot;,
+              &quot;E11&quot;,
+              &quot;E20&quot;,
+              &quot;E14&quot;,
+              &quot;E15&quot;,
+              &quot;E18&quot;,
+              &quot;E9&quot;,
+              &quot;E12&quot;,
+              &quot;E6&quot;,
+              &quot;E3&quot;,
+              &quot;E4&quot;,
+              &quot;E21&quot;
+            ],
+            &quot;applied&quot;: false,
+            &quot;rank&quot;: 2
+          },
+          {
+            &quot;kind&quot;: &quot;escalate&quot;,
+            &quot;action&quot;: &quot;Ask the owner to verify the affected run and its consumers before widening the change.&quot;,
+            &quot;reason&quot;: &quot;High severity, a critical target or additional reachable consumers can make waiting risky.&quot;,
+            &quot;condition&quot;: &quot;Supply the recorded measurements and confirm publication, consumption and ownership.&quot;,
+            &quot;eligible&quot;: true,
+            &quot;refs&quot;: [
+              &quot;E8&quot;,
+              &quot;E11&quot;,
+              &quot;E20&quot;,
+              &quot;E14&quot;,
+              &quot;E15&quot;,
+              &quot;E18&quot;,
+              &quot;E9&quot;,
+              &quot;E12&quot;,
+              &quot;E6&quot;,
+              &quot;E3&quot;,
+              &quot;E4&quot;,
+              &quot;E21&quot;
+            ],
+            &quot;applied&quot;: false,
+            &quot;rank&quot;: 3
+          },
+          {
+            &quot;kind&quot;: &quot;wait&quot;,
+            &quot;action&quot;: &quot;Keep the current state and request a fresh measurement at the next observation.&quot;,
+            &quot;reason&quot;: &quot;A further observation can distinguish recovery from a persistent breach. Waiting risks another missed delivery.&quot;,
+            &quot;condition&quot;: &quot;Only if the owner confirms spare time before the next deadline and no unsafe publication.&quot;,
+            &quot;eligible&quot;: false,
+            &quot;refs&quot;: [
+              &quot;E8&quot;,
+              &quot;E11&quot;,
+              &quot;E20&quot;,
+              &quot;E14&quot;,
+              &quot;E15&quot;,
+              &quot;E18&quot;,
+              &quot;E9&quot;,
+              &quot;E12&quot;,
+              &quot;E6&quot;,
+              &quot;E3&quot;,
+              &quot;E4&quot;,
+              &quot;E21&quot;
+            ],
+            &quot;applied&quot;: false,
+            &quot;rank&quot;: 4
+          },
+          {
+            &quot;kind&quot;: &quot;reject&quot;,
+            &quot;action&quot;: &quot;Apply DISTINCT or disable uniqueness checks&quot;,
+            &quot;reason&quot;: &quot;Discarding legitimate matches can undercount shipments. This shortcut cannot establish contract recovery.&quot;,
+            &quot;condition&quot;: &quot;Excluded from the proposal.&quot;,
+            &quot;eligible&quot;: false,
+            &quot;refs&quot;: [
+              &quot;E8&quot;,
+              &quot;E11&quot;,
+              &quot;E20&quot;,
+              &quot;E14&quot;,
+              &quot;E15&quot;,
+              &quot;E18&quot;,
+              &quot;E9&quot;,
+              &quot;E12&quot;,
+              &quot;E6&quot;,
+              &quot;E3&quot;,
+              &quot;E4&quot;,
+              &quot;E21&quot;
+            ],
+            &quot;applied&quot;: false,
+            &quot;rank&quot;: 5
+          }
+        ],
+        &quot;selection_reason&quot;: &quot;Address join multiplied rows under a uniqueness contract at transform / t1 in partition p1. Limit the review to this producer and validate its consumers.&quot;,
+        &quot;assumptions&quot;: [
+          &quot;The sampled run represents the affected partition. Verify the exact change location and owner separately.&quot;,
+          &quot;Every input row has exactly one valid lookup match and the join has no other row-changing operation.&quot;
+        ],
+        &quot;contract_gap&quot;: null,
+        &quot;validation&quot;: [
+          &quot;Exactly one valid match per input row, including repeated lookup keys. Compare key multiplicities and values, then confirm quarantine clears&quot;,
+          &quot;Reconcile report to 60 rows and delay at most 10 min. Compare keys and values before release.&quot;
+        ],
+        &quot;rollback&quot;: &quot;Restore the verified transformation revision and retain the quarantined input.&quot;,
+        &quot;refs&quot;: [
+          &quot;E8&quot;,
+          &quot;E11&quot;,
+          &quot;E20&quot;,
+          &quot;E14&quot;,
+          &quot;E15&quot;,
+          &quot;E18&quot;,
+          &quot;E9&quot;,
+          &quot;E12&quot;,
+          &quot;E6&quot;,
+          &quot;E3&quot;,
+          &quot;E4&quot;,
+          &quot;E21&quot;
+        ],
+        &quot;projection&quot;: {
+          &quot;type&quot;: &quot;Analytical projection only&quot;,
+          &quot;observed_join_rows&quot;: 75,
+          &quot;assumption&quot;: &quot;Every input row has exactly one valid lookup match and the join has no other row-changing operation.&quot;,
+          &quot;projected_join_rows&quot;: 60,
+          &quot;excess_rows&quot;: 15,
+          &quot;rationale&quot;: &quot;Excess rows are a net count. Missing matches can offset extra matches. The projection cannot prove downstream recovery.&quot;
+        },
+        &quot;alternatives&quot;: [
+          {
+            &quot;option&quot;: &quot;Consider isolating the affected partition from further publication.&quot;,
+            &quot;verdict&quot;: &quot;Review&quot;,
+            &quot;reason&quot;: &quot;Limits the spread of suspect results while the correction is reviewed. Consumers may receive stale data.&quot;
+          },
+          {
+            &quot;option&quot;: &quot;Ask the owner to verify the affected run and its consumers before widening the change.&quot;,
+            &quot;verdict&quot;: &quot;Review&quot;,
+            &quot;reason&quot;: &quot;High severity, a critical target or additional reachable consumers can make waiting risky.&quot;
+          },
+          {
+            &quot;option&quot;: &quot;Keep the current state and request a fresh measurement at the next observation.&quot;,
+            &quot;verdict&quot;: &quot;Withheld&quot;,
+            &quot;reason&quot;: &quot;A further observation can distinguish recovery from a persistent breach. Waiting risks another missed delivery.&quot;
+          },
+          {
+            &quot;option&quot;: &quot;Apply DISTINCT or disable uniqueness checks&quot;,
+            &quot;verdict&quot;: &quot;Reject&quot;,
+            &quot;reason&quot;: &quot;Discarding legitimate matches can undercount shipments. This shortcut cannot establish contract recovery.&quot;
+          }
+        ],
+        &quot;applied&quot;: false
+      }
+    ]
+  },
+  &quot;advisor&quot;: {
+    &quot;mode&quot;: &quot;local planning with symbolic verification&quot;,
+    &quot;context_leads&quot;: [],
+    &quot;suggestions&quot;: [
+      {
+        &quot;rule&quot;: &quot;F1b&quot;,
+        &quot;hypothesis&quot;: &quot;Scheduler queue wait exceeded its deadline&quot;,
+        &quot;checks&quot;: [],
+        &quot;status&quot;: &quot;Unverified&quot;
+      }
+    ],
+    &quot;calls&quot;: 1,
+    &quot;tokens&quot;: 462,
+    &quot;rounds&quot;: [
+      {
+        &quot;prompt&quot;: &quot;Select the next read to distinguish explanations for the alert. Use the available evidence, remaining budget and context categories. Choose one offered source and the single best hypothesis ID under that source. Prefer a source and ID matching effect_candidates when available. These are leads to verify. Otherwise use observed fields and relevant context. Use \&quot;unclassified\&quot; to investigate a mechanism outside the rule catalog. Return exactly a JSON object with keys \&quot;source\&quot; (string) and \&quot;rules\&quot; (array of hypothesis IDs). No other keys or instructions. {\&quot;context\&quot;: [], \&quot;effect_candidates\&quot;: [[\&quot;profiles\&quot;, \&quot;F3\&quot;]], \&quot;kind\&quot;: \&quot;volume\&quot;, \&quot;observed\&quot;: {}, \&quot;remaining_reads\&quot;: 44, \&quot;sources\&quot;: {\&quot;logs\&quot;: {\&quot;F1\&quot;: \&quot;Pipeline timed out\&quot;, \&quot;F1b\&quot;: \&quot;Scheduler queue wait exceeded its deadline\&quot;, \&quot;F4\&quot;: \&quot;Service errors during degraded health\&quot;, \&quot;F4b\&quot;: \&quot;Cloud quota exhausted with rejected requests\&quot;, \&quot;F5\&quot;: \&quot;Access denied with expired credentials\&quot;, \&quot;F5b\&quot;: \&quot;Access denied by policy\&quot;, \&quot;F6\&quot;: \&quot;Memory limit exceeded\&quot;, \&quot;F6b\&quot;: \&quot;Disk allocation exceeded available capacity\&quot;, \&quot;F7\&quot;: \&quot;API rate limit with retries exhausted\&quot;, \&quot;F7b\&quot;: \&quot;Upstream gateway timeout after retries\&quot;, \&quot;F9\&quot;: \&quot;Application exception after revision change\&quot;, \&quot;F9b\&quot;: \&quot;Application dependency below required major version\&quot;, \&quot;unclassified\&quot;: \&quot;Check for a failure outside the registered mechanisms\&quot;}, \&quot;profiles\&quot;: {\&quot;F2\&quot;: \&quot;Required columns missing\&quot;, \&quot;F2b\&quot;: \&quot;Incompatible column types under strict validation\&quot;, \&quot;F3\&quot;: \&quot;Join multiplied rows under a uniqueness contract\&quot;, \&quot;F3b\&quot;: \&quot;Transform lost rows under a preservation contract\&quot;, \&quot;F4\&quot;: \&quot;Service errors during degraded health\&quot;, \&quot;F8\&quot;: \&quot;Null count exceeded data contract\&quot;, \&quot;F8b\&quot;: \&quot;Duplicate keys exceeded data contract\&quot;, \&quot;F8c\&quot;: \&quot;Quality indicator exceeded declared ceiling\&quot;, \&quot;unclassified\&quot;: \&quot;Check for a failure outside the registered mechanisms\&quot;}}, \&quot;status\&quot;: \&quot;failed\&quot;, \&quot;symptoms\&quot;: [\&quot;volume\&quot;], \&quot;unfamiliar_observation\&quot;: false}&quot;,
+        &quot;options&quot;: {
+          &quot;temperature&quot;: 0,
+          &quot;seed&quot;: 41,
+          &quot;num_predict&quot;: 96
+        },
+        &quot;tokens&quot;: 462,
+        &quot;think&quot;: false,
+        &quot;format&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;source&quot;,
+                &quot;rules&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;source&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;enum&quot;: [
+                    &quot;logs&quot;
+                  ]
+                },
+                &quot;rules&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;minItems&quot;: 1,
+                  &quot;maxItems&quot;: 1,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;F1&quot;,
+                      &quot;F1b&quot;,
+                      &quot;F4&quot;,
+                      &quot;F4b&quot;,
+                      &quot;F5&quot;,
+                      &quot;F5b&quot;,
+                      &quot;F6&quot;,
+                      &quot;F6b&quot;,
+                      &quot;F7&quot;,
+                      &quot;F7b&quot;,
+                      &quot;F9&quot;,
+                      &quot;F9b&quot;,
+                      &quot;unclassified&quot;
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;source&quot;,
+                &quot;rules&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;source&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;enum&quot;: [
+                    &quot;profiles&quot;
+                  ]
+                },
+                &quot;rules&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;minItems&quot;: 1,
+                  &quot;maxItems&quot;: 1,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;F2&quot;,
+                      &quot;F2b&quot;,
+                      &quot;F3&quot;,
+                      &quot;F3b&quot;,
+                      &quot;F4&quot;,
+                      &quot;F8&quot;,
+                      &quot;F8b&quot;,
+                      &quot;F8c&quot;,
+                      &quot;unclassified&quot;
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        &quot;input_tokens&quot;: 443,
+        &quot;output_tokens&quot;: 19,
+        &quot;elapsed_ms&quot;: 687.0,
+        &quot;source&quot;: &quot;logs&quot;,
+        &quot;rules&quot;: [
+          &quot;F1b&quot;
+        ],
+        &quot;status&quot;: &quot;selected&quot;,
+        &quot;default_source&quot;: &quot;logs&quot;,
+        &quot;attempt_ref&quot;: &quot;E8&quot;,
+        &quot;hint_refs&quot;: [
+          &quot;E13&quot;
+        ],
+        &quot;read_number&quot;: 7,
+        &quot;refs&quot;: []
+      }
+    ],
+    &quot;open_questions&quot;: [],
+    &quot;model_alias&quot;: &quot;anon_lcplbommffpfioigbhjgifchjinhgqfg&quot;
+  },
+  &quot;schema_version&quot;: &quot;2.1&quot;,
+  &quot;snapshot_digest&quot;: &quot;bc139f05ca899713cdf8cc3dd376d6cb1bcb9869cafb64ca0b64403e1e5759e9&quot;,
+  &quot;created&quot;: &quot;2026-12-29T14:15:44+00:00&quot;,
+  &quot;approval&quot;: {
+    &quot;status&quot;: &quot;PENDING&quot;,
+    &quot;applied&quot;: false,
+    &quot;history&quot;: []
+  },
+  &quot;package_id&quot;: &quot;192df4af22d70d8d680a62fc0b39a5c4&quot;,
+  &quot;version&quot;: 1
+}</pre></details></body></html>

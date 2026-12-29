@@ -72,7 +72,10 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', help='Optional installed local Ollama tag')
     parser.add_argument('--budget', type=int, default=50)
+    parser.add_argument('--model-calls', type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
+    import advisor
+    advisor.MAX_CALLS = args.model_calls
     cases = [(k, scenario(k, 32, False), k) for k in DOMAINS] + list(additional())
     modes = [('fixed',None),('adaptive',None)]
     if args.model:
@@ -81,5 +84,5 @@ if __name__=='__main__':
         with tempfile.TemporaryDirectory() as tmp:
             write_snapshot(Path(tmp), normalize(data))
             for mode, model in modes:
-                print(json.dumps(dict(case=name, expected=expected, budget=args.budget,
+                print(json.dumps(dict(case=name, expected=expected, budget=args.budget, cap=args.model_calls if model else 0,
                                       **run(tmp, mode, model, args.budget, expected))),flush=True)

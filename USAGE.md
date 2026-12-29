@@ -27,3 +27,17 @@ Qwen3-0.6B Q4_K_M (Qwen and Unsloth, Apache-2.0) via tripilot-model-qwen 0.1.0-a
 ## 29 December 2026 | GPU planning trial
 
 The separate [Windows GPU evaluation](GPU_REVIEW.md) used 84 local Ollama calls, 29,366 reported tokens and 1,209 scoped evidence reads across 150 synthetic runs. No external service calls. These counts exclude exploratory trials, the separate fallback check and UI tests. The 63-case release totals above are unchanged.
+
+## Windows rehearsal candidate | 29 December 2026
+
+The new 63-report symbolic rebuild used 640 reads, 126 integrity scans (275,102 bytes), zero model calls and zero tokens. This replaces the older byte count for this build only. See approvals/usage.json in the ZIP.
+
+Separate evaluation runs on the same local Qwen3 4B installation and settings documented in GPU_REVIEW.md, with the call cap varied as recorded below. No cloud inference or external API calls.
+
+| Scope | Investigations | Scoped reads | Local calls | Reported tokens |
+| --- | ---: | ---: | ---: | ---: |
+| 13 probes at caps 0, 1 and 2 | 39 | 276 | 21 | 8,078 |
+| 25 comparisons, fixed, adaptive and one-call | 75 | 669 | 21 | 9,572 |
+| Standalone synthetic fanout example | 1 | 11 | 1 | 462 |
+
+See verification/rehearsal_caps.jsonl, verification/one_call.jsonl and verification/qwen_example. Repeated tests, browser rehearsals and developer sessions are outside these counts. Record the actual exported usage for every live case. Ollama 0.40.26 serves qwen3:4b Q4_K_M locally. The prompt, allowed menu and options are in the example trace. Model weights are not distributed.

@@ -135,3 +135,11 @@ Level 2.1 was published at 83c92d7. The [follow-up audit](../../AUDIT.md) record
 ## 29 December 2026 | GPU planning trial
 
 Target laptop regression and Chrome rehearsal completed. See [GPU review](../../GPU_REVIEW.md). T11/T12 remain under review pending team rehearsal, eligibility and the venue contract.
+
+## 29 December | Rehearsal candidate
+
+T11/T12 remain under review. See [results](../../TRIAL.md) and [speaker guide](../../REHEARSAL.md). Await permitted-period confirmation, team review, independent unseen inputs, in-person rehearsal and the official adapter contract.
+
+## 29 December | Plain-language review screens
+
+T11/T12 remain under review. Diagnosis and supporting records use descriptive labels. The UI separates the proposal, risks, validation, alternatives, AI checks and reviewer decision. Original identifiers and full receipts remain in JSON and trace downloads. See the updated [walkthrough](../../REHEARSAL.md) and browser checks in qa_studio.cjs.

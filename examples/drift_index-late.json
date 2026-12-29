@@ -1,0 +1,85 @@
+{
+  "signal": {
+    "asset": "sortation-west",
+    "partition": "p72",
+    "kind": "drift_index",
+    "metric_id": "drift_index"
+  },
+  "metrics": [
+    {
+      "asset": "sortation-west",
+      "partition": "p72",
+      "metric_id": "drift_index",
+      "unit": "score",
+      "observed": 0.91,
+      "time": "2026-12-28T08:43:55Z",
+      "critical": false,
+      "comparison": "max",
+      "limit": 0.24
+    }
+  ],
+  "edges": [],
+  "runs": [
+    {
+      "asset": "sortation-west",
+      "partition": "p72",
+      "run": "task12",
+      "time": "2026-12-28T08:43:40Z",
+      "version": "v9",
+      "status": "ok"
+    }
+  ],
+  "manifests": [
+    {
+      "asset": "sortation-west",
+      "partition": "p72",
+      "run": "task12",
+      "time": "2026-12-28T08:43:42Z"
+    }
+  ],
+  "changes": [
+    {
+      "asset": "sortation-west",
+      "partition": "p72",
+      "run": "task12",
+      "time": "2026-12-28T08:43:31Z",
+      "field": "quality_limit",
+      "value": 0.24
+    }
+  ],
+  "effects": [
+    {
+      "asset": "sortation-west",
+      "partition": "p72",
+      "run": "task12",
+      "time": "2026-12-28T08:43:33Z",
+      "event": "metric",
+      "field": "quality_value",
+      "metric_id": "drift_index",
+      "unit": "score",
+      "observed": 0.91
+    }
+  ],
+  "logs": [
+    {
+      "asset": "sortation-west",
+      "partition": "p72",
+      "run": "task11",
+      "time": "2026-12-28T08:43:10Z",
+      "field": "exceptions",
+      "value": 45
+    }
+  ],
+  "profiles": [
+    {
+      "asset": "sortation-west",
+      "partition": "p72",
+      "run": "task12",
+      "time": "2026-12-28T08:43:30Z",
+      "field": "quality_value",
+      "value": 0.91
+    }
+  ],
+  "code": [],
+  "history": []
+}
