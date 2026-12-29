@@ -123,3 +123,7 @@ Visual QA | Aligned the three homepage headings and removed duplicate step label
 ## Level 2 recheck | 28 December 2026
 
 Rechecked the approval boundary, evidence provenance and parsing. See D011 for branch publication scope. The [engineering report](../Drishti_Round2_Engineering_Report.pdf) covers the 19 policies and the [verification log](../../VERIFICATION.md) records test boundaries. Checked sample outputs live in examples/level2. Official venue integration, live presentation and submission remain external.
+
+## 29 December 2026 · Level 2.1 review
+
+T11 and T12 remain under review. See [D012](DECISION_LOG.md), [implementation](../../HARDENING.md) and [checks](../../VERIFICATION.md). Pending venue schema and rehearsal with an installed model and browser. Baseline e8dfcdb remains on GitHub until the reviewed changes are applied.

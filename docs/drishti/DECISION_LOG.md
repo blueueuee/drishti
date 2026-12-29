@@ -111,3 +111,7 @@ The user requested implementation of the full seven-mission proposal, including 
 ## D011 | Reviewed Level 2 publication, 28 December 2026
 
 The team explicitly authorized committing and pushing the verified release. Publish level2/remediation-approval from 1f604f8, preserving main and frontend/investigation-studio. Include the reviewed sample packages and engineering report. Exclude private journals, telemetry databases, uploads and credentials. Keep the running website separate.
+
+## D012 | Level 2 hardening, 28 December 2026
+
+The owner requested the five changes in the 28 December gap review. Extend the existing local design with identifier masking before persistence, typed numeric alerts, bounded model input during planning, operator-configured read-only sources and ranked proposals. Keep the symbolic verifier and the decision-only gate. Approval grants no execution authority. No remote model or production credentials are required. Use an isolated review branch, preserving the submitted baseline.

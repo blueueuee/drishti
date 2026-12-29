@@ -14,3 +14,7 @@ See ../../VERIFICATION.md, level2-strict.txt and level2-benchmark.txt. The 63 cu
 ## 28 December 2026 | Level 2 rerun
 
 99 tests passed, one Windows symlink test skipped. Chrome passed at widths 1366 and 390. At 50 reads, adaptive matched 14/14 original, 20/21 challenge, 8/8 SQLite and 20/20 evidence probes. The 63 packages contain 21 proposed plans across 20 cases, 4 no-change recommendations and 39 requests for further investigation. These are synthetic checks, with no expert grading of the plans. See VERIFICATION.md and USAGE.md in the project root.
+
+## 29 December 2026 · Local 2.1 changes
+
+See VERIFICATION.md for the rerun. test_workflow.py exercises a fresh local Git repository, SQL history, configuration, application log, synthetic monitoring export and a real HTTP decision loop. Test data and expected results stay outside the investigator.

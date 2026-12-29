@@ -10,3 +10,7 @@ See ../../ROADMAP.md for the acceptance gates. Intake and producer cover FR01-06
 ## 28 December 2026 | Release review
 
 Bound transfer and effect checks to measured paths, selected attempts, times and retrieved records. Verified trace filters and false-alarm clearance. Recheck stored input digests before approval. Withhold approval for unresolved symptoms in the server and Studio. Return a client error on malformed CSV, normalize combined filenames and restrict telemetry parsing to complete structured records. Added regression tests, full sample exports and the engineering report.
+
+## 29 December 2026 · Implementation review
+
+FR01–24 use metric_contract, sources, privacy, planner, advisor and the existing engine. FR25–41 use remediation, reviewer, Studio and routes. Added a typed developer registration API, privacy before persistence and checks on revised evidence. New journal defaults prevent access to legacy unmasked records. See HARDENING.md for supported inputs and remaining assumptions.
