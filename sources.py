@@ -6,18 +6,16 @@ repository scripts, hooks, or model instructions.
 """
 import json
 import os
-from contextlib import closing
 from pathlib import Path, PurePosixPath
 import re
-import sqlite3
 import subprocess
 import tempfile
 import time
 
 from adapters import normalize as provider, utc
 from drishti import SCHEMA, sanitize
-from intake import LIMIT, TOTAL, decode, normalize, structured
-from privacy import mask_identifier
+from intake import LIMIT, TOTAL, decode, normalize, snapshot_database, structured
+from privacy import check_aliases, mask_identifier, suspicious
 
 
 def require(condition):
@@ -36,13 +34,7 @@ def read_file(file):
 def sql_rows(path, binding):
     """Read one query's measured execution metadata from an exported history table."""
     require(path.is_file() and type(binding['query_id']) is str)
-    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=2)) as db:
-        db.execute('PRAGMA query_only=ON')
-        db.execute('PRAGMA trusted_schema=OFF')
-        if hasattr(db,'setlimit'):
-            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,LIMIT)
-        db.set_progress_handler(lambda:1,150000)
-        require(db.execute("SELECT type FROM sqlite_schema WHERE name='query_history'").fetchone()==('table',))
+    with snapshot_database(path,'query_history',LIMIT) as db:
         rows=db.execute('SELECT finished_at, status, duration_seconds FROM query_history WHERE query_id=? LIMIT 2',
                         (binding['query_id'],)).fetchall()
     require(len(rows)==1)
@@ -116,7 +108,7 @@ def inspect_git(root,binding):
     # Git timestamps do not establish deployment. The binding supplies the deployed
     # revision and deployment observation time, verified against the selected run.
     return [('code',dict(time=binding['time'],version=binding['version'],
-              revision=mask_identifier(binding['commit']),repository_id=mask_identifier(binding['repository_id']),
+              security_flag=suspicious(text),revision=mask_identifier(binding['commit']),repository_id=mask_identifier(binding['repository_id']),
               file_id=mask_identifier(file),inspection=state,structure=structure))]
 
 
@@ -155,26 +147,33 @@ class Sources:
             return {k:decode(read_file(root/(k+'.json'))) for k in SCHEMA
                     if (root/(k+'.json')).exists() or (root/(k+'.json')).is_symlink()}
         require(self.base.is_dir() and self.base.resolve(strict=True)==self.base)
+        aliases={}
+        # Keep a single identity registry across the raw base and every binding.
+        tables=normalize(tables_at(self.base),aliases=aliases)
+        flagged=False
         if self.provider:
             with tempfile.TemporaryDirectory() as temp:
                 output=Path(temp)/'converted'
                 audit=provider(self.base,output)
+                flagged=bool(audit['flagged'])
+                mappings=decode(read_file(self.base/'bindings.json'))
                 tables=tables_at(output)
                 for name,records in tables.items():
                     if name=='signal': continue
                     for index,record in enumerate(records,1):
                         link=audit['rows'][f'{name}/{index}']
                         if link['binding']:
+                            check_aliases(aliases,mappings[link['binding']-1],record)
                             record.update(origin=link['source'],binding=link['binding'],origin_row=link['row'])
-        else:
-            tables=normalize(tables_at(self.base))
         seen_queries=set()
         for number,(path,b) in enumerate(self.items,1):
             require(time.monotonic()-start<30 and self.path(b['path'])==path)
             source=b['source']
             if source in ('logs','pipeline','config'):
                 rows=[]
-                for line_no,line in enumerate(read_file(path).splitlines(),1):
+                contents=read_file(path)
+                flagged=flagged or suspicious(contents)
+                for line_no,line in enumerate(contents.splitlines(),1):
                     for table,entries in structured(line).items():
                         require((table=='changes') == (source=='config'))
                         rows.extend((table,dict(row,origin_row=line_no)) for row in entries)
@@ -197,7 +196,11 @@ class Sources:
             for name,row in rows:
                 require(len(tables.get(name,[]))<5000)
                 row.update(origin=source,binding=number)
-                tables.setdefault(name,[]).append(sanitize(name,row))
+                record=sanitize(name,row)
+                check_aliases(aliases,row,record)
+                tables.setdefault(name,[]).append(record)
+        if flagged:
+            tables['signal']['security_flag']=True
         clean=normalize(tables)
         scopes=[tuple(r[k] for k in ('asset','partition','run')) for r in clean.get('runs',[])]
         require(len(scopes)==len(set(scopes)))

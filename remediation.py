@@ -38,6 +38,11 @@ def check_paths(d,h,rows,scoped,fields):
             for ref,row in d['evidence'].items():
                 if row.get('asset')!=asset or row.get('partition')!=h['partition']:
                     continue
+                if row.get('run') == run['run'] and ref not in citations:
+                    if row['source']=='runs':
+                        raise ValueError('omitted selected attempt')
+                    if asset==h['asset'] and row['source']=='code':
+                        raise ValueError('omitted revision evidence')
                 if row['source']=='manifests' and ref not in citations:
                     raise ValueError('omitted producer selection')
                 if (row['source']=='metrics' and row['time']<=d['detection'][0]['time']
@@ -57,7 +62,15 @@ def check_paths(d,h,rows,scoped,fields):
             impact[asset]=metric
             bindings[asset]=(max(m['time'] for m in manifests),run['time'],[],run['run'])
         issues=[]
-        edges=eligible_edges([r for r in rows if r['source']=='edges'],bindings,impact,issues)
+        # A single cited edge cannot override an incompatible observation
+        # about the same transfer. Discarded consumer retries remain irrelevant.
+        hops=set(zip(path,path[1:]))
+        transfers=[r for r in d['evidence'].values()
+                   if r['source']=='edges' and (r['src'],r['dst']) in hops]
+        eligible=eligible_edges(transfers,bindings,impact,issues)
+        if issues or any(not r['affected'] for r in eligible):
+            raise ValueError('conflicting transfer evidence')
+        edges=[r for r in rows if r['source']=='edges' and r in eligible]
         steps=[]
         for a,b in zip(path,path[1:]):
             candidates=[r for r in edges if r['src']==a and r['dst']==b and r['affected'] and carries(r,symptom)]
@@ -76,7 +89,7 @@ PLAYBOOK = {
 'F1b': ('Move the blocked job to an approved capacity window.', 'Check overlap and pool quotas.', 'Other jobs may wait longer', 'Queue time within limit for a full cycle', 'Restore prior schedule and pool assignment.', 'Bypass queue controls'),
 'F2': ('Restore the required columns at the producer boundary.', 'Confirm field names and types with the contract owner.', 'Renaming may break newer consumers', 'All required fields present with valid values', 'Revert mapping and retain the last compatible snapshot.', 'Fill missing columns with arbitrary defaults'),
 'F2b': ('Align incompatible fields to the agreed schema version.', 'Inspect type pairs and lossless conversion rules.', 'Truncation or precision loss', 'Zero type errors and round-trip values match', 'Restore the previous schema mapping.', 'Disable strict validation'),
-'F3': ('Restore one matching lookup record per key before the join.', 'Confirm the business key and authoritative tie-break rule. Inspect the actual SQL before editing.', 'Discarding legitimate matches can undercount shipments', 'One result per input key, no missing keys and no quarantine', 'Restore the verified transformation revision and retain the quarantined input.', 'Apply DISTINCT or disable uniqueness checks'),
+'F3': ('Restore one matching lookup record per key before the join.', 'Confirm the join key, expected multiplicity and authoritative tie-break rule. Inspect the SQL and check for missing matches before editing.', 'Discarding legitimate matches can undercount shipments', 'Exactly one valid match per input row, including repeated lookup keys. Compare key multiplicities and values, then confirm quarantine clears', 'Restore the verified transformation revision and retain the quarantined input.', 'Apply DISTINCT or disable uniqueness checks'),
 'F3b': ('Correct the row-dropping filter or unmatched join path.', 'Identify rejected input keys and confirm the intended retention rule.', 'Invalid rows may be reintroduced', 'All required input keys survive exactly as specified', 'Restore the prior predicate and isolate the new output.', 'Pad the output with empty rows'),
 'F4': ('Defer affected requests until health recovers or use an approved healthy endpoint.', 'Verify provider status and endpoint parity.', 'Failover can cause duplicate delivery or latency', 'Healthy probes and zero service errors on the affected path', 'Return traffic to the previously verified endpoint after recovery.', 'Repeat requests without bounds'),
 'F4b': ('Smooth request bursts within the approved quota.', 'Confirm quota window and consumer priorities.', 'Backlog growth', 'No rejected requests through the next quota window', 'Restore previous pacing and preserve queued requests.', 'Raise quota without cost review'),
@@ -128,6 +141,15 @@ def check(d,h):
         or not op(value(left),value(right)) or extra and value(extra[0])!=extra[1]):
         raise ValueError('unsupported recommendation')
     fields=[f for f in (left,right,extra[0] if extra else None) if f in LOCATION and LOCATION[f]!='changes']
+    # A threshold may appear on either side of the predicate (e.g. the
+    # minimum required schema size is on the left). Re-check effective time
+    # across all retrieved records, including omitted repeats of the same value.
+    measured_at=min(r['time'] for r in retrieved if r['source']==LOCATION[fields[0]]
+                    and r.get('field')==fields[0])
+    controls={left,right,extra[0] if extra else None}
+    if any(r['time']>measured_at for r in retrieved
+           if r['source']=='changes' and r['field'] in controls):
+        raise ValueError('control postdates measurement')
     check_paths(d,h,rows,scoped,fields)
     return scoped,value(left),value(right)
 
@@ -167,7 +189,7 @@ def strategies(d,h,action,pre,risk,shortcut,radius):
     target=d['detection'][0]
     measured=h['basis']=='measured' and all(
         'src_run' in d['evidence'][ref] for ref in h['refs'] if d['evidence'][ref]['source']=='edges')
-    urgent=target['critical'] or bool(radius['potential_count'])
+    urgent=d['severity']=='high' or target['critical'] or bool(radius['potential_count'])
     scope=f"{h['asset']} / {h['run']} in partition {h['partition']}"
     def option(kind,act,reason,condition,eligible,refs):
         return dict(kind=kind,action=act,reason=reason,condition=condition,
@@ -179,7 +201,7 @@ def strategies(d,h,action,pre,risk,shortcut,radius):
         'A further observation can distinguish recovery from a persistent breach. Waiting risks another missed delivery.',
         'Only if the owner confirms spare time before the next deadline and no unsafe publication.',not urgent,h['refs'])
     escalate=option('escalate','Ask the owner to verify the affected run and its consumers before widening the change.',
-        ('A critical target or additional reachable consumers make waiting risky.' if urgent else
+        ('High severity, a critical target or additional reachable consumers can make waiting risky.' if urgent else
          'Escalate if the producer cannot be verified by the next observation.'),
         'Supply the recorded measurements and confirm publication, consumption and ownership.',True,radius['refs'])
     contain=option('contain','Consider isolating the affected partition from further publication.',
@@ -238,9 +260,9 @@ def proposal(d,h):
     prediction=None
     if rule=='F3':
         prediction=dict(type='Analytical projection only',observed_join_rows=observed,
-            assumption='All input keys are unique and each has exactly one valid lookup match.',
+            assumption='Every input row has exactly one valid lookup match and the join has no other row-changing operation.',
             projected_join_rows=limit,excess_rows=observed-limit,
-            rationale='One match per input gives one output per input. This cannot prove downstream recovery.')
+            rationale='Excess rows are a net count. Missing matches can offset extra matches. The projection cannot prove downstream recovery.')
     elif rule in ('F2','F3b','F9b'):
         prediction=dict(type='Necessary minimum only',observed=limit,minimum=observed,
                         required_increase=observed-limit,unit=RULES[rule][3],

@@ -4,16 +4,9 @@ Team JUPYTER · Shanmukh Bollam, Pratham R, Kesav Morathoti
 
 Drishti investigates a single delivery alert, checks competing explanations against retrieved evidence and hands an engineer a proposed response. It cannot execute a repair. The approval package records the decision and ends the workflow.
 
-## Reviewed build 2.1
+## Audited Level 2.1 candidate
 
-See [HARDENING.md](HARDENING.md) for new metric contracts, read-only source bindings, privacy, planner limits and verification. The PDFs, previous release notes and examples/level2 describe the original 2.0 build. Regenerate packages with python release.py. The downloaded 2.1 archive includes refreshed reports in checked-reports. The archive uses the static optical illustration if the optional mesh is absent.
-
-## Get the original Level 2 release
-
-    git clone --branch level2/remediation-approval --single-branch https://github.com/blueueuee/drishti.git
-    cd drishti
-
-Read the [four-page design](Drishti_Design.pdf) for submission or the [engineering report](docs/Drishti_Round2_Engineering_Report.pdf) for the full change review. The [demo guide](DEMO.md) distinguishes the live 92-row batch from the 60-row [bundled example](examples/level2/sqlite/fanout/review.html). Open the downloaded HTML in a browser. On Windows, Start_Live_Demo.cmd creates a new synthetic batch and opens Studio. Choose Investigate and Capture latest batch.
+See [audit results and reproduction](AUDIT.md), [input formats and planning](HARDENING.md) and [deferral review](blind_results.md). Use the bundled source or the branch containing AUDIT.md. The previously published examples/level2 directory and engineering report describe the earlier release. Regenerate with python release.py in a fresh output directory. SQLite collection requires closed standalone exports with no journal or WAL sidecars.
 
 ## Run the complete application
 

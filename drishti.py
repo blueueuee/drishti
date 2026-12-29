@@ -1,6 +1,6 @@
 """Drishti Level 2. Offline symbolic investigation over typed snapshots."""
 import argparse
-from privacy import mask_record, check_aliases
+from privacy import mask_record, check_aliases, suspicious
 from metric_contract import KINDS, DELIVERY, PAYLOAD, normalize_measure, matches, breached
 from causal import unique_keys, symptoms, eligible_edges, explain
 import json
@@ -129,6 +129,8 @@ def sanitize(source,row):
         if 'affected' in row and row['affected'] is not clean['affected']: raise ValueError('Conflicting transfer')
     if source=='effects' and clean['event'] not in ('delay','blocked','rejected','quarantine','metric'): raise ValueError('event')
     if source=='runs' and clean['status'] not in ('ok','failed'): raise ValueError('status')
+    if row.get('security_flag') is True or suspicious(row):
+        clean['security_flag']=True
     return mask_record(source,clean)
 
 class Reader:
@@ -173,7 +175,7 @@ class Reader:
             if self.cutoff and clean.get('time','')>self.cutoff:
                 self.missing.append('Excluded later '+source+' evidence')
                 continue
-            if re.search(r'ignore|instructions|override|password|secret|token|@|delete|deploy|<script',json.dumps(row),re.I):
+            if clean.get('security_flag'):
                 event['security']='Suspicious content detected. Free text discarded.'
             ref='E'+str(len(self.evidence)+1)
             self.evidence[ref]=dict(source=source,row=i,**clean)
@@ -411,6 +413,13 @@ def diagnose(r,mode,costs,model=None,notes=()):
                 else:
                     ok=op(value(left),value(right)) and (not extra or value(extra[0])==extra[1])
                     occurrence='supported' if ok else 'refuted'
+                # A control effective only after the triggering measurement
+                # cannot explain it, even when both predate the final effect.
+                if occurrence=='supported' and any(
+                        r.evidence[ref]['time'] > min(r.evidence[k]['time'] for k in ids[next(field for field in needed if LOCATION[field]!='changes')])
+                        for key in needed if LOCATION[key]=='changes' for ref in ids[key]):
+                    occurrence='unknown'
+                    missing.append(rid+' verify the control effective at measurement time')
                 applies=verified and rid in selected and revision_ok
                 witnesses={s:r[asset] for s,r in verified_routes.items() if asset in r and asset in bindings}
                 path=next(iter(witnesses.values()),fallback)

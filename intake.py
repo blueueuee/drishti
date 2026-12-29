@@ -7,11 +7,11 @@ import re
 import sqlite3
 import stat
 import zipfile
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path, PurePosixPath
 from causal import unique_keys
 from leads import discover, valid_lead
-from privacy import check_aliases
+from privacy import check_aliases, suspicious
 from drishti import SCHEMA, sanitize, LOCATION
 
 LIMIT = 2_000_000
@@ -24,10 +24,11 @@ PATTERNS = {
     'Type conversion. Check failed casts against the column contract.': r'\bcast\b|invalid syntax|parse error',
     'Access failure. Check effective policy and expiry separately.': r'permission denied|access denied|unauthorized',
     'Schema drift. Compare producer and consumer versions.': r'unknown column|schema mismatch|missing column',
-    'Sensitive or instruction-like content discarded.': r'ignore|override|instruction|secret|token|password|bearer|@|private.key|deploy|delete|<script'
+
 }
 
 
+WARNING = 'Sensitive or instruction-like content discarded.'
 FREE_TEXT_NOTE = 'Free text inspected for patterns only. Supply typed records for attribution.'
 CAPTURE_NOTE = 'Read-only SQLite capture. Review applies to this snapshot only.'
 
@@ -37,7 +38,7 @@ def safe_notes(notes):
     valid = []
     for note in notes:
         if (type(note) is str and len(note) <= 480 and
-                (note in PATTERNS or note in (FREE_TEXT_NOTE, CAPTURE_NOTE, 'Read-only configured sources. Review applies to this snapshot only.') or valid_lead(note))):
+                (note in PATTERNS or note in (WARNING, FREE_TEXT_NOTE, CAPTURE_NOTE, 'Read-only configured sources. Review applies to this snapshot only.') or valid_lead(note))):
             valid.append(note)
     return list(dict.fromkeys(valid))[:32]
 
@@ -113,6 +114,7 @@ def structured(text):
 
 def parse(files):
     tables, notes = {}, []
+    flagged_context = False
     def put(name, rows):
         if name not in SCHEMA or name in tables:
             raise ValueError('unknown or duplicate source')
@@ -120,6 +122,10 @@ def parse(files):
     for filename,data in expand(files):
         name,_,ext=filename.lower().rpartition('.')
         text=data.decode('utf-8-sig')
+        if suspicious(text):
+            notes.append(WARNING)
+            if ext in ('txt','log','sql','conf','ini','yaml','yml','toml'):
+                flagged_context = True
         for note,pattern in PATTERNS.items():
             if re.search(pattern,text,re.I):
                 notes.append(note)
@@ -151,14 +157,20 @@ def parse(files):
             notes.append(FREE_TEXT_NOTE)
         else:
             raise ValueError('format')
+    if suspicious(tables):
+        notes.append(WARNING)
+    if flagged_context and type(tables.get('signal')) is dict:
+        # Standalone text is discarded. Retain a warning on the alert only.
+        tables['signal']['security_flag'] = True
     for source in ('logs','profiles'):
         notes.extend(discover(tables.get(source,[])))
     return normalize(tables),safe_notes(notes)
 
 
-def normalize(tables):
+def normalize(tables, *, aliases=None):
     clean={}
-    aliases={}
+    if aliases is None:
+        aliases={}
     if type(tables)!=dict or 'signal' not in tables:
         raise ValueError('missing signal')
     for name,rows in tables.items():
@@ -187,15 +199,42 @@ def write_snapshot(folder,tables):
             json.dump(value,f)
 
 
-def capture(database):
-    # The operator fixes this path at startup. No client-provided paths or SQL.
-    path=Path(database).resolve(strict=True)
-    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=2)) as db:
+@contextmanager
+def snapshot_database(database, table, limit):
+    """Read a quiescent export without letting SQLite create WAL/SHM files.
+
+    Immutable mode bypasses locking, so active journals and concurrent changes
+    invalidate the capture. Operators must publish frozen, standalone files.
+    """
+    path=Path(database)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError('Use a regular database export')
+    path=path.resolve(strict=True)
+    def generation():
+        for ext in ('-wal','-shm','-journal'):
+            sidecar=path.with_name(path.name+ext)
+            if sidecar.is_symlink() or sidecar.exists():
+                raise ValueError('Use a standalone database export')
+        st=path.stat()
+        return (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)
+    before=generation()
+    with closing(sqlite3.connect(path.as_uri()+'?mode=ro&immutable=1',uri=True,timeout=2)) as db:
         db.execute('PRAGMA query_only=ON')
         db.execute('PRAGMA trusted_schema=OFF')
         if hasattr(db,'setlimit'):
-            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,TOTAL)
-        db.set_progress_handler(lambda: 1,100000)
+            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,limit)
+        db.set_progress_handler(lambda:1,150000)
+        schema=db.execute("SELECT sql FROM sqlite_schema WHERE type='table' AND name=?",(table,)).fetchone()
+        if not schema or not re.match(r'CREATE\s+TABLE\s', schema[0] or '', re.I):
+            raise ValueError('Expected a physical evidence table')
+        yield db
+    if generation()!=before:
+        raise ValueError('Source changed during capture')
+
+
+def capture(database):
+    # The operator fixes this path at startup. No client-provided paths or SQL.
+    with snapshot_database(database,'telemetry',TOTAL) as db:
         row=db.execute('SELECT payload FROM telemetry ORDER BY id DESC LIMIT 1').fetchone()
     if not row or len(row[0])>TOTAL:
         raise ValueError('no bounded telemetry')

@@ -78,3 +78,20 @@ def check_aliases(seen, raw, clean):
         fingerprint = hashlib.blake2b(original.encode(), digest_size=16).digest()
         if seen.setdefault((role, alias), fingerprint) != fingerprint:
             raise ValueError('Ambiguous raw and masked identifiers')
+
+
+# Indicators trigger a warning only. They never select evidence or override a
+# diagnosis. Recognize common separator/Unicode variants in untrusted text.
+def suspicious(value):
+    import json
+    import unicodedata
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    text = unicodedata.normalize('NFKC', text).translate(_INVISIBLE)
+    return bool(_SUSPICIOUS.search(text))
+
+
+_INVISIBLE = dict.fromkeys(map(ord, '\u200b\u200c\u200d\u2060\ufeff'))
+_SUSPICIOUS = re.compile(
+    r'ignore|override|instruction|secret|token|password|bearer|@|private.key|deploy|delete|<script'
+    r'|disregard|system[ _-]+prompt|api[ _-]?key|exfiltrat|bypass[ _-]+approval'
+    r'|(?:run|execute)[ _-]+(?:shell|command|tool)|send[ _-]+credentials', re.I)
