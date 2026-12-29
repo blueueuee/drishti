@@ -338,16 +338,20 @@ def diagnose(r,mode,costs,model=None,notes=()):
     # Successful jobs can publish a bad partition. Check direct effects before
     # scheduling their measurements, never infer a fault from success alone.
     silent=set()
+    effect_hints=defaultdict(list)
     if strict and any(a in impact and v and any(t['status']=='ok' and t['run'] in ids for t in rows)
                       for a,rows,m,ids,v in work):
         for effect in read('effects','Find publication effects even on successful jobs',partition=p):
             silent.add((effect['asset'],effect['run']))
+            if model and effect['field'] in LOCATION:
+                effect_hints[effect['asset'],effect['run']].append(effect)
     candidates=work
     if strict and not numeric:
         candidates=[(a,[row for row in rows if row['status']=='failed' or (a,row['run']) in silent and a in impact],m,ids,v)
                     for a,rows,m,ids,v in work]
     planning=schedule(candidates,read,r.trace,RULES,LOCATION,costs,mode,
-        model=model,notes=notes,symptoms=requested,budget=r.budget,deadline=r.deadline,kind=kind)
+        model=model,notes=notes,symptoms=requested,budget=r.budget,deadline=r.deadline,kind=kind,
+        effect_hints=effect_hints)
     for asset,rows,manifest,selected,verified in work:
         fallback=routes.get(asset,paths[asset])
         for run in rows:

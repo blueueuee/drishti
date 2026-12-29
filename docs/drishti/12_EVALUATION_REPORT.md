@@ -18,3 +18,7 @@ See ../../VERIFICATION.md, level2-strict.txt and level2-benchmark.txt. The 63 cu
 ## 29 December 2026 · Local 2.1 changes
 
 See VERIFICATION.md for the rerun. test_workflow.py exercises a fresh local Git repository, SQL history, configuration, application log, synthetic monitoring export and a real HTTP decision loop. Test data and expected results stay outside the investigator.
+
+## 29 December 2026 | GPU planning trial
+
+See [Windows GPU review](../../GPU_REVIEW.md). Model changed 2/42 selections per budget. No measured gain in accuracy or read count.

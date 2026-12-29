@@ -25,7 +25,9 @@ MAX_RESPONSE = 65536
 PLAN_PROMPT = (
     'Select the next read to distinguish explanations for the alert. '
     'Use the available evidence, remaining budget and context categories. '
-    'Choose one offered source and one to three hypotheses listed under that source. '
+    'Choose one offered source and the single best hypothesis ID under that source. '
+    'Prefer a source and ID matching effect_candidates when available. '
+    'These are leads to verify. Otherwise use observed fields and relevant context. '
     'Use "unclassified" to investigate a mechanism outside the rule catalog. '
     'Return exactly a JSON object with keys "source" (string) and "rules" '
     '(array of hypothesis IDs). No other keys or instructions. '
@@ -47,7 +49,19 @@ def _shutdown(sock):
         pass
 
 
-def _request(model, prompt, timeout):
+def _selection_schema(menu):
+    """Constrain generation to a single linked source and hypothesis pair."""
+    return {'anyOf': [
+        {'type': 'object', 'additionalProperties': False,
+         'required': ['source', 'rules'],
+         'properties': {
+             'source': {'type': 'string', 'enum': [source]},
+             'rules': {'type': 'array', 'minItems': 1, 'maxItems': 1,
+                       'items': {'type': 'string', 'enum': sorted(options)}}}}
+        for source, options in sorted(menu.items())]}
+
+
+def _request(model, prompt, timeout, *, menu=None):
     """Return parsed selection and a redacted receipt, never raw model output."""
     receipt = dict(prompt=prompt, options=dict(SETTINGS), tokens=None)
     start = time.monotonic()
@@ -55,6 +69,9 @@ def _request(model, prompt, timeout):
     timer = None
     try:
         body = dict(model=model, prompt=prompt, stream=False, format='json', options=SETTINGS)
+        if menu:
+            body.update(think=False, format=_selection_schema(menu))
+            receipt.update(think=False, format=body['format'])
         conn.request('POST', '/api/generate', json.dumps(body), {'Content-Type': 'application/json'})
         if conn.sock is not None:
             timer = Timer(max(0, timeout - (time.monotonic() - start)), _shutdown, args=(conn.sock,))
@@ -62,20 +79,29 @@ def _request(model, prompt, timeout):
             timer.start()
         response = conn.getresponse()
         if response.status != 200:
+            receipt['failure'] = 'local HTTP error'
             return None, receipt
         payload = response.read(MAX_RESPONSE + 1)
         if len(payload) > MAX_RESPONSE:
+            receipt['failure'] = 'response too large'
             return None, receipt
         output = json.loads(payload, object_pairs_hook=unique_keys)
         counts = [output.get('prompt_eval_count'), output.get('eval_count')]
         if all(type(n) is int and 0 <= n <= 10**8 for n in counts):
             receipt.update(input_tokens=counts[0], output_tokens=counts[1], tokens=sum(counts))
+        if output.get('done') is False or output.get('done_reason') == 'length':
+            receipt['failure'] = 'incomplete generation'
+            return None, receipt
         selection = json.loads(output['response'], object_pairs_hook=unique_keys)
         if time.monotonic() - start > timeout or type(selection) is not dict:
+            receipt['failure'] = 'deadline or invalid response'
             return None, receipt
         return selection, receipt
-    except (OSError, http.client.HTTPException, AttributeError, KeyError,
-            ValueError, TypeError, RecursionError, OverflowError):
+    except (OSError, http.client.HTTPException):
+        receipt['failure'] = 'timeout' if time.monotonic() - start >= timeout else 'connection error'
+        return None, receipt
+    except (AttributeError, KeyError, ValueError, TypeError, RecursionError, OverflowError):
+        receipt['failure'] = 'invalid response'
         return None, receipt
     finally:
         if timer is not None:
@@ -150,7 +176,7 @@ class PlanningSession:
             refs=list(result_refs), status='Unverified lead',
         ))
 
-    def select(self, row, values, ranking, rules, location, remaining, verified, unfamiliar):
+    def select(self, row, values, ranking, rules, location, remaining, verified, unfamiliar, hints=()):
         if (not self.enabled or self.result['calls'] >= MAX_CALLS or remaining < 1
                 or not verified or self.deadline - time.monotonic() < 0.1):
             return None
@@ -165,11 +191,18 @@ class PlanningSession:
                      observed={k: 'single' if len(v) == 1 else 'conflicting'
                                for k, v in values.items() if k in location},
                      unfamiliar_observation=unfamiliar, sources=menu)
+        # Only registered hypotheses go into the prompt. Numeric samples, free
+        # text, identifiers and citation IDs remain local to the verifier.
+        fields = {e['field'] for e in hints}
+        if fields:
+            state['effect_candidates'] = [
+                [source, code] for source, options in sorted(menu.items())
+                for code in sorted(options) if code in rules and rules[code][1] in fields]
         prompt = PLAN_PROMPT + json.dumps(state, sort_keys=True)
         timeout = min(8, self.deadline - time.monotonic())
         if timeout < 0.1:
             return None
-        choice, receipt = _request(self.model, prompt, timeout)
+        choice, receipt = _request(self.model, prompt, timeout, menu=menu)
         result = self.result
         result['calls'] += 1
         result['rounds'].append(receipt)
@@ -178,7 +211,9 @@ class PlanningSession:
         else:
             result['tokens'] += receipt['tokens']
         if (not choice or set(choice) != {'source', 'rules'} or type(choice['source']) is not str
-                or choice['source'] not in menu or not _valid_rules(choice['rules'], menu[choice['source']])):
+                or choice['source'] not in menu or not _valid_rules(choice['rules'], menu[choice['source']])
+                or len(choice['rules']) != 1):
+            receipt.setdefault('failure', 'invalid source or rule')
             receipt['status'] = 'unavailable or invalid selection'
             self.enabled = False
             result['mode'] = 'local planning unavailable; symbolic fallback'

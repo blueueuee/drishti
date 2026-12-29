@@ -134,7 +134,11 @@ if __name__ == '__main__':
     group.add_argument('--sources',type=Path,help='Local operator manifest for read-only collection')
     parser.add_argument('--journal',type=Path)
     parser.add_argument('--model',help='Optional installed Ollama model tag on loopback')
+    parser.add_argument('--model-calls', type=int, choices=(1, 2), default=2,
+                        help='Maximum planning calls per investigation in this process')
     args = parser.parse_args()
+    import advisor
+    advisor.MAX_CALLS = args.model_calls
     with create_server(args.port,args.snapshot,args.telemetry,args.journal,args.model,args.sources) as http:
         address = f'http://127.0.0.1:{http.server_port}/'
         print(f'Drishti   {address}   Ctrl+C to stop',flush=True)

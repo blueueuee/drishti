@@ -65,3 +65,5 @@ Official bundle and endpoint formats remain unavailable. No local model service 
 ## 29 December 2026
 
 GitHub refused tree creation (HTTP 403). A patch against e8dfcdb is supplied separately. Browser launch was unavailable in the Linux build environment. Local model quality, production data and the venue schema remain unverified.
+
+Windows Chrome and local inference have now been exercised. Unresolved items are organizer eligibility, input schema, official live evaluation and team rehearsal. The release candidate is local pending review.

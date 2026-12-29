@@ -18,11 +18,12 @@ async function run() {
   for(const {case:key} of cases) {
     const d = JSON.parse(fs.readFileSync(path.join(root,key,'approval.json')))
     for(const gate of [false,true]) {
-      ui.workbench(d,gate,refs=>refs.join(' '),()=>{})
+      ui.workbench(d,gate,refs=>refs.map(id=>ui.recordTitle(d.evidence[id])).join(' '),()=>{})
       const view = elements.get('content').innerHTML
+      assert.doesNotMatch(view, /<pre>|anon_|\bE[0-9]+\b|Handoff/,key)
       assert.ok(!/undefined|\[object Object\]/.test(view),key)
       assert.equal(view.includes('data-decision="APPROVED"'),gate && d.confidence==='high' && ['Proposed change','No change'].includes(d.recommendation.disposition))
-      if(d.recommendation.plans.length)assert.ok(view.includes('Ranked responses'))
+      if(d.recommendation.plans.length)assert.ok(view.includes('Compare other options'))
     }
   }
   console.log('Rendered both views for',cases.length,'packages')
