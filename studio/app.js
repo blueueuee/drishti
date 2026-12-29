@@ -1,4 +1,4 @@
-import {request,intake,workbench} from './review.js'
+import {request,intake,workbench,observationText} from './review.js'
 import {optic} from './optic.js'
 const $=id=>document.getElementById(id)
 const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -184,7 +184,7 @@ function diagnosis(){
   $('content').innerHTML='<small class="eyebrow">'+pretty(d.status)+' &nbsp; / &nbsp; '+esc(d.signal.asset)+' · '+esc(d.signal.partition)+'</small>'+
     '<h2>'+esc(title)+'</h2>'+facts([['Severity',d.severity],['Confidence',d.confidence],['Domain',d.failure_domains.join(', ')||d.classification],['Reads',d.usage.tool_calls+' / '+limit]])+
     '<div class="split"><section><h3>What happened</h3>'+
-    (m?'<p>'+esc(m.actual)+' of '+esc(m.expected)+' rows arrived. The delay was '+m.delay_minutes+' min against a '+m.sla_minutes+' min limit. '+refs([m.ref])+'</p>':empty('A single target measurement is required.'))+
+    (m?'<p>'+esc(observationText(d))+' '+refs([m.ref])+'</p>':empty('A single target measurement is required.'))+
     '<p>'+esc(d.rationale)+'</p>'+
     (d.first_observed?'<p>First observed at <b>'+esc(d.first_observed)+'</b>. Affected assets include '+esc(d.impact.join(', '))+'.</p>':'')+
     (d.missing.length?'<h3>Missing evidence</h3><ul>'+d.missing.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'')+
@@ -211,7 +211,7 @@ function timeline(){
   function events(){
     $('events').innerHTML=d.timeline.filter(t=>!$('asset').value||t.asset===$('asset').value).map(t=>{
       const e=d.evidence[t.ref]
-      const detail=[e.run,e.status,e.field,e.value,e.event,e.src&&e.src+' → '+e.dst,e.actual!=null?e.actual+' of '+e.expected+' rows':null,e.revision,e.code].filter(v=>v!=null).join(' · ')
+      const detail=[e.run,e.status,e.field,e.value,e.event,e.comparison&&[e.metric_id,e.observed,e.unit,e.comparison,e.limit].join(' '),e.src&&e.src+' → '+e.dst,e.actual!=null?e.actual+' of '+e.expected+' rows':null,e.revision,e.code].filter(v=>v!=null).join(' · ')
       return '<button class="row event" data-ref="'+esc(t.ref)+'"><time>'+esc(t.time.slice(0,10))+'<br>'+esc(t.time.slice(11,19))+'</time><strong>'+esc(t.asset)+'<small>'+pretty(t.source)+'</small></strong><span>'+esc(detail)+'</span><small>'+esc(t.ref)+' ↗</small></button>'
     }).join('')||empty('No timed records for this investigation.')
   }

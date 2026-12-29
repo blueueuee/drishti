@@ -26,7 +26,7 @@ export async function intake(accept){
   <a class="under" href="/example.json" download="incident.json">Download an example ↓</a>
   <form id="bundle"><input aria-label="Incident files" id="files" type="file" multiple required>
   <button class="solid">Investigate files →</button></form>
-  <h3>Read a live batch</h3><p>Capture the latest committed partition from the configured SQLite telemetry store. Each capture is frozen.</p>
+  <h3>Read a live batch</h3><p>Capture the latest committed partition from the local telemetry store or the sources configured at launch. Each capture is frozen.</p>
   <button class="outline" id="capture">Capture latest batch →</button><p id="feedback" role="status"></p></section>
   <section><h3>Recent reviews</h3><div id="recent"></div></section></div>`
   async function submit(path){
@@ -58,21 +58,35 @@ export async function intake(accept){
     el('recent').innerHTML=data.map(r=>'<a class="journal" href="'+openReview(r.id)+'"><small>'+safe(r.state)+' · v'+r.version+' · '+r.id.slice(0,6)+'</small><br>'+safe(r.incident)+'</a>').join('')||'<p>No saved reviews yet.</p>'
   }catch{el('recent').textContent='Local history unavailable.'}
 }
+export function observationText(d) {
+  if(d.detection.length!==1)return 'A single target measurement is required.'
+  const m=d.detection[0]
+  if(m.comparison && !['volume','freshness','volume_or_freshness','unspecified'].includes(d.signal.kind)) {
+    const rule={max:'maximum',min:'minimum',equal:'expected'}[m.comparison]
+    return d.signal.kind+' · '+m.metric_id+' measured '+m.observed+' '+m.unit+' · '+rule+' '+m.limit+' '+m.unit
+  }
+  return m.actual==null?'Missing delivery measurement':m.actual+' of '+m.expected+' rows arrived. The delay was '+m.delay_minutes+' min against a '+m.sla_minutes+' min limit.'
+}
 export function workbench(d,approval,refs,accept){
   const r=d.recommendation, a=d.approval, pending=a.status==='PENDING'
   const link=approval?'remediation':'approval'
   const heading=approval?'Engineering review':'Remediation'
   const observed=d.detection.length===1?d.detection[0]:null
-  const observation=observed?safe(d.signal.asset)+' · '+observed.actual+' / '+observed.expected+' rows · '+observed.delay_minutes+' min delay · '+refs([observed.ref]):'Observation incomplete'
+  const observation=observed?safe(d.signal.asset)+' · '+safe(observationText(d))+' · '+refs([observed.ref]):'Observation incomplete'
   const plans=r.plans.map(p=>`<article class="plan">
     <small>${safe(p.asset)} / ${safe(p.run)} · ${safe(p.rule)} · ${safe(p.revision||'Revision unknown')}</small>
-    <h3>${safe(p.action)}</h3><details><summary>Evidence for this recommendation</summary><p>${safe(p.why)}. ${refs(p.refs)}</p></details>
+    <h3>${safe(p.strategies[0].action)}</h3>
+    <p>${safe(p.selection_reason)}</p>
+    ${(p.source_locations||[]).map(x=>note('Source location',x.repository_id+' / '+x.file_id+' · '+x.inspection)).join('')}<details><summary>Evidence for this recommendation</summary><p>${safe(p.why)}. ${refs(p.refs)}</p></details>
     ${note('Before proceeding',p.preconditions)}
     <details ${approval?'':'open'}><summary>Risk, impact, validation and rollback</summary>
     ${note('Risk',p.risks.join(' '))}${note('Affected path',p.impact.join(', '))}
     ${note('Validation',p.validation.join('. '))}${note('Rollback',p.rollback)}</details>
     ${p.projection?'<details><summary>Predicted outcome · no simulation executed</summary>'+Object.entries(p.projection).map(([k,v])=>note(k.replaceAll('_',' '),v)).join('')+'</details>':''}
-    <details><summary>Other options</summary>${p.alternatives.map(x=>note(x.option,x.verdict+' · '+x.reason)).join('')}</details>
+    ${note('Assumptions',p.assumptions.join(' '))}
+    ${note('Potential exposure',p.blast_radius.potential.join(', ')||'No additional consumers in the exported graph')}
+    ${p.contract_gap?note('Gap to the alert threshold',p.contract_gap.gap+' '+p.contract_gap.unit+' · '+p.contract_gap.assumption):''}
+    <details><summary>Ranked responses</summary><ol>${p.strategies.map(x=>'<li><b>'+safe(x.action)+'</b><p>'+safe(x.reason)+'</p>'+note(x.eligible?'Prerequisite':'Withheld',x.condition)+refs(x.refs)+'</li>').join('')}</ol></details>
     </article>`).join('')
   el('content').innerHTML=`<div class="workbench"><small class="eyebrow">v${d.version} / ${safe(a.status)} · No change applied</small>
   <h2>${heading}</h2><div class="split"><section>
@@ -100,7 +114,7 @@ export function workbench(d,approval,refs,accept){
   <p><a class="under" href="#${link}">${approval?'Compare options':'Open approval'} →</a></p>
   <div class="buttons"><button class="outline" id="html">Offline HTML ↓</button><button class="outline" id="trace">Trace ↓</button></div>
   <p class="stamp">${safe(d.incident_id)}<br>Created ${safe(d.created)}<br>Package ${safe(d.package_id)}</p></section></div></div>`
-  el('trace').onclick=()=>download(d.package_id+'-trace.json',{trace:d.trace,updates:d.updates,evidence:d.evidence,usage:d.usage,advisor:d.advisor})
+  el('trace').onclick=()=>download(d.package_id+'-trace.json',{package_id:d.package_id,incident_id:d.incident_id,hypotheses:d.hypotheses,trace:d.trace,updates:d.updates,evidence:d.evidence,usage:d.usage,advisor:d.advisor})
   el('html').onclick=async()=>{
     const res=await fetch('/api/html?id='+d.package_id)
     if(res.ok)download(d.package_id+'.html',await res.text(),'text/html')
