@@ -1,0 +1,74 @@
+{
+  "signal": {
+    "asset": "gateway",
+    "partition": "p18",
+    "kind": "latency",
+    "metric_id": "latency"
+  },
+  "metrics": [
+    {
+      "asset": "gateway",
+      "partition": "p18",
+      "time": "2026-11-20T10:17:50Z",
+      "critical": false,
+      "observed": 3600,
+      "limit": 3000,
+      "comparison": "max",
+      "metric_id": "latency",
+      "unit": "ms"
+    }
+  ],
+  "runs": [
+    {
+      "asset": "gateway",
+      "partition": "p18",
+      "run": "task76",
+      "time": "2026-11-20T10:17:28Z",
+      "status": "ok",
+      "version": "v22"
+    }
+  ],
+  "manifests": [
+    {
+      "asset": "gateway",
+      "partition": "p18",
+      "run": "task76",
+      "time": "2026-11-20T10:17:29Z"
+    }
+  ],
+  "edges": [],
+  "logs": [
+    {
+      "asset": "gateway",
+      "partition": "p18",
+      "run": "task76",
+      "time": "2026-11-20T10:17:20Z",
+      "field": "queue_seconds",
+      "value": 3.2
+    }
+  ],
+  "changes": [
+    {
+      "asset": "gateway",
+      "partition": "p18",
+      "run": "task76",
+      "time": "2026-11-20T10:17:01Z",
+      "field": "queue_limit",
+      "value": 2
+    }
+  ],
+  "profiles": [],
+  "effects": [
+    {
+      "asset": "gateway",
+      "partition": "p18",
+      "run": "task76",
+      "time": "2026-11-20T10:17:22Z",
+      "event": "metric",
+      "field": "queue_seconds",
+      "metric_id": "latency",
+      "unit": "ms",
+      "observed": 3600
+    }
+  ]
+}
