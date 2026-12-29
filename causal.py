@@ -1,6 +1,7 @@
 """Evidence checks for scoped symptom attribution."""
 from collections import defaultdict
 from datetime import datetime
+from metric_contract import DELIVERY, breached
 
 def unique_keys(pairs):
     result=dict(pairs)
@@ -10,6 +11,8 @@ def unique_keys(pairs):
 
 def symptoms(metric):
     result=set()
+    if breached(metric): result.add('metric')
+    if not DELIVERY <= metric.keys(): return result
     if metric['actual']!=metric['expected']: result.add('volume')
     if metric['delay_minutes']>metric['sla_minutes']: result.add('freshness')
     return result
@@ -50,6 +53,16 @@ def explain(run,code,fields,effects,requested,chain,impact,observations,strict,p
             return ['volume'],'conditional',''
         return [],'unresolved','Need a measured effect matching the reported symptom'
     events=[e for e in effects if e['field'] in fields]
+    if 'metric' in common:
+        # Volume and timing transfers cannot establish value or latency propagation.
+        if len(chain)!=1 or len(events)!=1:
+            return [],'unresolved','Need one measured local effect matching the alert'
+        effect=events[0]
+        if (effect['event']=='metric' and max(observations)<=effect['time']<=run['time']<=local['time']
+                and all(effect[k]==local[k] for k in ('metric_id','unit','observed'))):
+            return ['metric'],'measured',''
+        return [],'unresolved','Check the effect field, metric, units, value and time'
+    events=[e for e in events if e['event']!='metric']
     signatures={(e['event'],e['field'],e['time'],e['lost_rows'],e['delay_minutes']) for e in events}
     if len(signatures)!=1:
         return [],'unresolved','Need one consistent publication effect for this mechanism'

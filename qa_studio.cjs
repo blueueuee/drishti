@@ -13,7 +13,7 @@ const ready=new Promise((ok,fail)=>{
   let browser
   try{
     const url=await ready
-    browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:process.env.QA_BROWSER||'chrome'}:{})})
+    browser=await chromium.launch({headless:true,...(process.env.QA_EXECUTABLE?{executablePath:process.env.QA_EXECUTABLE}:{}),...(process.platform==='win32'?{channel:process.env.QA_BROWSER||'chrome'}:{})})
     for(const width of [1366,390]){
       const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'})
       const errors=[]

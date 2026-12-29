@@ -1,5 +1,7 @@
 """Drishti Level 2. Offline symbolic investigation over typed snapshots."""
 import argparse
+from privacy import mask_record, check_aliases
+from metric_contract import KINDS, DELIVERY, PAYLOAD, normalize_measure, matches, breached
 from causal import unique_keys, symptoms, eligible_edges, explain
 import json
 import re
@@ -56,6 +58,13 @@ def identifier(v):
 def sanitize(source,row):
     clean={}
     keys=SCHEMA[source]
+    if source=='metrics' and PAYLOAD.intersection(row):
+        normalize_measure(row,clean,identifier)
+        if not DELIVERY.intersection(row):
+            keys='asset partition time critical'
+    if source=='effects' and row.get('event')=='metric':
+        keys='asset partition run time event field'
+        normalize_measure(row,clean,identifier,effect=True)
     if source=='edges' and any(k in row for k in ('src_run','dst_run','consumed_at','input_rows','expected_rows')):
         keys='src dst src_run dst_run consumed_at input_rows expected_rows'
         if 'due_at' in row:
@@ -64,6 +73,8 @@ def sanitize(source,row):
         v=row[k]
         if k in ('critical','affected'):
             if type(v)!=bool: raise ValueError(k)
+        elif k=='value' and v is None and row.get('field')=='unmapped':
+            pass
         elif k in ('actual','expected','sla_minutes','delay_minutes','value','input_rows','expected_rows','lost_rows'):
             if type(v) not in (int,float) or not 0<=v<1e25: raise ValueError(k)
         elif k in ('time','consumed_at','due_at'):
@@ -74,12 +85,41 @@ def sanitize(source,row):
         else:
             identifier(v)
         clean[k]=v
+    if source=='code' and 'file_id' in row:
+        for k in ('repository_id','file_id'):
+            clean[k]=identifier(row[k])
+        if row.get('inspection') not in ('changed','unchanged','present'):
+            raise ValueError('inspection')
+        clean['inspection']=row['inspection']
+        if row.get('structure') not in ('join','filter','cast','config','other'):
+            raise ValueError('structure')
+        clean['structure']=row['structure']
+    if 'binding' in row:
+        if (row.get('origin') not in ('sql_history','git','monitoring','config','logs','pipeline','airflow','cloud','dbt')
+                or type(row['binding'])!=int or not 1<=row['binding']<=5000):
+            raise ValueError('source binding')
+        clean.update(origin=row['origin'],binding=row['binding'])
+        if 'origin_row' in row:
+            if type(row['origin_row'])!=int or not 1<=row['origin_row']<=5000:
+                raise ValueError('source row')
+            clean['origin_row']=row['origin_row']
     if source=='signal':
         kind=row.get('kind',row.get('type','unspecified'))
+        if row.get("inspect_code") is True:
+            clean["inspect_code"]=True
         if 'require_effects' in row:
             if type(row['require_effects'])!=bool: raise ValueError('require_effects')
             clean['require_effects']=row['require_effects']
         clean['kind']=kind if kind in ('volume','freshness','volume_or_freshness','unspecified') else 'unknown'
+        if kind not in KINDS and clean['kind']=='unknown' and 'metric_id' in row:
+            # A caller may introduce a new dimension with an explicit quantitative contract.
+            kind='metric'
+        if kind in KINDS:
+            clean['kind']=kind
+            if 'metric_id' in row:
+                clean['metric_id']=identifier(row['metric_id'])
+            elif kind!='metric':
+                clean['metric_id']=kind
         alerts=row.get('alerts',[])
         if type(alerts)!=list or len(alerts)>500: raise ValueError('alerts')
         clean.update(alerts=[identifier(a) for a in alerts],text='Free text withheld')
@@ -87,9 +127,9 @@ def sanitize(source,row):
         clean['affected']=(clean['input_rows']!=clean['expected_rows'] or
                            ('due_at' in clean and clean['consumed_at']>clean['due_at']))
         if 'affected' in row and row['affected'] is not clean['affected']: raise ValueError('Conflicting transfer')
-    if source=='effects' and clean['event'] not in ('delay','blocked','rejected','quarantine'): raise ValueError('event')
+    if source=='effects' and clean['event'] not in ('delay','blocked','rejected','quarantine','metric'): raise ValueError('event')
     if source=='runs' and clean['status'] not in ('ok','failed'): raise ValueError('status')
-    return clean
+    return mask_record(source,clean)
 
 class Reader:
     def __init__(self,folder,budget):
@@ -97,6 +137,7 @@ class Reader:
         self.budget=budget
         self.trace,self.evidence,self.cache,self.missing=[],{},{},[]
         self.cutoff=None
+        self.aliases={}
         self.deadline=time.monotonic()+60
 
     def read(self,source,reason,**scope):
@@ -126,8 +167,9 @@ class Reader:
         if type(rows)!=list or len(rows)>5000: raise ValueError('array')
         for i,row in enumerate(rows,1):
             if type(row)!=dict: raise ValueError('row')
-            if any(row.get(k)!=v for k,v in scope.items()): continue
             clean=sanitize(source,row)
+            check_aliases(self.aliases,row,clean)
+            if any(clean.get(k)!=v for k,v in scope.items()): continue
             if self.cutoff and clean.get('time','')>self.cutoff:
                 self.missing.append('Excluded later '+source+' evidence')
                 continue
@@ -168,14 +210,20 @@ DOMAINS=dict(zip(RULES,('Orchestration','Schema','Transformation','Cloud service
     'Access','Infrastructure','External API','Data quality','Application')))
 
 
-def diagnose(r,mode,costs):
+def diagnose(r,mode,costs,model=None,notes=()):
     if mode not in ('adaptive','latest','fixed','single','eager'): raise ValueError('mode')
     read,missing=r.read,r.missing
     signal=read('signal','Identify reported asset and partition')[0]
     target,p=signal['asset'],signal['partition']
-    metrics=read('metrics','Check exported volume and freshness contracts',partition=p)
+    kind=signal['kind']
+    numeric=kind in KINDS
+    metrics=read('metrics','Compare the alert with its declared contract',partition=p)
     seen=[m for m in metrics if m['asset']==target]
     if len(seen)!=1: missing.append('Need one unambiguous target metric')
+    elif numeric and not matches(signal,seen[0]):
+        missing.append('Supply matching metric_id, unit, observed, comparison and limit for '+kind)
+    elif not numeric and not DELIVERY <= seen[0].keys():
+        missing.append('Supply row counts and delivery time for this alert')
     else: r.cutoff=seen[0]['time']
     links=read('edges','Map upstream causes and downstream exposure')
     transfers=defaultdict(set)
@@ -190,14 +238,18 @@ def diagnose(r,mode,costs):
             observed[m['asset']].append(m)
     impact={}
     for a,ms in observed.items():
+        if numeric and a!=target: continue
         if len(ms)>1:
             missing.append('Conflicting metrics for '+a)
             continue
         m=ms[0]
-        if m['actual']!=m['expected'] or m['delay_minutes']>m['sla_minutes']: impact[a]=m
+        if numeric:
+            if a==target and breached(m): impact[a]=m
+        elif symptoms(m) & {'volume','freshness'}:
+            impact[a]=m
     routes=valid_paths(target,links,transfers,impact)
-    kind=signal['kind']
     requested=symptoms(seen[0]) if r.cutoff else set()
+    requested &= {'metric'} if numeric else {'volume','freshness'}
     if kind in ('volume','freshness'): requested &= {kind}
     if kind=='unknown':
         requested.clear()
@@ -205,24 +257,26 @@ def diagnose(r,mode,costs):
     if kind=='unspecified' and not requested:
         missing.append('Specify the alert kind before dismissing a signal')
     active=bool(requested)
-    strict=signal.get('require_effects',False) or (r.root/'effects.json').is_symlink() or (r.root/'effects.json').exists() or any('src_run' in e for e in links)
+    strict=numeric or signal.get('require_effects',False) or (r.root/'effects.json').is_symlink() or (r.root/'effects.json').exists() or any('src_run' in e for e in links)
     if any('src_run' in e for e in links) and any('src_run' not in e for e in links):
         raise ValueError('Mixed transfer formats')
-    losses=[max(0,1-m['actual']/m['expected']) for m in impact.values() if m['expected']]
+    losses=[max(0,1-m['actual']/m['expected']) for m in impact.values() if m.get('expected') and not numeric]
     factors=[]
-    if any(m['critical'] and m['delay_minutes']>m['sla_minutes'] for m in impact.values()):
+    if numeric and active and seen[0]['critical']:
+        factors.append('critical asset breached the monitored metric contract')
+    if not numeric and any(m['critical'] and m['delay_minutes']>m['sla_minutes'] for m in impact.values()):
         factors.append('critical deadline missed')
-    if any(m['critical'] and m['expected'] and m['actual'] <= m['expected']/2 for m in impact.values()):
+    if not numeric and any(m['critical'] and m['expected'] and m['actual'] <= m['expected']/2 for m in impact.values()):
         factors.append('critical asset missing at least half its rows')
     if len(impact)>=4: factors.append('four or more measured breaches')
-    if any(m['delay_minutes']-m['sla_minutes']>=60 for m in impact.values()):
+    if not numeric and any(m['delay_minutes']-m['sla_minutes']>=60 for m in impact.values()):
         factors.append('at least an hour beyond the deadline')
     severe=bool(factors)
     severity=('high' if severe else 'medium') if active else (
         'none' if r.cutoff and kind not in ('unknown','unspecified') else 'unknown')
     hypotheses,updates=[],[]
-    if active and len(paths)>12: missing.append('Upstream component cap reached')
-    ordered=sorted(paths,key=lambda a:(a not in routes,len(paths[a]),a))
+    if active and not numeric and len(paths)>12: missing.append('Upstream component cap reached')
+    ordered=[target] if numeric else sorted(paths,key=lambda a:(a not in routes,len(paths[a]),a))
     work=[]
     bindings={}
     # A partition export is a single bounded read. Keep every returned row in the trace.
@@ -267,7 +321,8 @@ def diagnose(r,mode,costs):
             else:
                 bindings[asset]=(stamp,selected_run['time'],[selected_run['ref']]+[m['ref'] for m in manifest],selected_run['run'])
     # A downstream execution must be able to consume the selected transfer.
-    eligible=eligible_edges(links,bindings,impact,missing)
+    # Transfer evidence in this schema proves volume or lag only.
+    eligible=[] if numeric else eligible_edges(links,bindings,impact,missing)
     transfers=defaultdict(set)
     for edge in eligible: transfers[edge['src'],edge['dst']].add(edge['affected'])
     # A late transfer and a short transfer are different observations.
@@ -286,10 +341,11 @@ def diagnose(r,mode,costs):
         for effect in read('effects','Find publication effects even on successful jobs',partition=p):
             silent.add((effect['asset'],effect['run']))
     candidates=work
-    if strict:
+    if strict and not numeric:
         candidates=[(a,[row for row in rows if row['status']=='failed' or (a,row['run']) in silent and a in impact],m,ids,v)
                     for a,rows,m,ids,v in work]
-    schedule(candidates,read,r.trace,RULES,LOCATION,costs,mode)
+    planning=schedule(candidates,read,r.trace,RULES,LOCATION,costs,mode,
+        model=model,notes=notes,symptoms=requested,budget=r.budget,deadline=r.deadline,kind=kind)
     for asset,rows,manifest,selected,verified in work:
         fallback=routes.get(asset,paths[asset])
         for run in rows:
@@ -299,7 +355,7 @@ def diagnose(r,mode,costs):
             if rid not in selected and mode!='eager':
                 updates.append(dict(**scope,decision='Excluded by producer selection',refs=refs))
                 continue
-            if strict and run['status']=='ok' and ((asset,rid) not in silent or asset not in impact):
+            if not numeric and strict and run['status']=='ok' and ((asset,rid) not in silent or asset not in impact):
                 updates.append(dict(**scope,decision='Successful attempt checked for propagation only',refs=refs))
                 continue
             vals=defaultdict(set)
@@ -310,7 +366,7 @@ def diagnose(r,mode,costs):
                     if obs['time']>run['time']:
                         missing.append('Measurement after run completion '+rid)
                         continue
-                    if field=='unmapped' and run['status']=='failed':
+                    if field=='unmapped' and (run['status']=='failed' or numeric):
                         missing.append('Unmapped observation on '+rid+' needs review')
                     if LOCATION.get(field)==source:
                         vals[field].add(obs['value'])
@@ -333,7 +389,7 @@ def diagnose(r,mode,costs):
             if 'changes' not in done and (run['status']=='failed' or strict and pending):
                 fetch('changes')
             revision_ok=True
-            if any(c[:2] in ('F3','F9') for c in pending):
+            if any(c[:2] in ("F3","F9") for c in pending) or (pending and signal.get("inspect_code")):
                 prior_calls=len(r.trace)
                 revisions=read('code','Correlate available source revision metadata',**scope)
                 if len(r.trace)==prior_calls: revision_ok=False
@@ -355,7 +411,7 @@ def diagnose(r,mode,costs):
                 else:
                     ok=op(value(left),value(right)) and (not extra or value(extra[0])==extra[1])
                     occurrence='supported' if ok else 'refuted'
-                applies=verified and rid in selected and (revision_ok or code[:2] not in ('F3','F9'))
+                applies=verified and rid in selected and revision_ok
                 witnesses={s:r[asset] for s,r in verified_routes.items() if asset in r and asset in bindings}
                 path=next(iter(witnesses.values()),fallback)
                 chain=[asset]+[e['dst'] for e in path]
@@ -392,7 +448,7 @@ def diagnose(r,mode,costs):
                     path=chain,verdict='supported' if support else 'refuted' if occurrence=='refuted' else 'unresolved',
                     symptom_paths={s:[asset]+[e['dst'] for e in witnesses[s]] for s in explained},
                     refs=list(dict.fromkeys(evidence+[e['ref'] for e in path]+[impact[a]['ref'] for a in chain if a in impact]))))
-            if run['status']=='failed' and not matched:
+            if (numeric or run['status']=='failed') and not matched:
                 # Keep measurements attached even when no template recognizes them.
                 refs=list(dict.fromkeys(refs+[k for k,obs in r.evidence.items()
                     if obs['source'] in FIELDS and all(obs.get(f)==v for f,v in scope.items())]))
@@ -401,7 +457,7 @@ def diagnose(r,mode,costs):
                     refs.extend(x['ref'] for x in revisions)
                     missing.append('Need a measured failure condition and applicable limit for '+asset+' / '+rid)
                 prior=read('history','Seek comparable incidents as context only',asset=asset)
-                missing.append('Need additional telemetry for failed attempt '+rid)
+                missing.append('Need additional telemetry for attempt '+rid)
                 hypotheses.append(dict(**scope,mechanism='Unclassified failure',verdict='unresolved',refs=refs+[x['ref'] for x in prior]))
     # A single publication event cannot establish multiple independent losses.
     by_execution=defaultdict(list)
@@ -442,7 +498,14 @@ def diagnose(r,mode,costs):
                      for k,o in r.evidence.items() if 'time' in o or 'consumed_at' in o],
                     key=lambda x:x['time'])
     alerts=signal['alerts']
-    return dict(incident_id='/'.join([target,p,r.cutoff or 'unknown']),incident=active if r.cutoff and kind!='unknown' and (active or kind!='unspecified') else None,requested_symptoms=sorted(requested),unexplained_symptoms=sorted(unexplained),
+    identity=[target,p,r.cutoff or 'unknown']
+    if numeric:
+        identity.extend([kind,signal.get('metric_id','unknown')])
+        if active and not accepted:
+            updates.append(dict(asset=target,decision='Compare the measured deviation with run-level causes',
+                                refs=[signal['ref'],seen[0]['ref']]))
+            missing.append('Need a selected execution and a measured effect matching this metric, value and unit')
+    return dict(planning=planning,incident_id='/'.join(identity),incident=active if r.cutoff and kind!='unknown' and (active or kind!='unspecified') else None,requested_symptoms=sorted(requested),unexplained_symptoms=sorted(unexplained),
         failure_domains=[DOMAINS[c] for c in classes] or (['Unknown'] if active else []),
         review_state='Human review only',signal=signal,duplicate_alerts=len(alerts)-len(set(alerts)),detection=seen,status=status,summary=summary,
         classification=', '.join(classes) or ('unclassified' if active else status),classes=classes,severity=severity,
@@ -453,17 +516,19 @@ def diagnose(r,mode,costs):
                         ' Measured breach below high-severity thresholds.' if active else ''),
         missing=missing,timeline=timeline,trace=r.trace,evidence=r.evidence,updates=updates,mode=mode)
 
-def investigate(folder,budget=50,mode='adaptive',costs=None):
+def investigate(folder,budget=50,mode='adaptive',costs=None,model=None,notes=()):
     start,cpu=time.perf_counter(),time.process_time()
     tracemalloc.start()
     try:
         if type(budget)!=int or not 3<=budget<=100: raise ValueError('Invalid read budget')
-        d=diagnose(Reader(folder,budget),mode,{**COST,**(costs or {})})
+        d=diagnose(Reader(folder,budget),mode,{**COST,**(costs or {})},model,notes)
         d['usage_policy']=dict(read_limit=budget,costs={**COST,**(costs or {})})
         d['usage']=dict(model='RSEO symbolic 4.0',model_invocations=1,tokens=0,external_calls=0,tool_calls=len(d['trace']),
             bytes_read=sum(e.get('bytes_read',0) for e in d['trace']),records_returned=len(d['evidence']),
             elapsed_ms=round((time.perf_counter()-start)*1000,3),cpu_ms=round((time.process_time()-cpu)*1000,3),
             peak_python_bytes=tracemalloc.get_traced_memory()[1])
+        plan=d['planning'] or {}
+        d['usage'].update(local_model_calls=plan.get('calls',0),tokens=plan.get('tokens',0))
         return d
     finally: tracemalloc.stop()
 

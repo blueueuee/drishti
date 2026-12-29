@@ -4,7 +4,11 @@ Team JUPYTER · Shanmukh Bollam, Pratham R, Kesav Morathoti
 
 Drishti investigates a single delivery alert, checks competing explanations against retrieved evidence and hands an engineer a proposed response. It cannot execute a repair. The approval package records the decision and ends the workflow.
 
-## Get the Level 2 release
+## Reviewed build 2.1
+
+See [HARDENING.md](HARDENING.md) for new metric contracts, read-only source bindings, privacy, planner limits and verification. The PDFs, previous release notes and examples/level2 describe the original 2.0 build. Regenerate packages with python release.py. The downloaded 2.1 archive includes refreshed reports in checked-reports. The archive uses the static optical illustration if the optional mesh is absent.
+
+## Get the original Level 2 release
 
     git clone --branch level2/remediation-approval --single-branch https://github.com/blueueuee/drishti.git
     cd drishti
@@ -43,7 +47,7 @@ See [examples/level2](examples/level2) for the 63 verified packages. The generat
 - Only complete key=value records in service.log qualify as telemetry. One line might contain asset=api partition=p1 run=r1 time=2026-12-21T08:11:00Z http_status=429. Supply each table only once. Complete structured records can populate profiles, changes or logs. Other log, SQL, ticket text and configuration patterns only create leads. No user query is executed. Provider exports still need explicit bindings per adapters.py. Names in contextual files must be pseudonymous.
 - A new quality dimension can use profiles.quality_value, changes.quality_limit and an effect with field quality_value for the same run. Supply one dimension per run. Paired unfamiliar fields such as skew_actual and skew_limit produce leads only. Add a verified mechanism by extending FIELDS and RULES, mapping its domain and adding a PLAYBOOK entry plus positive, contradictory, missing and renamed tests.
 - Up to 32 selected files, 2 MB per expanded file, 6 MB total, 48 entries per ZIP and 5,000 records per table. Avoid duplicate keys, links, nested archives and extra metadata. Supply short pseudonyms. Free-text fields are discarded. Identifier filters reject common token and contact patterns but cannot recognize arbitrary real names. Do not import unredacted personal or confidential material.
-- The default journal reviews.sqlite stores normalized snapshots, package evidence and reviewer decisions locally across restarts. Use --journal path/to/private.sqlite to isolate a session. Keep journals outside evidence, restrict local access and remove the private journal after the session when records are no longer needed. Never distribute a journal. Reviewer A/B/C are demo aliases, without authenticated identities. The app is for one trusted local operator. Do not expose the port publicly.
+- The default journal reviews-v21.sqlite stores normalized snapshots, package evidence and reviewer decisions locally across restarts. Use --journal path/to/private.sqlite to isolate a session. Keep journals outside evidence, restrict local access and remove the private journal after the session when records are no longer needed. Never distribute a journal. Reviewer A/B/C are demo aliases, without authenticated identities. The app is for one trusted local operator. Do not expose the port publicly.
 
 ### Live read-only SQLite source
 
@@ -56,9 +60,9 @@ Use Investigate → Capture latest batch after each command. It reads the latest
 
 ### Model and limits
 
-RSEO 4.0 ranks reads and verifies numeric predicates, producer selection, observed symptoms and timing. The default is deterministic. Optionally pass --model INSTALLED_TAG with a running loopback Ollama server. It receives only field names, rule labels, symptom classes and category indexes. It selects possible explanations for comparison after retrieval. It has no authority to introduce a cause, approve or act. Without the optional model, symbolic checks continue. See USAGE.md for measurement boundaries.
+RSEO 4.0 ranks reads and verifies numeric predicates, producer selection, observed symptoms and timing. The default is deterministic. Optionally pass --model INSTALLED_TAG with a running loopback Ollama server. It receives only field names, rule labels, symptom classes and category indexes. It can prioritize scoped evidence reads and competing explanations during investigation. It has no authority to introduce a cause, approve or act. Without the optional model, symbolic checks continue. See USAGE.md for measurement boundaries.
 
-The system addresses row volume and freshness alerts. A process reporting success can be the origin when measured effects and lineage support it. A wrong value with a normal row count and no typed quality signal may remain undetected. A duplicate mapping or a particular source edit cannot be inferred solely from output counts. The engine has no general cloud, Git or vendor access. Official venue formats were unavailable.
+The system addresses row volume, freshness and explicitly contracted numeric alerts. A process reporting success can be the origin when measured effects and lineage support it. A wrong value with a normal row count and no typed quality signal may remain undetected. A duplicate mapping or a particular source edit cannot be inferred solely from output counts. Git inspection is limited to explicitly configured local commits. Provider data needs scoped exports. Official venue formats were unavailable.
 
 ## Verification
 

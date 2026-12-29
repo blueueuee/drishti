@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from drishti import investigate
+from privacy import mask_identifier
 
 POLICIES = ('adaptive', 'fixed', 'latest', 'single', 'eager')
 ABSTAIN = 'inconclusive'
@@ -106,6 +107,9 @@ def probes():
 
 def check(expected_status, expected, report):
     """Score exact claims, not just families. A wrong run counts as FP and FN."""
+    # Keep the original run/asset oracle and compare it in the report namespace.
+    expected = {(rule, mask_identifier(asset), mask_identifier(run))
+                for rule, asset, run in expected}
     evidence = report['evidence']
     observed = set()
     ungrounded = set()

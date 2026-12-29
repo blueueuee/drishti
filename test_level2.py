@@ -13,6 +13,7 @@ from unittest.mock import patch
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from advisor import advise
+from privacy import mask_identifier
 from drishti import RULES
 from intake import parse,capture,write_snapshot,normalize
 from pipeline import execute
@@ -184,7 +185,8 @@ class RoundTwo(unittest.TestCase):
         row=dict(asset='transform',partition='p1',run='t1',time='2026-12-21T08:10:00Z')
         self.batch['logs']=[dict(**row,field='skew_actual',value=8),dict(**row,field='skew_limit',value=3)]
         data,notes=parse([file('incident.json',json.dumps(self.batch).encode())])
-        self.assertTrue(any('skew measured 8' in n for n in notes))
+        self.assertTrue(any('skew exceeded its limit' in n for n in notes))
+        self.assertTrue(all(row['value'] is None for row in data['logs']))
         self.assertNotIn('skew',json.dumps(data))
         self.assertEqual(self.ledger.open(self.ledger.store(data,notes),50)['recommendation']['plans'],[])
 
@@ -199,14 +201,14 @@ class RoundTwo(unittest.TestCase):
         one=emit(db,'fanout',88)
         before=db.read_bytes()
         data=capture(db)
-        self.assertEqual(data['signal']['partition'],one)
+        self.assertEqual(data['signal']['partition'],mask_identifier(one))
         d=self.ledger.open(self.ledger.store(data,[]),50)
         self.assertEqual(d['classes'],['F3'])
         self.decision(d,'APPROVED')
         self.assertEqual(db.read_bytes(),before)
         two=emit(db,'healthy',92)
         self.assertNotEqual(one,two)
-        self.assertEqual(capture(db)['signal']['partition'],two)
+        self.assertEqual(capture(db)['signal']['partition'],mask_identifier(two))
 
     def test_all_mechanisms_on_fresh_batch(self):
         # Exercise the actual producer, evidence verifier and proposal gate for

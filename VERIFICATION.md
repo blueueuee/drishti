@@ -1,3 +1,19 @@
+# 2.1 local verification · 29 December 2026
+
+Python 3.12.16 on Linux. All 145 unittest methods passed. The connector supplied the application and test sources at e8dfcdb. The 14 original samples came from the local simulator tree and the other 49 were materialized from the matching generators. All 63 case keys agree with the original catalog. Run python release.py to regenerate outputs.
+
+| Suite | Adaptive | Fixed | Latest |
+|---|---:|---:|---:|
+| Original, 50 | 14/14 | 14/14 | 12/14 |
+| Frozen, 50 | 20/21 | 20/21 | 13/21 |
+| Frozen, 12 | 19/21 | 19/21 | 13/21 |
+| SQLite, 50 | 8/8 | 8/8 | 8/8 |
+| Strict probes, 50 | 20/20 | 20/20 | 18/20 |
+
+Adaptive had zero unsupported claims in the two strict suites. Aliases change tie ordering. There was no adaptive score advantage over fixed here. The original healthy untyped alert still requires specification. 63 packages consumed 640 evidence reads and zero model calls. Coverage does not prove a recommended repair will work.
+
+The HTTP test exercised configured source capture, a constrained investigation, return, a new review, approval and byte-for-byte source preservation. Node rendered both decision and remediation templates across the catalog with a simulated DOM (node qa_packages.cjs checked-reports). Browser interaction remains to be checked on the target system. No live Ollama, production or venue test. Historical evidence follows.
+
 # Release verification · 28 December 2026
 
 Baseline 1f604f8. Scope is a local Level 2 build using team-generated snapshots. No production or organizer test inputs were available.

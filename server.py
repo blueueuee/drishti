@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from alerts import investigate_batch
 from drishti import investigate,SCHEMA
 from reviewer import Journal,offline
+from intake import normalize
 from routes import Workflow
 
 ROOT = Path(__file__).resolve().parent
@@ -71,7 +72,7 @@ class Review(Workflow,BaseHTTPRequestHandler):
                 return self.send(d)
             if url.path=='/example.json':
                 root=ROOT/'sample_extensions/sqlite/fanout'
-                return self.send({k:json.loads((root/(k+'.json')).read_bytes()) for k in SCHEMA if (root/(k+'.json')).exists()})
+                return self.send(normalize({k:json.loads((root/(k+'.json')).read_bytes()) for k in SCHEMA if (root/(k+'.json')).exists()}))
             budget = int(query.get('budget',['50'])[0])
             key = query.get('case',[self.server.initial])[0]
             cases = self.server.cases
@@ -102,16 +103,19 @@ class Review(Workflow,BaseHTTPRequestHandler):
             self.send({'error':'Check the snapshot, case and read budget (3 to 100).'},400)
 
 
-def create_server(port=8770,snapshot=None,telemetry=None,journal=None,model=None):
+def create_server(port=8770,snapshot=None,telemetry=None,journal=None,model=None,sources=None):
+    from sources import Sources
+    configured=Sources(sources) if sources else None
     server = ThreadingHTTPServer(('127.0.0.1',port),Review)
+    server.sources=configured
     server.cases = catalog(snapshot)
     server.telemetry=telemetry or ROOT/'demo.sqlite'
-    db=Path(journal or ROOT/'reviews.sqlite')
+    db=Path(journal or ROOT/'reviews-v21.sqlite')
     if db.is_symlink() or db.exists() and db.stat().st_nlink!=1:
         server.server_close()
         raise ValueError('Use a private journal')
     db=db.resolve()
-    if any(folder.resolve() in db.parents for folder in server.cases.values()) or db==Path(server.telemetry).resolve():
+    if (configured and configured.protects(db)) or any(folder.resolve() in db.parents for folder in server.cases.values()) or db==Path(server.telemetry).resolve():
         server.server_close()
         raise ValueError('Keep review storage separate from evidence')
     server.journal=Journal(db,server.cases,model)
@@ -125,11 +129,13 @@ if __name__ == '__main__':
     parser.add_argument('--snapshot',type=Path)
     parser.add_argument('--port',type=int,default=8770)
     parser.add_argument('--open',action='store_true')
-    parser.add_argument('--telemetry',type=Path)
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--telemetry',type=Path)
+    group.add_argument('--sources',type=Path,help='Local operator manifest for read-only collection')
     parser.add_argument('--journal',type=Path)
     parser.add_argument('--model',help='Optional installed Ollama model tag on loopback')
     args = parser.parse_args()
-    with create_server(args.port,args.snapshot,args.telemetry,args.journal,args.model) as http:
+    with create_server(args.port,args.snapshot,args.telemetry,args.journal,args.model,args.sources) as http:
         address = f'http://127.0.0.1:{http.server_port}/'
         print(f'Drishti   {address}   Ctrl+C to stop',flush=True)
         if args.open:

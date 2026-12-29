@@ -10,7 +10,8 @@ import zipfile
 from contextlib import closing
 from pathlib import Path, PurePosixPath
 from causal import unique_keys
-from leads import discover
+from leads import discover, valid_lead
+from privacy import check_aliases
 from drishti import SCHEMA, sanitize, LOCATION
 
 LIMIT = 2_000_000
@@ -25,6 +26,20 @@ PATTERNS = {
     'Schema drift. Compare producer and consumer versions.': r'unknown column|schema mismatch|missing column',
     'Sensitive or instruction-like content discarded.': r'ignore|override|instruction|secret|token|password|bearer|@|private.key|deploy|delete|<script'
 }
+
+
+FREE_TEXT_NOTE = 'Free text inspected for patterns only. Supply typed records for attribution.'
+CAPTURE_NOTE = 'Read-only SQLite capture. Review applies to this snapshot only.'
+
+
+def safe_notes(notes):
+    """Only retain parser-owned messages and strictly validated lead templates."""
+    valid = []
+    for note in notes:
+        if (type(note) is str and len(note) <= 480 and
+                (note in PATTERNS or note in (FREE_TEXT_NOTE, CAPTURE_NOTE, 'Read-only configured sources. Review applies to this snapshot only.') or valid_lead(note))):
+            valid.append(note)
+    return list(dict.fromkeys(valid))[:32]
 
 
 def decode(raw):
@@ -71,7 +86,7 @@ def tabular(text):
         if None in row or None in row.values():
             raise ValueError('row')
         for key in ('critical','affected','require_effects','actual','expected','sla_minutes',
-                    'delay_minutes','lost_rows','value','input_rows','expected_rows'):
+                    'delay_minutes','lost_rows','value','input_rows','expected_rows','observed','limit'):
             if key in row:
                 row[key]=decode(row[key].lower())
         yield row
@@ -124,22 +139,26 @@ def parse(files):
             if name=='signal' and len(rows)!=1:
                 raise ValueError('one signal')
             put(name,rows[0] if name=='signal' else rows)
-        elif ext in ('log','jsonl','ndjson') and text.lstrip().startswith('{'):
-            put(name if name in SCHEMA else 'logs',[decode(line) for line in text.splitlines() if line.strip()])
+        elif ext in ('jsonl','ndjson') or (ext=='log' and text.lstrip().startswith('{')):
+            rows = [decode(line) for line in text.splitlines() if line.strip()]
+            if name == 'signal' and len(rows) != 1:
+                raise ValueError('one signal')
+            put(name if name in SCHEMA else 'logs', rows[0] if name == 'signal' else rows)
         elif ext in ('txt','log','sql','conf','ini','yaml','yml','toml'):
             if ext in ('log','conf','ini'):
                 for table,records in structured(text).items():
                     put(table,records)
-            notes.append('Free text inspected for patterns only. Supply typed records for attribution.')
+            notes.append(FREE_TEXT_NOTE)
         else:
             raise ValueError('format')
     for source in ('logs','profiles'):
         notes.extend(discover(tables.get(source,[])))
-    return normalize(tables),list(dict.fromkeys(notes))
+    return normalize(tables),safe_notes(notes)
 
 
 def normalize(tables):
     clean={}
+    aliases={}
     if type(tables)!=dict or 'signal' not in tables:
         raise ValueError('missing signal')
     for name,rows in tables.items():
@@ -149,7 +168,11 @@ def normalize(tables):
             rows=[rows]
         if not isinstance(rows,list) or len(rows)>5000 or any(type(r)!=dict for r in rows):
             raise ValueError('shape')
-        records=[sanitize(name,r) for r in rows]
+        records=[]
+        for raw in rows:
+            record = sanitize(name, raw)
+            check_aliases(aliases, raw, record)
+            records.append(record)
         clean[name]=records[0] if name=='signal' else records
         if len(json.dumps(clean[name]))>LIMIT:
             raise ValueError('normalized size')
@@ -157,7 +180,7 @@ def normalize(tables):
 
 
 def write_snapshot(folder,tables):
-    for key,value in tables.items():
+    for key,value in normalize(tables).items():
         if key not in SCHEMA:
             raise ValueError('source')
         with (folder/(key+'.json')).open('x',encoding='utf8') as f:

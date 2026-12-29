@@ -19,6 +19,7 @@ from datetime import datetime
 import json
 
 from drishti import investigate
+from metric_contract import KINDS, matches, DELIVERY
 
 TYPED = {'volume', 'freshness', 'volume_or_freshness'}
 
@@ -26,10 +27,17 @@ TYPED = {'volume', 'freshness', 'volume_or_freshness'}
 def observation(report):
     signal = report['signal']
     metrics = report['detection']
-    if len(metrics) != 1 or signal.get('kind') not in TYPED:
+    if len(metrics) != 1 or signal.get('kind') not in TYPED.union(KINDS):
         return None
     metric = metrics[0]
     scope = (signal['asset'], signal['partition'], signal['kind'])
+    if signal['kind'] in KINDS:
+        if not matches(signal,metric):
+            return None
+        return (scope+(metric['metric_id'],),metric['time'],
+                (metric['unit'],metric['comparison'],metric['limit']), (metric['observed'],))
+    if not DELIVERY <= metric.keys():
+        return None
     policy = (metric['expected'], metric['sla_minutes'])
     readings = (metric['actual'], metric['delay_minutes'])
     return scope, metric['time'], policy, readings

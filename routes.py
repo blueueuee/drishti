@@ -48,9 +48,12 @@ class Workflow:
                     if path=='/api/import':
                         key=ledger.store(*parse(payload['files']))
                     elif path=='/api/capture':
-                        if not self.server.telemetry:
-                            raise ValueError()
-                        key=ledger.store(capture(self.server.telemetry),['Read-only SQLite capture. Review applies to this snapshot only.'])
+                        if set(payload)-{'budget'}:
+                            return self.reject()
+                        if self.server.sources:
+                            key=ledger.store(self.server.sources.collect(),['Read-only configured sources. Review applies to this snapshot only.'])
+                        else:
+                            key=ledger.store(capture(self.server.telemetry),['Read-only SQLite capture. Review applies to this snapshot only.'])
                     else:
                         key=payload['case']
                     data=ledger.open(key,budget)
@@ -58,6 +61,6 @@ class Workflow:
         except (ValueError,TypeError,KeyError,IndexError,AttributeError,RecursionError,OSError,
                 csv.Error,sqlite3.Error,zipfile.BadZipFile,zlib.error,OverflowError,RuntimeError,EOFError):
             error={'/api/import':'Check signal, table names, UTC timestamps, pseudonymous IDs and file limits.',
-                   '/api/capture':'No readable batch. Start the separate producer or check the telemetry schema.',
+                   '/api/capture':'No readable batch. Start the separate producer or check the operator configuration.',
                    '/api/decision':'Check for a closed review or stale evidence. Revised bundles must match the original alert, partition and observation.'}
             self.send({'error':error.get(path,'Unable to read this snapshot. Check the source and budget.')},409 if path=='/api/decision' else 400)

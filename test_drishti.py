@@ -3,7 +3,7 @@ import tempfile
 import unittest
 import shutil
 from pathlib import Path
-from drishti import investigate,Reader,export
+from drishti import investigate,Reader,export,sanitize
 from render import render
 from simulate import generate
 
@@ -30,7 +30,9 @@ class TestAgent(unittest.TestCase):
             for e in d['evidence'].values():
                 obj=json.loads((Path('samples')/n/(e['source']+'.json')).read_text())
                 row=obj if isinstance(obj,dict) else obj[e['row']-1]
-                for k in set(e)&set(row)-{'text','field'}: self.assertEqual(e[k],row[k])
+                # Compare every projected field, including withheld text, aliases and
+                # suppressed values, against the cited one-based source record.
+                self.assertEqual(e, dict(source=e['source'], row=e['row'], **sanitize(e['source'], row)))
     def test_reproducible(self):
         generate(self.root/'copy')
         for f in Path('samples').glob('*/*.json'):

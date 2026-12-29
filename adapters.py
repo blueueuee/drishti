@@ -46,6 +46,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from drishti import SCHEMA, identifier, sanitize
+from privacy import check_aliases, mask_identifier
 
 SELECTORS = {
     "airflow": ("dag_id", "dag_run_id", "task_id", "try_number", "map_index"),
@@ -160,8 +161,11 @@ def normalize(source, destination):
     tables = {}
     audit = {"rows": {}, "unbound": {}, "flagged": []}
 
+    aliases = {}
+
     def emit(name, row, origin, number, binding=None):
         clean = sanitize(name, row)
+        check_aliases(aliases, row, clean)
         if name == "signal":
             tables[name] = clean
             position = 1
@@ -202,7 +206,7 @@ def normalize(source, destination):
     runs = {tuple(row[k] for k in SCOPE) for row in tables["runs"]}
     require(len(runs) == len(tables["runs"]))
     for b in bindings:
-        require(tuple(b[k] for k in SCOPE) in runs)
+        require(tuple(mask_identifier(b[k]) for k in SCOPE) in runs)
     payloads = {}
     for name, content in {**tables, "provenance": audit}.items():
         data = (json.dumps(content, indent=2, allow_nan=False) + "\n").encode()

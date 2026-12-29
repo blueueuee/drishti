@@ -3,6 +3,7 @@ A read separates a pair only when completing the outstanding predicate can
 distinguish true from false. Independent faults may coexist.
 """
 from fractions import Fraction
+from advisor import PlanningSession
 from itertools import combinations
 from collections import deque, defaultdict
 
@@ -61,8 +62,11 @@ def valid_paths(target,links,transfers,impact):
                 queue.append(edge['src'])
     return routes
 
-def schedule(work, read, trace, rules, location, costs, mode):
+def schedule(work, read, trace, rules, location, costs, mode, *, model=None, notes=(),
+             symptoms=(), kind=None, budget=50, deadline=float("inf")):
     """Choose the next scoped query across executions. Keep conflicting readings."""
+    session = PlanningSession(model if mode == 'adaptive' else None, notes, symptoms, kind, deadline)
+    unfamiliar = defaultdict(list)
     states={}
     for asset,rows,_,selected,verified in work:
         for row in rows:
@@ -72,6 +76,8 @@ def schedule(work, read, trace, rules, location, costs, mode):
         candidates=[]
         for (asset,rid),(row,values,done,verified) in states.items():
             options=experiments(values,done,rules,location)
+            if (asset,rid) in unfamiliar and 'changes' not in done:
+                options.setdefault('changes', ([], ['check an unfamiliar measurement against its policy']))
             if not options: continue
             source,ranking=choose(options,costs)
             if mode=='fixed':
@@ -81,16 +87,33 @@ def schedule(work, read, trace, rules, location, costs, mode):
             score=(Fraction(len(best['pairs']) if verified else 0,best['cost']),
                    Fraction(len(best['checks']),best['cost']),verified,row['status']=='failed')
             candidates.append((score,asset,rid,source,ranking))
-        if not candidates: return
+        if not candidates: return session.result
         _,a,rid,s,ranking=(candidates[0] if mode=='fixed' else max(candidates,key=lambda x:x[0]))
-        row,values,done,_=states[a,rid]
+        row,values,done,verified=states[a,rid]
+        selected = session.select(row, values, ranking, rules, location, budget-len(trace),
+                                  verified, (a,rid) in unfamiliar)
+        if selected:
+            selected.update(default_source=s, attempt_ref=row['ref'])
+            s=selected['source']
         before=len(trace)
-        observations=read(s,'Test outstanding conditions for this attempt',asset=a,partition=row['partition'],run=rid)
-        if len(trace)==before: return
+        reason = ('Check model hypotheses against scoped evidence' if selected
+                  else 'Test outstanding conditions for this attempt')
+        observations=read(s,reason,asset=a,partition=row['partition'],run=rid)
+        if len(trace)==before:
+            if selected:
+                selected['status']='read unavailable within budget'
+            return session.result
+        if selected:
+            selected.update(read_number=len(trace),refs=trace[-1]['refs'])
+            trace[-1].update(model_hypotheses=selected['rules'],model_round=session.result['calls'])
+        if (a,rid) in unfamiliar or selected and 'unclassified' in selected['rules']:
+            session.question(row, s, unfamiliar.get((a,rid), ()), trace[-1]['refs'], selected)
         trace[-1].update(ranking=ranking,policy=mode,
                          alternatives=[dict(asset=b,run=r,source=q,separation=str(rank[0]),coverage=str(rank[1]))
                                        for rank,b,r,q,_ in candidates])
         done.add(s)
         for obs in observations:
+            if obs['time']<=row['time'] and obs['field']=='unmapped':
+                unfamiliar[a,rid].append(obs['ref'])
             if obs['time']<=row['time'] and location.get(obs['field'])==s:
                 values[obs['field']].add(obs['value'])
