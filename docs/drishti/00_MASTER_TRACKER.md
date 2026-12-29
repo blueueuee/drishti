@@ -127,3 +127,7 @@ Rechecked the approval boundary, evidence provenance and parsing. See D011 for b
 ## 29 December 2026 · Level 2.1 review
 
 T11 and T12 remain under review. See [D012](DECISION_LOG.md), [implementation](../../HARDENING.md) and [checks](../../VERIFICATION.md). Pending venue schema and rehearsal with an installed model and browser. Baseline e8dfcdb remains on GitHub until the reviewed changes are applied.
+
+## 29 December · T12 verification update
+
+Level 2.1 was published at 83c92d7. The [follow-up audit](../../AUDIT.md) records the subsequent timing, safety, remediation and browser checks. T11 and T12 remain under review pending eligibility confirmation, target-machine rehearsal and the live evaluation. FAQ Q18 and Q63 allow our documented input and output schemas. Earlier planning checkboxes are historical.
