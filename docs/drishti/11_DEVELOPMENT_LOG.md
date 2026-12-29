@@ -14,3 +14,7 @@ Bound transfer and effect checks to measured paths, selected attempts, times and
 ## 29 December 2026 · Implementation review
 
 FR01–24 use metric_contract, sources, privacy, planner, advisor and the existing engine. FR25–41 use remediation, reviewer, Studio and routes. Added a typed developer registration API, privacy before persistence and checks on revised evidence. New journal defaults prevent access to legacy unmasked records. See HARDENING.md for supported inputs and remaining assumptions.
+
+## 29 December 2026 | GPU planning trial
+
+Added scoped effect candidates, constrained Ollama generation, fallback receipts, paired synthetic evaluation and live capture in Chrome QA. See GPU_REVIEW.md.

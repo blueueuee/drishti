@@ -63,7 +63,7 @@ def valid_paths(target,links,transfers,impact):
     return routes
 
 def schedule(work, read, trace, rules, location, costs, mode, *, model=None, notes=(),
-             symptoms=(), kind=None, budget=50, deadline=float("inf")):
+             symptoms=(), kind=None, budget=50, deadline=float("inf"), effect_hints=None):
     """Choose the next scoped query across executions. Keep conflicting readings."""
     session = PlanningSession(model if mode == 'adaptive' else None, notes, symptoms, kind, deadline)
     unfamiliar = defaultdict(list)
@@ -90,10 +90,13 @@ def schedule(work, read, trace, rules, location, costs, mode, *, model=None, not
         if not candidates: return session.result
         _,a,rid,s,ranking=(candidates[0] if mode=='fixed' else max(candidates,key=lambda x:x[0]))
         row,values,done,verified=states[a,rid]
+        hints = [e for e in (effect_hints or {}).get((a,rid), ())
+                 if e['partition']==row['partition'] and e['time']<=row['time']]
         selected = session.select(row, values, ranking, rules, location, budget-len(trace),
-                                  verified, (a,rid) in unfamiliar)
+                                  verified, (a,rid) in unfamiliar, hints)
         if selected:
             selected.update(default_source=s, attempt_ref=row['ref'])
+            selected['hint_refs'] = [e['ref'] for e in hints]
             s=selected['source']
         before=len(trace)
         reason = ('Check model hypotheses against scoped evidence' if selected

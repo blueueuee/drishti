@@ -131,3 +131,7 @@ T11 and T12 remain under review. See [D012](DECISION_LOG.md), [implementation](.
 ## 29 December · T12 verification update
 
 Level 2.1 was published at 83c92d7. The [follow-up audit](../../AUDIT.md) records the subsequent timing, safety, remediation and browser checks. T11 and T12 remain under review pending eligibility confirmation, target-machine rehearsal and the live evaluation. FAQ Q18 and Q63 allow our documented input and output schemas. Earlier planning checkboxes are historical.
+
+## 29 December 2026 | GPU planning trial
+
+Target laptop regression and Chrome rehearsal completed. See [GPU review](../../GPU_REVIEW.md). T11/T12 remain under review pending team rehearsal, eligibility and the venue contract.

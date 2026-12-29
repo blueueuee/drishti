@@ -115,3 +115,7 @@ The team explicitly authorized committing and pushing the verified release. Publ
 ## D012 | Level 2 hardening, 28 December 2026
 
 The owner requested the five changes in the 28 December gap review. Extend the existing local design with identifier masking before persistence, typed numeric alerts, bounded model input during planning, operator-configured read-only sources and ranked proposals. Keep the symbolic verifier and the decision-only gate. Approval grants no execution authority. No remote model or production credentials are required. Use an isolated review branch, preserving the submitted baseline.
+
+## 29 December 2026 | GPU planning trial
+
+D013 extends D012 with a single schema-constrained read per planning round. Preserve the symbolic default, local-only model, two-call limit and independent evidence gate. Submit for review against level2/hardening only.

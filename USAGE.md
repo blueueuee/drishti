@@ -23,3 +23,7 @@ Team JUPYTER used OpenAI ChatGPT and Codex for research, planning, software, gen
 ## Separate QA experiment, excluded from the 63 packages
 
 Qwen3-0.6B Q4_K_M (Qwen and Unsloth, Apache-2.0) via tripilot-model-qwen 0.1.0-alpha.1, node-llama-cpp 3.22.5 on Linux CPU, loopback only. Seed 41, temperature zero, context 4096 and 48 generated tokens maximum in the test adapter. The two three-case comparisons used six planner and six classifier invocations. The server counted 2,218 tokens with JSON grammar and 2,073 with constrained schema, 4,291 combined. A timed-out client records unknown consumption even though server counts are available. Earlier setup included one 42-token smoke test and an interrupted pilot with incomplete token counts. No model weights are shipped. The audit bundle includes the experimental scripts and logs under verification. The application uses no extra packages by default. Hypothesis 6.179.0, Playwright, Chromium, ReportLab and FFmpeg supported evaluation or presentation only.
+
+## 29 December 2026 | GPU planning trial
+
+The separate [Windows GPU evaluation](GPU_REVIEW.md) used 84 local Ollama calls, 29,366 reported tokens and 1,209 scoped evidence reads across 150 synthetic runs. No external service calls. These counts exclude exploratory trials, the separate fallback check and UI tests. The 63-case release totals above are unchanged.

@@ -85,3 +85,7 @@ One folder represents a single investigation. The read budget is 3–100. Use UT
 
 
 See docs/drishti/LEVEL1_README.md for archived commands.
+
+## 29 December 2026 | GPU planning trial
+
+For the optional local Qwen3 4B planner, see [Windows setup, benchmark results and demo checks](GPU_REVIEW.md). Symbolic planning remains the default.

@@ -50,12 +50,52 @@ class PlanningTest(unittest.TestCase):
             for call in conn.request.call_args_list:
                 payload = json.loads(call.args[2])
                 self.assertNotIn('private', payload['prompt'])
+                self.assertIs(payload['think'], False)
+                self.assertNotIn('private', json.dumps(payload['format']))
+                for alternative in payload['format']['anyOf']:
+                    props = alternative['properties']
+                    self.assertEqual(len(props['source']['enum']), 1)
+                    self.assertEqual(props['rules']['maxItems'], 1)
                 self.assertEqual(call.args[:2], ('POST', '/api/generate'))
             for call in connection.call_args_list:
                 self.assertEqual(call.args, ('127.0.0.1', 11434))
                 self.assertLessEqual(call.kwargs['timeout'], 8)
             self.assertEqual(result['calls'], conn.request.call_count)
         return trace, result
+
+    def test_truncation_cannot_select_even_if_json_parses(self):
+        for extra in [{'done':False}, {'done_reason':'length'}]:
+            raw = json.loads(response('profiles','F3'))
+            trace, plan = self.plan([json.dumps({**raw, **extra})])
+            self.assertEqual(trace[0]['tool'], 'logs')
+            self.assertEqual(plan['rounds'][0]['failure'], 'incomplete generation')
+            self.assertEqual(plan['tokens'], 10)
+
+    def test_extra_choices_are_rejected_even_if_server_ignores_schema(self):
+        raw = json.loads(response('profiles','F3'))
+        raw['response'] = json.dumps(dict(source='profiles', rules=['F3','F8']))
+        trace, plan = self.plan([json.dumps(raw)])
+        self.assertEqual(trace[0]['tool'], 'logs')
+        self.assertEqual(plan['rounds'][0]['failure'], 'invalid source or rule')
+
+    def test_effect_candidates_use_selected_scope_only(self):
+        from test_recommend2 import congestion
+        data = congestion()
+        for change in (dict(run='privateRun'),dict(partition='other'),
+                       dict(time='2026-11-20T10:17:35Z')):
+            data['effects'].append({**data['effects'][0], **change, 'field':'duplicates'})
+        with tempfile.TemporaryDirectory() as tmp, patch('advisor.http.client.HTTPConnection') as connection:
+            write_snapshot(Path(tmp), data)
+            reply = connection.return_value.getresponse.return_value
+            reply.status = 200
+            reply.read.side_effect = [response('logs','F1b'), response('changes','F1b')]
+            d = package(tmp, model='test:1')
+            first = d['planning']['rounds'][0]
+            self.assertIn('"effect_candidates": [["logs", "F1b"]]', first['prompt'])
+            self.assertNotIn('privateRun', first['prompt'])
+            self.assertNotIn('3600', first['prompt'])
+            self.assertEqual(len(first['hint_refs']), 1)
+            self.assertEqual(d['evidence'][first['hint_refs'][0]]['field'], 'queue_seconds')
 
     def test_select_then_revise(self):
         trace, plan = self.plan([response('profiles', 'F3'), response('changes', 'F3')])
