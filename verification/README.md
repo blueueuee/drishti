@@ -1,0 +1,7 @@
+# Optional development checks
+
+From the application root, install Hypothesis 6.179.0 in a separate environment and use PYTHONPATH=. python verification/properties.py on Linux. For UI tests, install Playwright 1.62.1 for Node and set QA_EXECUTABLE to the path of headless Chromium before running node qa_studio.cjs. This run used @sparticuz/chromium 158.0.1.
+
+For the isolated CPU probe use a disposable offline test environment after preparing dependencies. Place probe.mjs alongside node-llama-cpp 3.22.5 with its Linux x64 runtime and model.gguf from Qwen3-0.6B Q4_K_M (Unsloth, commit 50968a4468ef4233ed78cd7c3de230dd1d61a56b, SHA-256 ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a). Start node probe.mjs in that directory with loopback port 11434 free. Only use this development shim with the synthetic test client. Run PYTHONPATH=. python verification/compare_local.py from the application root. Stop the shim and repeat with STRUCTURED=1 node probe.mjs. The shim implements only the generation response needed here and does not implement Ollama. It serializes requests and counts late completions. Save its console output for server-side usage. Do not run the probe against a real incident endpoint.
+
+baseline.log uses the pre-hardening 2.0 local mirror. finalbench.log uses the revised candidate. Both use the frozen challenge checksum. The test sources match the team's local mirror. No official evaluation data is included.

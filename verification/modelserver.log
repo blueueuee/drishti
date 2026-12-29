@@ -1,0 +1,26 @@
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+ready
+{
+  "source": "logs",
+  "rules": [
+    {"id": "F1", "description": "Pipeline timed out"},
+    {"id": "F1b", "description": "Scheduler queue wait exceeded its deadline { usedInputTokens: 411, usedOutputTokens: 48 }
+{"F1": "pipeline", "F2": "schema", "F3": "SQL", "F4": "cloud", "F5": "access", "F6": "infrastructure", "F7": " { usedInputTokens: 232, usedOutputTokens: 48 }
+{
+  "source": "logs",
+  "rules": [
+    {"id": "F1", "description": "Pipeline timed out"},
+    {"id": "F1b", "description": "Scheduler queue wait exceeded its deadline { usedInputTokens: 411, usedOutputTokens: 48 }
+{"F1": "pipeline", "F2": "schema", "F3": "SQL", "F4": "cloud", "F5": "access", "F6": "infrastructure", "F7": " { usedInputTokens: 236, usedOutputTokens: 48 }
+{
+  "source": "logs",
+  "rules": [
+    {"id": "F1", "description": "Pipeline timed out"},
+    {"id": "F1b", "description": "Scheduler queue wait exceeded its deadline { usedInputTokens: 411, usedOutputTokens: 48 }
+{
+  "F1": "pipeline",
+  "F2": "schema",
+  "F3": "SQL",
+  "F4": "cloud",
+  "F5": "access",
+  "F6": "inf { usedInputTokens: 229, usedOutputTokens: 48 }

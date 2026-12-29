@@ -1,0 +1,9 @@
+{"case": "F1", "mode": "symbolic", "correct": true, "reads": 9, "ms": 105.855, "calls": 0, "tokens": 0, "choices": [], "applied": false}
+{"case": "F1", "mode": "qwen3:0.6b", "correct": true, "reads": 9, "ms": 8071.735, "calls": 1, "tokens": null, "choices": ["unavailable or invalid selection"], "applied": false}
+{"case": "F1", "mode": "model-only", "correct": true, "ms": 16124, "calls": 1, "tokens": 243, "valid": true}
+{"case": "F6", "mode": "symbolic", "correct": true, "reads": 9, "ms": 36.577, "calls": 0, "tokens": 0, "choices": [], "applied": false}
+{"case": "F6", "mode": "qwen3:0.6b", "correct": true, "reads": 9, "ms": 8037.348, "calls": 1, "tokens": null, "choices": ["unavailable or invalid selection"], "applied": false}
+{"case": "F6", "mode": "model-only", "correct": false, "ms": 11776, "calls": 1, "tokens": 247, "valid": true}
+{"case": "F9", "mode": "symbolic", "correct": true, "reads": 10, "ms": 33.598, "calls": 0, "tokens": 0, "choices": [], "applied": false}
+{"case": "F9", "mode": "qwen3:0.6b", "correct": true, "reads": 10, "ms": 8024.916, "calls": 1, "tokens": null, "choices": ["unavailable or invalid selection"], "applied": false}
+{"case": "F9", "mode": "model-only", "correct": false, "ms": 8163, "calls": 1, "tokens": 245, "valid": true}

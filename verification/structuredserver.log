@@ -1,0 +1,25 @@
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+ready
+{
+    "source": "logs",
+    "rules": [
+        "F1b"
+    ]
+} { usedInputTokens: 411, usedOutputTokens: 35 }
+{"class": "F1"} { usedInputTokens: 232, usedOutputTokens: 11 }
+{
+    "source": "logs",
+    "rules": [
+        "F1b"
+    ]
+} { usedInputTokens: 411, usedOutputTokens: 35 }
+{"class": "F1"} { usedInputTokens: 236, usedOutputTokens: 11 }
+{
+    "source": "logs",
+    "rules": [
+        "F1b"
+    ]
+} { usedInputTokens: 411, usedOutputTokens: 35 }
+{
+    "class": "F1"
+} { usedInputTokens: 229, usedOutputTokens: 16 }

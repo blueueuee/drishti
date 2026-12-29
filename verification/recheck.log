@@ -1,0 +1,24 @@
+{
+  "incidents": 63,
+  "statuses": {
+    "diagnosed": 27,
+    "false alarm": 4,
+    "inconclusive": 31,
+    "partial": 1
+  },
+  "responses": {
+    "Conditional proposal": 10,
+    "Proposed change": 10,
+    "No change": 4,
+    "Investigate further": 39
+  },
+  "plans": 21,
+  "tool_calls": 640,
+  "tokens": 0,
+  "external_calls": 0,
+  "local_model_calls": 0,
+  "integrity_scans": 126,
+  "integrity_bytes": 223724,
+  "elapsed_ms": 1552.356
+}
+Checked 63 approvals, traces and offline views

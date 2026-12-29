@@ -1,0 +1,18 @@
+Original examples
+50 adaptive 14 / 14 extra-class cases 0 reads 167
+50 fixed 14 / 14 extra-class cases 0 reads 167
+50 latest 12 / 14 extra-class cases 2 reads 148
+50 single 14 / 14 extra-class cases 0 reads 156
+50 eager 14 / 14 extra-class cases 0 reads 170
+Frozen challenge
+healthy-on-sla [] false alarm -> [] inconclusive ['Specify the alert kind before dismissing a signal']
+50 adaptive 20 / 21 extra-class cases 0 reads 218
+50 fixed 20 / 21 extra-class cases 0 reads 218
+50 latest 13 / 21 extra-class cases 7 reads 190
+50 single 15 / 21 extra-class cases 5 reads 197
+50 eager 20 / 21 extra-class cases 0 reads 224
+12 adaptive 19 / 21 extra-class cases 0 reads 213
+12 fixed 19 / 21 extra-class cases 0 reads 213
+12 latest 13 / 21 extra-class cases 7 reads 189
+12 single 15 / 21 extra-class cases 5 reads 194
+12 eager 17 / 21 extra-class cases 0 reads 217
