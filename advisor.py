@@ -61,6 +61,14 @@ def _selection_schema(menu):
         for source, options in sorted(menu.items())]}
 
 
+def warm_model(model):
+    """Load weights without sending evidence or spending an investigation call."""
+    if not _valid_model(model):
+        return False
+    result, _ = _request(model, '', 45)
+    return result is not None
+
+
 def _request(model, prompt, timeout, *, menu=None):
     """Return parsed selection and a redacted receipt, never raw model output."""
     receipt = dict(prompt=prompt, options=dict(SETTINGS), tokens=None)
@@ -69,6 +77,8 @@ def _request(model, prompt, timeout, *, menu=None):
     timer = None
     try:
         body = dict(model=model, prompt=prompt, stream=False, format='json', options=SETTINGS)
+        if not prompt:
+            body = dict(model=model, prompt='', stream=False, keep_alive='10m')
         if menu:
             body.update(think=False, format=_selection_schema(menu))
             receipt.update(think=False, format=body['format'])
@@ -86,6 +96,12 @@ def _request(model, prompt, timeout, *, menu=None):
             receipt['failure'] = 'response too large'
             return None, receipt
         output = json.loads(payload, object_pairs_hook=unique_keys)
+        if not prompt:
+            if (output.get('done') is True and output.get('done_reason') == 'load'
+                    and time.monotonic() - start <= timeout):
+                return {}, receipt
+            receipt['failure'] = 'model load unconfirmed'
+            return None, receipt
         counts = [output.get('prompt_eval_count'), output.get('eval_count')]
         if all(type(n) is int and 0 <= n <= 10**8 for n in counts):
             receipt.update(input_tokens=counts[0], output_tokens=counts[1], tokens=sum(counts))

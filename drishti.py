@@ -105,6 +105,8 @@ def sanitize(source,row):
             clean['origin_row']=row['origin_row']
     if source=='signal':
         kind=row.get('kind',row.get('type','unspecified'))
+        if type(kind) is not str or ('type' in row and row['type'] != kind):
+            raise ValueError('Invalid or conflicting signal kind and type')
         if row.get("inspect_code") is True:
             clean["inspect_code"]=True
         if 'require_effects' in row:
@@ -257,7 +259,8 @@ def diagnose(r,mode,costs,model=None,notes=()):
         requested.clear()
         missing.append('No measurement contract for this alert kind')
     if kind=='unspecified' and not requested:
-        missing.append('Specify the alert kind before dismissing a signal')
+        missing.append('Confirm signal.kind with the sender before clearance. For delivery alerts '
+                       'use volume, freshness or volume_or_freshness. Alert labels alone are insufficient.')
     active=bool(requested)
     strict=numeric or signal.get('require_effects',False) or (r.root/'effects.json').is_symlink() or (r.root/'effects.json').exists() or any('src_run' in e for e in links)
     if any('src_run' in e for e in links) and any('src_run' not in e for e in links):
@@ -506,6 +509,8 @@ def diagnose(r,mode,costs,model=None,notes=()):
     if accepted and unexplained: summary+=' · Unexplained '+', '.join(sorted(unexplained))
     if not active and status=='false alarm': summary='Reported contract met at observation time'
     if not active and status=='inconclusive': summary='Unable to verify the reported alert'
+    if kind=='unspecified' and r.cutoff and not active:
+        summary='Row count and arrival meet delivery limits. The sender must identify the alert before clearance.'
     timeline=sorted([dict(time=o.get('time',o.get('consumed_at')),source=o['source'],
                           asset=o.get('asset',o.get('dst')),ref=k)
                      for k,o in r.evidence.items() if 'time' in o or 'consumed_at' in o],

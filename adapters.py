@@ -150,7 +150,10 @@ def convert(source, binding, raw):
         yield "logs", dict(scope, time=finished, field="duration", value=duration)
 
 
-def normalize(source, destination):
+DELIVERY_KINDS = ("volume", "freshness", "volume_or_freshness")
+
+
+def normalize(source, destination, *, delivery_kind=None):
     """Validate all tables before creating the destination. Return the audit index."""
     root = Path(source).resolve(strict=True)
     require(not Path(destination).is_symlink())
@@ -176,7 +179,14 @@ def normalize(source, destination):
             require(position <= 5000)
         audit["rows"][f"{name}/{position}"] = dict(source=origin, row=number, binding=binding)
 
-    emit("signal", load(root, "signal"), "signal", 1)
+    signal = load(root, "signal")
+    if delivery_kind is not None:
+        # Only a sender-confirmed contract may fill an absent declaration.
+        require(delivery_kind in DELIVERY_KINDS and isinstance(signal, dict))
+        require(not {"kind", "type", "metric_id"}.intersection(signal))
+        signal = dict(signal, kind=delivery_kind)
+        audit["sender_delivery_kind"] = delivery_kind
+    emit("signal", signal, "signal", 1)
     for name in sorted(set(SCHEMA) - {"signal"}):
         required = name in ("metrics", "edges", "manifests")
         rows = records(load(root, name, optional=not required))
@@ -227,9 +237,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Import scoped telemetry into a new offline snapshot")
     parser.add_argument("source")
     parser.add_argument("destination")
+    parser.add_argument("--delivery-kind", choices=DELIVERY_KINDS,
+                        help="Sender-confirmed delivery contract for a signal without kind, type or metric_id")
     args = parser.parse_args()
     try:
-        audit = normalize(args.source, args.destination)
+        audit = normalize(args.source, args.destination, delivery_kind=args.delivery_kind)
     except (OSError, KeyError, TypeError, ValueError, RecursionError, OverflowError):
         parser.exit(1, "Rejected export. Check bindings, typed context, and output directory.\n")
     print(len(audit["rows"]), "normalized records,", len(audit["flagged"]), "flagged inputs")

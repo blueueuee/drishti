@@ -143,3 +143,7 @@ T11/T12 remain under review. See [results](../../TRIAL.md) and [speaker guide](.
 ## 29 December | Plain-language review screens
 
 T11/T12 remain under review. Diagnosis and supporting records use descriptive labels. The UI separates the proposal, risks, validation, alternatives, AI checks and reviewer decision. Original identifiers and full receipts remain in JSON and trace downloads. See the updated [walkthrough](../../REHEARSAL.md) and browser checks in qa_studio.cjs.
+
+## 2 January 2027 | Local review build
+
+T11 and T12 remain under review. The local candidate covers optional model startup, sender-declared delivery alerts and verification of proposed changes. See the [development log](11_DEVELOPMENT_LOG.md) and [evaluation report](12_EVALUATION_REPORT.md). Organizer requirements, eligibility and independent review remain open.

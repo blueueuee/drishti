@@ -118,6 +118,45 @@ class PlanChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             recommend(d)
 
+    def test_unexplained_delay_still_withholds_plan(self):
+        from challenge import cases
+        data=next(data for name,data,_,_ in cases() if name=='one-over-limit')
+        d=report(data)
+        self.assertEqual(d['unexplained_symptoms'],['freshness'])
+        self.assertEqual(d['recommendation']['plans'],[])
+        self.assertEqual(d['recommendation']['disposition'],'Investigate further')
+
+    def test_faulty_generator_cannot_certify_itself(self):
+        from unittest.mock import patch
+        d=report(congestion())
+        empty=deepcopy(d['recommendation'])
+        empty['plans']=[]
+        with patch('remediation.recommend',return_value=empty), self.assertRaises(ValueError):
+            verify(d,empty)
+        for change in (lambda p:p['strategies'][-1].update(eligible=True),
+                       lambda p:p.update(projection=None), lambda p:p.update(run='another'),
+                       lambda p:p['projection'].update(upper_bound=500),
+                       lambda p:p['contract_gap'].update(direction='increase'),
+                       lambda p:p['contract_gap'].update(unit='s'),
+                       lambda p:p['strategies'][0].update(applied=True)):
+            bad=deepcopy(d['recommendation'])
+            change(bad['plans'][0])
+            with patch('remediation.recommend',return_value=bad), self.assertRaises(ValueError):
+                verify(d,bad)
+
+    def test_independent_resource_and_quality_bounds(self):
+        from test_independent import scenario, run_case
+        for domain,observations,capacity in [
+                ('F1',[32,28,37],40), ('F6',[800,900,700],2048),
+                ('F8',[None]*7+[4,9],2)]:
+            data=scenario(domain)
+            p=run_case(data)['recommendation']['plans'][0]
+            measured=observations.count(None) if domain=='F8' else sum(observations)
+            reduction=p['projection']['required_reduction']
+            self.assertEqual(measured-reduction,capacity)
+            self.assertGreater(measured-(reduction-1),capacity)
+            self.assertFalse(p['applied'])
+
     def test_projection_and_options_are_verified(self):
         d=report(execute('fanout',size=113))
         for mutate in (lambda p:p['projection'].update(excess_rows=0),

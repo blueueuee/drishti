@@ -22,3 +22,7 @@ See VERIFICATION.md for the rerun. test_workflow.py exercises a fresh local Git 
 ## 29 December 2026 | GPU planning trial
 
 See [Windows GPU review](../../GPU_REVIEW.md). Model changed 2/42 selections per budget. No measured gain in accuracy or read count.
+
+## 2 January 2027 | Local review build
+
+See the [local verification notes](../../VERIFICATION.md) for Windows results. test_adapters.py covers exact SLA and both breach directions. test_planning2.py checks bounded preloading and failures. test_recommend2.py challenges the verifier even when the generator returns the same invalid plan. Synthetic tests provide no evidence of real-world recovery or organizer acceptance.

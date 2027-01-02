@@ -49,3 +49,11 @@ The latest-attempt baseline also produced six unsupported SQLite results despite
 ## What remains external
 
 The judges' schema, unseen cases and venue rules must be checked when available. The optional model, authenticated multi-user deployment and an actual production environment were not verified. No execution or live remediation exists. A live presentation and organizer submission remain team actions. See README.md, USAGE.md and DEMO.md.
+
+## 2 January 2027 | Windows review build on cf07012
+
+- python -B -m unittest discover -v ran 172 tests. 171 passed and the symlink check was unavailable.
+- python -B verify_release.py regenerated and checked 63 synthetic packages, including 21 plans and 39 deferrals. Seven challenge cases with unresolved freshness still withhold a plan.
+- python -B benchmark.py at 50 reads matched 14/14 original and 20/21 frozen cases in adaptive mode. The frozen healthy-on-sla signal omits the kind. test_rehearsal.py checks that only the explicitly typed copy clears. The frozen oracle is unchanged.
+- The verification/properties.py run with PYTHONPATH set to the project root passed 120 generated cases. node qa_studio.cjs passed at 1366 and 390 pixels in symbolic mode and with QA_MODEL=qwen3:4b and QA_CAP=1. A single cold loopback load took 6.109 seconds with no resident model reported beforehand. This observation does not establish a worst-case startup time.
+- The fault injection checks cover omitted plans, incorrect scope, altered strategy eligibility, thresholds and metric gaps. Synthetic queue, memory and null-count limits complement the SQLite shadow joins. These checks cannot establish that a proposed repair would work in production. Independent human grading and venue rehearsal remain outstanding.

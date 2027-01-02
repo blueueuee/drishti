@@ -18,3 +18,7 @@ FR01–24 use metric_contract, sources, privacy, planner, advisor and the existi
 ## 29 December 2026 | GPU planning trial
 
 Added scoped effect candidates, constrained Ollama generation, fallback receipts, paired synthetic evaluation and live capture in Chrome QA. See GPU_REVIEW.md.
+
+## 2 January 2027 | Local review build
+
+Under D012 to D014, advisor.py and server.py separate model loading from bounded selection. adapters.py accepts an explicit sender declaration when absent. drishti.py rejects conflicting kinds and explains why unspecified healthy delivery stays inconclusive. remediation.py checks plan coverage, scope, strategy safeguards and numerical bounds against cited measurements. Unexplained symptoms still withhold plans. test_privacy.py scopes the test key to the privacy module to avoid disturbing Windows subprocess configuration.

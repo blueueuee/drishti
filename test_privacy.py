@@ -1,7 +1,6 @@
 """End-to-end privacy regressions across local input and export boundaries."""
 import base64
 import json
-import os
 import sqlite3
 import tempfile
 import unittest
@@ -115,12 +114,12 @@ class PrivacyTests(unittest.TestCase):
 
     def test_optional_key_and_idempotence(self):
         name = 'Arbitrary_Label'
-        with patch.dict(os.environ, {'DRISHTI_ALIAS_KEY': 'local sample key one'}):
+        with patch('privacy.os', environ={'DRISHTI_ALIAS_KEY': 'local sample key one'}):
             alias = mask_identifier(name)
             self.assertEqual(alias, mask_identifier(alias))
             self.assertEqual(alias, mask_identifier(name))
             self.assertNotIn(name, alias)
-        with patch.dict(os.environ, {'DRISHTI_ALIAS_KEY': 'another local sample key'}):
+        with patch('privacy.os', environ={'DRISHTI_ALIAS_KEY': 'another local sample key'}):
             self.assertNotEqual(alias, mask_identifier(name))
 
     def test_provider_binding(self):

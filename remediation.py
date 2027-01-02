@@ -317,10 +317,55 @@ def verify(d,recommendation):
         raise ValueError('untraced evidence')
     if any(ref not in retrieved for h in d['hypotheses'] for ref in h['refs']):
         raise ValueError('unretrieved evidence')
-    if d['status']=='false alarm' or recommendation['plans']:
+    complete = d['status']=='diagnosed' and not d['missing'] and not d['unexplained_symptoms']
+    if complete or d['status']=='false alarm' or recommendation['plans']:
         check_contract(d,recommendation)
     if json.dumps(recommendation,sort_keys=True)!=json.dumps(recommend(d),sort_keys=True):
         raise ValueError('proposal differs from verified rules')
+
+
+def check_prediction(h, plan, target, measured, threshold):
+    """Check the operator-facing numbers even if proposal generation regresses."""
+    rule=h['rule']
+    if (any(plan.get(k)!=h[k] for k in ('asset','partition','run','rule','refs','basis'))
+            or not plan.get('validation') or not plan.get('rollback')
+            or any(s.get('applied') is not False for s in plan['strategies'])):
+        raise ValueError('invalid plan scope or safeguards')
+    options=plan['strategies']
+    if (len(options)!=5 or {s.get('kind') for s in options}!=
+            {'correct','contain','wait','escalate','reject'} or options[0].get('eligible') is not True):
+        raise ValueError('invalid strategy set')
+    for option in options:
+        if not option.get('eligible'):
+            continue
+        kind=option['kind']
+        if (kind=='reject' or (kind in ('correct','contain') and h['basis']!='measured')
+                or (kind=='wait' and target['critical'])):
+            raise ValueError('unsafe strategy')
+    _,left,op,right,_=RULES[rule]
+    expected=None
+    if rule=='F3':
+        expected=dict(observed_join_rows=measured,projected_join_rows=threshold,
+                      excess_rows=measured-threshold)
+    elif rule in ('F2','F3b','F9b'):
+        expected=dict(observed=threshold,minimum=measured,unit=right,
+                      required_increase=measured-threshold)
+    elif op is gt and isinstance(right,str):
+        expected=dict(observed=measured,upper_bound=threshold,unit=left,
+                      required_reduction=measured-threshold)
+    gap=None
+    if 'metric' in h['explained']:
+        delta=target['limit']-target['observed']
+        gap={k:target[k] for k in ('observed','limit','unit','comparison')}
+        gap.update(direction='increase' if delta>0 else 'reduce',gap=abs(delta),refs=[target['ref']])
+    for key,required in [('projection',expected),('contract_gap',gap)]:
+        actual=plan.get(key)
+        if required is None:
+            if actual is not None:
+                raise ValueError('unsupported '+key)
+        elif (not isinstance(actual,dict) or not actual.get('assumption')
+              or any(type(actual.get(k)) is not type(v) or actual[k]!=v for k,v in required.items())):
+            raise ValueError('inconsistent '+key)
 
 
 def check_contract(d,recommendation):
@@ -357,10 +402,12 @@ def check_contract(d,recommendation):
         raise ValueError('incorrect incident observation')
     supported=[h for h in d['hypotheses'] if h['verdict']=='supported']
     if d['status']=='false alarm':
+        if recommendation['plans']:
+            raise ValueError('unexpected clearance plan')
         if required or kind=='unspecified' or supported or d['confidence']!='high':
             raise ValueError('unsupported clearance')
         return
-    if not required or d['status']!='diagnosed' or len(supported)!=len(recommendation['plans']):
+    if not required or not supported or d['status']!='diagnosed' or len(supported)!=len(recommendation['plans']):
         raise ValueError('incomplete plans')
     seen=set()
     for h,plan in zip(supported,recommendation['plans']):
@@ -377,17 +424,7 @@ def check_contract(d,recommendation):
             raise ValueError('conditional attribution requires confirmation')
         if not set(plan['blast_radius']['refs'])<=set(d['evidence']):
             raise ValueError('unsupported exposure')
-        # Reconcile projections independently with their cited predicate.
-        _,left,_,right,_=RULES[h['rule']]
-        values={r['field']:r['value'] for ref in h['refs'] for r in (d['evidence'][ref],)
-                if r['source'] in ('logs','profiles','changes') and
-                all(r.get(k)==h[k] for k in ('asset','partition','run'))}
-        q=plan.get('projection')
-        if q:
-            gap=values[left]-values[right]
-            if ('excess_rows' in q and (q['excess_rows']!=gap or q['projected_join_rows']!=values[right])
-                or 'required_reduction' in q and q['required_reduction']!=gap
-                or 'required_increase' in q and q['required_increase']!=gap):
-                raise ValueError('inconsistent projection')
+        _,measured,threshold=check(d,h)
+        check_prediction(h,plan,target,measured,threshold)
     if {k[-1] for k in seen}!=required:
         raise ValueError('unexplained symptoms')

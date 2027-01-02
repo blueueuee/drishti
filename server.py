@@ -1,5 +1,6 @@
 """Loopback web client for Drishti. All investigation routes are read-only."""
 import argparse
+import sys
 import json
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -140,6 +141,10 @@ if __name__ == '__main__':
     import advisor
     advisor.MAX_CALLS = args.model_calls
     with create_server(args.port,args.snapshot,args.telemetry,args.journal,args.model,args.sources) as http:
+        if args.model:
+            print('Loading local model (up to 45 seconds)...', file=sys.stderr, flush=True)
+            if not advisor.warm_model(args.model):
+                print('Model load unconfirmed. Planning will retry with symbolic fallback.', file=sys.stderr, flush=True)
         address = f'http://127.0.0.1:{http.server_port}/'
         print(f'Drishti   {address}   Ctrl+C to stop',flush=True)
         if args.open:

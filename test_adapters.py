@@ -50,14 +50,42 @@ class TestImports(unittest.TestCase):
         self.data["bindings"].append(dict(self.scope, source="cloud", match=match))
         self.data["changes"].append(dict(self.data["changes"][0], field="retries_left", value=0))
 
-    def run_import(self):
+    def run_import(self, **options):
         for k, v in self.data.items():
             (self.source / (k+".json")).write_text(json.dumps(v))
         snapshot = {f: f.read_bytes() for f in self.source.iterdir()}
-        result = normalize(self.source, self.out)
+        result = normalize(self.source, self.out, **options)
         self.assertEqual(snapshot, {f: f.read_bytes() for f in self.source.iterdir()})
         self.assertNotIn("DO_NOT_COPY", "".join(f.read_text() for f in self.out.iterdir()))
         return result
+
+    def test_delivery_contract_at_sla(self):
+        self.airflow()
+        self.data["metrics"][0].update(actual=80, delay_minutes=15)
+        self.run_import()
+        self.assertEqual(investigate(self.out)["status"], "inconclusive")
+        self.out = self.out.with_name("declared")
+        audit = self.run_import(delivery_kind="volume_or_freshness")
+        self.assertEqual(audit["sender_delivery_kind"], "volume_or_freshness")
+        self.assertEqual(investigate(self.out)["status"], "false alarm")
+        for key, value in (("actual", 79), ("delay_minutes", 16)):
+            self.out = self.out.with_name(key)
+            self.data["metrics"][0].update(actual=80, delay_minutes=15)
+            self.data["metrics"][0][key] = value
+            self.run_import(delivery_kind="volume_or_freshness")
+            self.assertTrue(investigate(self.out)["incident"])
+
+    def test_delivery_contract_cannot_replace_existing_signal(self):
+        self.airflow()
+        for key in ("kind", "type", "metric_id"):
+            self.data["signal"][key] = "latency"
+            with self.assertRaises(ValueError):
+                self.run_import(delivery_kind="volume")
+            del self.data["signal"][key]
+        self.data["signal"].update(kind="volume", type="latency")
+        with self.assertRaises(ValueError):
+            self.run_import()
+        self.assertFalse(self.out.exists())
 
     def test_airflow_exact_attempt_and_offset(self):
         self.airflow()

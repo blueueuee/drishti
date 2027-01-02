@@ -63,6 +63,27 @@ class PlanningTest(unittest.TestCase):
             self.assertEqual(result['calls'], conn.request.call_count)
         return trace, result
 
+    def test_model_load_is_separate_and_bounded(self):
+        from advisor import warm_model
+        with patch('advisor.http.client.HTTPConnection') as connection:
+            self.assertFalse(warm_model('remote:cloud'))
+            connection.assert_not_called()
+            conn = connection.return_value
+            reply = conn.getresponse.return_value
+            reply.status = 200
+            reply.read.side_effect = [b'{"done":true,"done_reason":"load"}',
+                                      b'{"done":false}', b'junk', TimeoutError()]
+            self.assertTrue(warm_model('qwen3:4b'))
+            self.assertEqual(connection.call_args.args, ('127.0.0.1', 11434))
+            self.assertEqual(connection.call_args.kwargs['timeout'], 45)
+            self.assertEqual(json.loads(conn.request.call_args.args[2]),
+                             dict(model='qwen3:4b', prompt='', stream=False, keep_alive='10m'))
+            for _ in range(3):
+                self.assertFalse(warm_model('qwen3:4b'))
+            reply.status = 503
+            self.assertFalse(warm_model('qwen3:4b'))
+            self.assertEqual(conn.close.call_count, 5)
+
     def test_truncation_cannot_select_even_if_json_parses(self):
         for extra in [{'done':False}, {'done_reason':'length'}]:
             raw = json.loads(response('profiles','F3'))

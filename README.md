@@ -4,6 +4,16 @@ Team JUPYTER · Shanmukh Bollam, Pratham R, Kesav Morathoti
 
 Drishti investigates a single delivery alert, checks competing explanations against retrieved evidence and hands an engineer a proposed response. It cannot execute a repair. The approval package records the decision and ends the workflow.
 
+## 2 January 2027 | Local review build
+
+Run Start_Drishti.cmd for symbolic planning. For the assisted demo, run Ollama with qwen3:4b installed and launch Start_Qwen_Demo.cmd. The server requests an empty local model load before announcing its URL. Allow up to 45 seconds. An unconfirmed load still permits bounded planning with symbolic fallback. The demo permits one selection per investigation. No approval can apply a change.
+
+For delivery alerts, the sender should supply signal.kind as volume, freshness or volume_or_freshness. For a provider export missing kind, type and metric_id, the sender can declare the confirmed contract during import. For example, when the monitor covers both dimensions, run
+
+    python adapters.py inbox snapshot --delivery-kind volume_or_freshness
+
+Use a new destination. The importer records the declaration in provenance.json. Never guess the contract from counts, labels or free text. Arrival exactly at the limit meets the freshness requirement. Healthy delivery alone cannot dismiss an unspecified alert. See [verification](VERIFICATION.md) for test boundaries.
+
 ## Audited Level 2.1 candidate
 
 See [audit results and reproduction](AUDIT.md), [input formats and planning](HARDENING.md) and [deferral review](blind_results.md). Use the bundled source or the branch containing AUDIT.md. The previously published examples/level2 directory and engineering report describe the earlier release. Regenerate with python release.py in a fresh output directory. SQLite collection requires closed standalone exports with no journal or WAL sidecars.
